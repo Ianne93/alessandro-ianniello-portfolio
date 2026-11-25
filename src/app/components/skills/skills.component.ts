@@ -24,7 +24,8 @@ import { SKILL_CATEGORIES } from '../../data/cv.data';
             <button
               type="button"
               (click)="selectedCategory.set('all')"
-              class="rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
+              [attr.aria-pressed]="selectedCategory() === 'all'"
+              class="tap-y rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
               [class]="
                 selectedCategory() === 'all'
                   ? 'bg-sky-600 text-white dark:bg-sky-500 dark:text-slate-950'
@@ -37,7 +38,8 @@ import { SKILL_CATEGORIES } from '../../data/cv.data';
               <button
                 type="button"
                 (click)="selectedCategory.set(cat.id)"
-                class="rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
+                [attr.aria-pressed]="selectedCategory() === cat.id"
+                class="tap-y rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors cursor-pointer"
                 [class]="
                   selectedCategory() === cat.id
                     ? 'bg-sky-600 text-white dark:bg-sky-500 dark:text-slate-950'
@@ -111,7 +113,7 @@ import { SKILL_CATEGORIES } from '../../data/cv.data';
                     <span>{{ skill.name }}</span>
                     @if (skill.tag) {
                       <span
-                        class="rounded bg-slate-200/80 px-1.5 py-0.5 font-mono text-[10px] text-slate-600 dark:bg-slate-800 dark:text-slate-400"
+                        class="rounded bg-slate-200/80 px-1.5 py-0.5 font-mono text-xs text-slate-600 dark:bg-slate-800 dark:text-slate-400"
                       >
                         {{ skill.tag }}
                       </span>

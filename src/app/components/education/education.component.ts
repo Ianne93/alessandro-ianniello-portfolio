@@ -8,7 +8,7 @@ import { EDUCATION_LIST } from '../../data/cv.data';
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl">
           <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-600 dark:text-sky-400">
-            05 / Education &amp; Training
+            04 / Education &amp; Training
           </p>
           <h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
             Academies, courses &amp; qualifications
@@ -26,7 +26,7 @@ import { EDUCATION_LIST } from '../../data/cv.data';
               <div>
                 <div class="flex items-center justify-between gap-2">
                   <span
-                    class="inline-flex rounded-md px-2.5 py-0.5 font-mono text-[11px] font-medium"
+                    class="inline-flex rounded-md px-2.5 py-0.5 font-mono text-xs font-medium"
                     [class]="
                       item.type === 'certification'
                         ? 'bg-emerald-500/10 text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300'

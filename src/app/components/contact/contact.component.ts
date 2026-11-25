@@ -10,11 +10,11 @@ import { PROFILE_DATA } from '../../data/cv.data';
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="max-w-2xl">
           <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-600 dark:text-sky-400">
-            06 / Contact
+            Contact
           </p>
-          <h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+          <h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
             Let&apos;s connect
-          </h2>
+          </h1>
           <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
             Open to discussing Full Stack Developer opportunities in .NET, C#, Angular, and enterprise web development.
           </p>
@@ -39,17 +39,19 @@ import { PROFILE_DATA } from '../../data/cv.data';
                 <button
                   type="button"
                   (click)="copyEmail()"
-                  class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-sky-500/50 hover:text-sky-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-sky-300 cursor-pointer"
+                  class="tap-y inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-700 transition-colors hover:border-sky-500/50 hover:text-sky-600 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-300 dark:hover:text-sky-300 cursor-pointer"
                 >
                   @if (copiedEmail()) {
                     <span>Copied to clipboard</span>
+                  } @else if (copyFailed()) {
+                    <span>Copy failed: select the address above</span>
                   } @else {
                     <span>Copy email</span>
                   }
                 </button>
                 <a
                   [href]="'mailto:' + profile.email"
-                  class="inline-flex items-center gap-1.5 rounded-lg bg-sky-500/10 px-3 py-1.5 text-xs font-semibold text-sky-700 transition-colors hover:bg-sky-500/20 dark:bg-sky-400/10 dark:text-sky-300"
+                  class="tap-y inline-flex items-center gap-1.5 rounded-lg bg-sky-500/10 px-3 py-1.5 text-xs font-semibold text-sky-700 transition-colors hover:bg-sky-500/20 dark:bg-sky-400/10 dark:text-sky-300"
                 >
                   Open mail client
                 </a>
@@ -119,10 +121,11 @@ import { PROFILE_DATA } from '../../data/cv.data';
                     id="contact-name"
                     type="text"
                     formControlName="name"
+                    autocomplete="name"
                     placeholder="Your name"
                     [attr.aria-invalid]="hasError('name')"
-                    aria-describedby="contact-name-error"
-                    class="mt-2 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-900/90 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-sky-400 dark:focus:bg-slate-900"
+                    [attr.aria-describedby]="hasError('name') ? 'contact-name-error' : null"
+                    class="mt-2 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 focus:border-sky-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-900/90 dark:text-white dark:placeholder:text-slate-400 dark:focus:border-sky-400 dark:focus:bg-slate-900"
                   />
                   @if (hasError('name')) {
                     <p id="contact-name-error" class="mt-1.5 text-xs text-rose-600 dark:text-rose-400">
@@ -142,10 +145,11 @@ import { PROFILE_DATA } from '../../data/cv.data';
                     id="contact-email"
                     type="email"
                     formControlName="email"
+                    autocomplete="email"
                     placeholder="you@company.com"
                     [attr.aria-invalid]="hasError('email')"
-                    aria-describedby="contact-email-error"
-                    class="mt-2 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-900/90 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-sky-400 dark:focus:bg-slate-900"
+                    [attr.aria-describedby]="hasError('email') ? 'contact-email-error' : null"
+                    class="mt-2 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-2.5 text-sm text-slate-900 placeholder:text-slate-500 focus:border-sky-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-900/90 dark:text-white dark:placeholder:text-slate-400 dark:focus:border-sky-400 dark:focus:bg-slate-900"
                   />
                   @if (hasError('email')) {
                     <p id="contact-email-error" class="mt-1.5 text-xs text-rose-600 dark:text-rose-400">
@@ -168,8 +172,8 @@ import { PROFILE_DATA } from '../../data/cv.data';
                   formControlName="message"
                   placeholder="Tell me about the role, team, or project..."
                   [attr.aria-invalid]="hasError('message')"
-                  aria-describedby="contact-message-error"
-                  class="mt-2 w-full resize-y rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-sky-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-900/90 dark:text-white dark:placeholder:text-slate-500 dark:focus:border-sky-400 dark:focus:bg-slate-900"
+                  [attr.aria-describedby]="hasError('message') ? 'contact-message-error' : null"
+                  class="mt-2 w-full resize-y rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-sm text-slate-900 placeholder:text-slate-500 focus:border-sky-500 focus:bg-white focus:outline-none dark:border-slate-700 dark:bg-slate-900/90 dark:text-white dark:placeholder:text-slate-400 dark:focus:border-sky-400 dark:focus:bg-slate-900"
                 ></textarea>
                 @if (hasError('message')) {
                   <p id="contact-message-error" class="mt-1.5 text-xs text-rose-600 dark:text-rose-400">
@@ -181,7 +185,7 @@ import { PROFILE_DATA } from '../../data/cv.data';
               <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
                 <button
                   type="submit"
-                  class="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-sky-600/20 transition-all hover:bg-sky-500 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 cursor-pointer"
+                  class="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-sky-600/20 transition-all hover:bg-sky-800 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400 cursor-pointer"
                 >
                   <span>Send Message</span>
                   <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -191,7 +195,7 @@ import { PROFILE_DATA } from '../../data/cv.data';
                 </button>
 
                 <span class="text-xs text-slate-500 dark:text-slate-400">
-                  Validated client-side • Opens ready-to-send email draft
+                  Opens your email app with the message ready to send
                 </span>
               </div>
 
@@ -200,11 +204,11 @@ import { PROFILE_DATA } from '../../data/cv.data';
                   role="status"
                   class="mt-5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-400/10 dark:text-emerald-200"
                 >
-                  <p class="font-semibold">Message validated and ready!</p>
+                  <p class="font-semibold">Opening your email app…</p>
                   <p class="mt-1 text-xs opacity-90">
-                    Your default email client has been prepared to send directly to
-                    <span class="font-mono">{{ profile.email }}</span>, or you can
-                    <a [href]="lastMailtoUrl()" class="underline font-semibold">click here to launch it</a>.
+                    Nothing happened? Send it to
+                    <span class="font-mono">{{ profile.email }}</span> or
+                    <a [href]="lastMailtoUrl()" class="underline font-semibold">click here to launch your email app</a>.
                   </p>
                 </div>
               }
@@ -220,6 +224,7 @@ export class ContactComponent {
   readonly profile = PROFILE_DATA;
 
   readonly copiedEmail = signal(false);
+  readonly copyFailed = signal(false);
   readonly submitted = signal(false);
   readonly lastMailtoUrl = signal('');
 
@@ -235,10 +240,20 @@ export class ContactComponent {
   }
 
   copyEmail(): void {
-    navigator.clipboard?.writeText(this.profile.email).then(() => {
-      this.copiedEmail.set(true);
-      setTimeout(() => this.copiedEmail.set(false), 2500);
-    });
+    const clipboard = navigator.clipboard;
+    if (!clipboard) {
+      this.showCopyResult(false);
+      return;
+    }
+    clipboard.writeText(this.profile.email).then(
+      () => this.showCopyResult(true),
+      () => this.showCopyResult(false),
+    );
+  }
+
+  private showCopyResult(success: boolean): void {
+    (success ? this.copiedEmail : this.copyFailed).set(true);
+    setTimeout(() => (success ? this.copiedEmail : this.copyFailed).set(false), 2500);
   }
 
   onSubmit(): void {

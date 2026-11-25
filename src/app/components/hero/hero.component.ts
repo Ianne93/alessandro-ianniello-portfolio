@@ -47,19 +47,9 @@ import { PROFILE_DATA } from '../../data/cv.data';
             <!-- Primary CTAs -->
             <div class="mt-8 flex flex-wrap items-center gap-3.5">
               <a
-                routerLink="/projects"
-                class="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-sky-600/20 transition-all hover:-translate-y-0.5 hover:bg-sky-500 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
-              >
-                <span>View My Projects</span>
-                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <path d="M5 12h14M12 5l7 7-7 7" />
-                </svg>
-              </a>
-
-              <a
                 [href]="profile.cvDownloadUrl"
                 [attr.download]="profile.cvFileName"
-                class="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition-all hover:-translate-y-0.5 hover:border-sky-500/60 hover:text-sky-600 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-sky-400/60 dark:hover:text-sky-300"
+                class="tap-y inline-flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-sky-600/20 transition-all hover:-translate-y-0.5 hover:bg-sky-800 dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
               >
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
@@ -70,8 +60,18 @@ import { PROFILE_DATA } from '../../data/cv.data';
               </a>
 
               <a
+                routerLink="/projects"
+                class="tap-y inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-5 py-3 text-sm font-semibold text-slate-800 transition-all hover:-translate-y-0.5 hover:border-sky-500/60 hover:text-sky-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:border-sky-400/60 dark:hover:text-sky-300"
+              >
+                <span>View My Projects</span>
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </a>
+
+              <a
                 routerLink="/contact"
-                class="inline-flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-200/70 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white"
+                class="tap-y inline-flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-200/70 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white"
               >
                 <span>Contact Me</span>
               </a>
@@ -83,7 +83,7 @@ import { PROFILE_DATA } from '../../data/cv.data';
                 [href]="profile.linkedinUrl"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="inline-flex items-center gap-2 transition-colors hover:text-sky-600 dark:hover:text-sky-300"
+                class="tap-y inline-flex items-center gap-2 transition-colors hover:text-sky-600 dark:hover:text-sky-300"
               >
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                   <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77Z" />
@@ -93,7 +93,7 @@ import { PROFILE_DATA } from '../../data/cv.data';
 
               <a
                 [href]="'mailto:' + profile.email"
-                class="inline-flex items-center gap-2 transition-colors hover:text-sky-600 dark:hover:text-sky-300"
+                class="tap-y inline-flex items-center gap-2 transition-colors hover:text-sky-600 dark:hover:text-sky-300"
               >
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
                   <rect width="20" height="16" x="2" y="4" rx="2" />
@@ -123,7 +123,8 @@ import { PROFILE_DATA } from '../../data/cv.data';
                   <button
                     type="button"
                     (click)="activeTab.set('backend')"
-                    class="rounded-md px-2.5 py-1 transition-colors cursor-pointer"
+                    [attr.aria-pressed]="activeTab() === 'backend'"
+                    class="tap-y rounded-md px-2.5 py-1 transition-colors cursor-pointer"
                     [class]="
                       activeTab() === 'backend'
                         ? 'bg-white text-sky-700 shadow-2xs dark:bg-slate-950 dark:text-sky-300'
@@ -135,7 +136,8 @@ import { PROFILE_DATA } from '../../data/cv.data';
                   <button
                     type="button"
                     (click)="activeTab.set('frontend')"
-                    class="rounded-md px-2.5 py-1 transition-colors cursor-pointer"
+                    [attr.aria-pressed]="activeTab() === 'frontend'"
+                    class="tap-y rounded-md px-2.5 py-1 transition-colors cursor-pointer"
                     [class]="
                       activeTab() === 'frontend'
                         ? 'bg-white text-sky-700 shadow-2xs dark:bg-slate-950 dark:text-sky-300'
@@ -150,7 +152,7 @@ import { PROFILE_DATA } from '../../data/cv.data';
               <!-- Code Preview -->
               <div class="p-5 font-mono text-xs leading-6 sm:text-[13px]">
                 @if (activeTab() === 'backend') {
-                  <pre class="overflow-x-auto text-slate-700 dark:text-slate-300"><code><span class="text-indigo-600 dark:text-indigo-400">public sealed class</span> <span class="text-sky-600 dark:text-sky-300">DeveloperProfile</span>
+                  <pre class="whitespace-pre-wrap break-words text-slate-700 dark:text-slate-300"><code><span class="text-indigo-600 dark:text-indigo-400">public sealed class</span> <span class="text-sky-600 dark:text-sky-300">DeveloperProfile</span>
 &#123;
   <span class="text-indigo-600 dark:text-indigo-400">public string</span> Name =&gt; <span class="text-emerald-600 dark:text-emerald-400">"Alessandro Ianniello"</span>;
   <span class="text-indigo-600 dark:text-indigo-400">public string</span> Role =&gt; <span class="text-emerald-600 dark:text-emerald-400">"Full Stack Developer"</span>;
@@ -163,7 +165,7 @@ import { PROFILE_DATA } from '../../data/cv.data';
   ];
 &#125;</code></pre>
                 } @else {
-                  <pre class="overflow-x-auto text-slate-700 dark:text-slate-300"><code><span class="text-indigo-600 dark:text-indigo-400">export const</span> <span class="text-sky-600 dark:text-sky-300">frontendStack</span> = &#123;
+                  <pre class="whitespace-pre-wrap break-words text-slate-700 dark:text-slate-300"><code><span class="text-indigo-600 dark:text-indigo-400">export const</span> <span class="text-sky-600 dark:text-sky-300">frontendStack</span> = &#123;
   framework: <span class="text-emerald-600 dark:text-emerald-400">'Angular'</span>,
   language: <span class="text-emerald-600 dark:text-emerald-400">'TypeScript'</span>,
   reactive: <span class="text-emerald-600 dark:text-emerald-400">'RxJS'</span>,

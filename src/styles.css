@@ -4,6 +4,9 @@
 @theme {
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Tailwind's default sky-600 (#0284c7) is 3.8-4.1:1 on light surfaces; this keeps the hue and reaches 5.9:1 on white. */
+  --color-sky-600: #0369a1;
 }
 
 @layer base {
@@ -19,6 +22,17 @@
 
   #main-content:focus {
     outline: none;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p,
+  li {
+    text-wrap: pretty;
   }
 }
 
@@ -41,8 +55,9 @@
   flex: 1 1 auto;
 }
 
+/* Opacity only and no fill-forwards: a lingering transform would make the page the containing block of position:fixed overlays. */
 #main-content > :not(router-outlet):not(app-hero) {
-  animation: pageEnter 0.22s ease-out both;
+  animation: pageEnter 0.22s ease-out backwards;
 }
 
 /* Gradient replacement for a large blurred element (blur filters are costly on low-end GPUs). */
@@ -82,24 +97,42 @@
 @keyframes pageEnter {
   from {
     opacity: 0;
-    transform: translateY(6px);
   }
   to {
     opacity: 1;
-    transform: none;
   }
 }
 
 .animate-fade-up {
-  animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) backwards;
 }
 
+/* Touch-friendly hit areas: 44 px minimum on phones and coarse pointers, unchanged on desktop. */
+@media (pointer: coarse), (max-width: 639px) {
+  .tap-y {
+    min-height: 2.75rem;
+  }
+
+  .tap-xy {
+    min-height: 2.75rem;
+    min-width: 2.75rem;
+  }
+}
+
+/* Reduced motion: drop movement, keep colour and state feedback. */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation: none !important;
-    transition: none !important;
-    scroll-behavior: auto !important;
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-fade-up,
+  #main-content > :not(router-outlet):not(app-hero) {
+    animation: none;
+  }
+
+  .hover\:-translate-y-0\.5:hover,
+  .group:hover .group-hover\:scale-105 {
+    translate: none;
+    scale: none;
   }
 }

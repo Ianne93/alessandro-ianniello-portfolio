@@ -10,9 +10,9 @@ import { PROFILE_DATA } from '../../data/cv.data';
           <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-600 dark:text-sky-400">
             01 / About Me
           </p>
-          <h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+          <h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
             Enterprise reliability meets full stack craft
-          </h2>
+          </h1>
         </div>
 
         <div class="mt-10 grid gap-10 lg:grid-cols-12 lg:items-start">
@@ -77,9 +77,9 @@ import { PROFILE_DATA } from '../../data/cv.data';
                     }
                   }
                 </div>
-                <h3 class="mt-4 text-base font-semibold text-slate-900 dark:text-white">
+                <h2 class="mt-4 text-base font-semibold text-slate-900 dark:text-white">
                   {{ item.title }}
-                </h3>
+                </h2>
                 <p class="mt-1.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
                   {{ item.description }}
                 </p>

@@ -21,13 +21,13 @@ interface NavLink {
       "
     >
       <nav
-        class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8"
+        class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8"
         aria-label="Primary navigation"
       >
         <a
           routerLink="/"
           aria-label="Home"
-          class="group flex items-center gap-2.5 rounded-lg text-sm font-semibold tracking-tight text-slate-900 dark:text-slate-100"
+          class="tap-y group flex items-center gap-2.5 rounded-lg text-sm font-semibold tracking-tight text-slate-900 dark:text-slate-100"
         >
           <span
             class="flex h-9 w-9 items-center justify-center rounded-lg border border-sky-500/30 bg-sky-500/10 font-mono text-xs font-bold text-sky-600 transition-transform duration-200 group-hover:scale-105 dark:border-sky-400/30 dark:bg-sky-400/10 dark:text-sky-300"
@@ -67,7 +67,7 @@ interface NavLink {
               themeService.theme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
             "
             [attr.aria-pressed]="themeService.theme() === 'dark'"
-            class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:border-sky-400/60 hover:text-sky-600 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:border-sky-400/50 dark:hover:text-sky-300 cursor-pointer"
+            class="tap-xy inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:border-sky-400/60 hover:text-sky-600 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:border-sky-400/50 dark:hover:text-sky-300 cursor-pointer"
           >
             @if (themeService.theme() === 'dark') {
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -80,6 +80,14 @@ interface NavLink {
               </svg>
             }
           </button>
+
+          <!-- Always-visible Contact entry on phones (CV lives in the menu) -->
+          <a
+            routerLink="/contact"
+            class="tap-y inline-flex items-center rounded-lg bg-sky-600 px-3 text-xs font-semibold text-white transition-colors hover:bg-sky-800 sm:hidden dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+          >
+            Contact
+          </a>
 
           <a
             [href]="profile.cvDownloadUrl"
@@ -101,7 +109,7 @@ interface NavLink {
             [attr.aria-expanded]="mobileOpen()"
             aria-controls="mobile-nav-menu"
             aria-label="Toggle navigation menu"
-            class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 lg:hidden dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300 cursor-pointer"
+            class="tap-xy inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 lg:hidden dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300 cursor-pointer"
           >
             @if (mobileOpen()) {
               <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -131,7 +139,7 @@ interface NavLink {
                 [routerLinkActiveOptions]="{ exact: true }"
                 ariaCurrentWhenActive="page"
                 (click)="mobileOpen.set(false)"
-                class="rounded-lg px-3 py-2.5 text-sm font-medium transition-colors"
+                class="tap-y flex items-center rounded-lg px-3 py-2.5 text-sm font-medium transition-colors"
                 [class]="
                   mrla.isActive
                     ? 'bg-sky-500/10 text-sky-600 dark:bg-sky-400/10 dark:text-sky-300'
@@ -145,7 +153,7 @@ interface NavLink {
               [href]="profile.cvDownloadUrl"
               [attr.download]="profile.cvFileName"
               (click)="mobileOpen.set(false)"
-              class="mt-2 inline-flex items-center justify-center gap-2 rounded-lg border border-sky-500/30 bg-sky-500/10 px-3 py-2.5 text-sm font-semibold text-sky-700 dark:border-sky-400/30 dark:bg-sky-400/10 dark:text-sky-300"
+              class="tap-y mt-2 inline-flex items-center justify-center gap-2 rounded-lg border border-sky-500/30 bg-sky-500/10 px-3 py-2.5 text-sm font-semibold text-sky-700 dark:border-sky-400/30 dark:bg-sky-400/10 dark:text-sky-300"
             >
               Download CV (PDF)
             </a>
@@ -164,11 +172,8 @@ export class NavbarComponent {
 
   readonly navLinks: NavLink[] = [
     { path: '/', label: 'Home' },
-    { path: '/about', label: 'About' },
-    { path: '/experience', label: 'Experience' },
-    { path: '/skills', label: 'Skills' },
+    { path: '/profile', label: 'Resume' },
     { path: '/projects', label: 'Projects' },
-    { path: '/education', label: 'Education' },
     { path: '/contact', label: 'Contact' },
   ];
 

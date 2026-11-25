@@ -1,4 +1,5 @@
-import { Injectable, signal } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
+import { DOCUMENT, Injectable, PLATFORM_ID, inject, signal } from '@angular/core';
 
 export type ThemeMode = 'dark' | 'light';
 
@@ -8,6 +9,9 @@ const STORAGE_KEY = 'ai-portfolio-theme';
   providedIn: 'root',
 })
 export class ThemeService {
+  private readonly document = inject(DOCUMENT);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+
   readonly theme = signal<ThemeMode>(this.getInitialTheme());
 
   constructor() {
@@ -16,7 +20,7 @@ export class ThemeService {
 
   toggle(): void {
     const next: ThemeMode = this.theme() === 'dark' ? 'light' : 'dark';
-    const root = document.documentElement;
+    const root = this.document.documentElement;
 
     // Disable all transitions while colors flip, then restore them once the new frame is painted.
     root.classList.add('theme-switching');
@@ -32,11 +36,11 @@ export class ThemeService {
   }
 
   private applyToDocument(mode: ThemeMode): void {
-    const root = document.documentElement;
+    const root = this.document.documentElement;
     root.classList.toggle('dark', mode === 'dark');
     root.style.colorScheme = mode;
 
-    document
+    this.document
       .querySelector('meta[name="theme-color"]')
       ?.setAttribute('content', mode === 'dark' ? '#090d16' : '#f8fafc');
   }
@@ -50,6 +54,10 @@ export class ThemeService {
   }
 
   private getInitialTheme(): ThemeMode {
+    // Prerendering runs on the server, which has no stored preference.
+    if (!this.isBrowser) {
+      return 'dark';
+    }
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved === 'light' || saved === 'dark') {

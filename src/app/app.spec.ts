@@ -38,18 +38,27 @@ describe('Portfolio App', () => {
     expect(cvLink?.getAttribute('href')).toBe('assets/Alessandro_Ianniello_CV.pdf');
   });
 
-  it('should render only the requested page instead of the full CV', async () => {
-    const { el } = await renderAt('/experience');
+  it('should group the CV sections on the profile page without projects or contact', async () => {
+    const { el } = await renderAt('/profile');
     const main = el.querySelector('main') as HTMLElement;
 
-    expect(main.textContent).toContain('Career timeline');
-    expect(main.querySelector('h1')).toBeNull();
-    expect(main.textContent).not.toContain('Core stack');
+    expect(main.querySelector('h1')?.textContent).toContain('Enterprise reliability');
+    for (const id of ['about', 'experience', 'skills', 'education']) {
+      expect(main.querySelector(`#${id}`), id).not.toBeNull();
+    }
+    expect(main.querySelector('#projects')).toBeNull();
     expect(main.textContent).not.toContain("Let's connect");
   });
 
+  it('should expose exactly one h1 per page', async () => {
+    for (const url of ['/', '/profile', '/projects', '/contact']) {
+      const { el } = await renderAt(url);
+      expect(el.querySelectorAll('h1').length, url).toBe(1);
+    }
+  });
+
   it('should not expose sensitive personal details like date of birth or phone number', async () => {
-    for (const url of ['/', '/about', '/contact']) {
+    for (const url of ['/', '/profile', '/contact']) {
       const { el } = await renderAt(url);
       const text = el.textContent ?? '';
 
@@ -59,33 +68,89 @@ describe('Portfolio App', () => {
   });
 
   it('should expose a navigation link for every page and mark the active one', async () => {
-    const { el } = await renderAt('/skills');
+    const { el } = await renderAt('/profile');
     const desktopLinks = Array.from(el.querySelectorAll<HTMLAnchorElement>('nav a[href^="/"]'));
     const hrefs = desktopLinks.map((a) => a.getAttribute('href'));
 
-    for (const path of ['/', '/about', '/experience', '/skills', '/projects', '/education', '/contact']) {
+    for (const path of ['/', '/profile', '/projects', '/contact']) {
       expect(hrefs).toContain(path);
     }
+    for (const path of ['/about', '/experience', '/skills', '/education']) {
+      expect(hrefs).not.toContain(path);
+    }
+    expect(desktopLinks.find((link) => link.getAttribute('href') === '/profile')?.textContent?.trim()).toBe('Resume');
 
     const current = el.querySelectorAll('nav a[aria-current="page"]');
     expect(current.length).toBe(1);
-    expect(current[0].getAttribute('href')).toBe('/skills');
+    expect(current[0].getAttribute('href')).toBe('/profile');
+  });
+
+  it('should provide the four pages in the mobile menu and close it on navigation', async () => {
+    const { fixture, el } = await renderAt('/profile');
+    const toggle = el.querySelector<HTMLButtonElement>('button[aria-controls="mobile-nav-menu"]')!;
+    toggle.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+    const menu = el.querySelector<HTMLElement>('#mobile-nav-menu')!;
+    const links = Array.from(menu.querySelectorAll<HTMLAnchorElement>('a[href^="/"]'));
+    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+      '/', '/profile', '/projects', '/contact',
+    ]);
+    expect(links[1].textContent?.trim()).toBe('Resume');
+    expect(menu.querySelector('a[aria-current="page"]')?.getAttribute('href')).toBe('/profile');
+
+    links[2].click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(TestBed.inject(Router).url).toBe('/projects');
+  });
+
+  it('should retain the skills filters in the profile', async () => {
+    const { fixture, el } = await renderAt('/profile');
+    const group = el.querySelector<HTMLElement>('[aria-label="Filter skills by category"]')!;
+    const buttons = group.querySelectorAll<HTMLButtonElement>('button');
+    expect(buttons[0].getAttribute('aria-pressed')).toBe('true');
+    buttons[1].click();
+    fixture.detectChanges();
+    expect(buttons[0].getAttribute('aria-pressed')).toBe('false');
+    expect(buttons[1].getAttribute('aria-pressed')).toBe('true');
+    expect(el.querySelectorAll('#skills article').length).toBe(1);
   });
 
   it('should set a distinct title, description and canonical URL for each page', async () => {
+    await renderAt('/profile');
+    expect(TestBed.inject(Title).getTitle()).toBe('Profile | Alessandro Ianniello');
+    expect(document.head.querySelector('meta[name="description"]')?.getAttribute('content')).toContain(
+      'professional experience',
+    );
+    expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
+      'https://alessandroianniello.dev/profile/',
+    );
     await renderAt('/projects');
     expect(TestBed.inject(Title).getTitle()).toBe('Projects | Alessandro Ianniello');
     expect(document.head.querySelector('meta[name="description"]')?.getAttribute('content')).toContain(
       'projects',
     );
     expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
-      'https://alessandroianniello.dev/projects',
+      'https://alessandroianniello.dev/projects/',
     );
 
     await TestBed.inject(Router).navigateByUrl('/');
     expect(TestBed.inject(Title).getTitle()).toBe(
       'Alessandro Ianniello | Full Stack Developer (.NET & Angular)',
     );
+  });
+
+  it('should redirect former CV routes to the profile', async () => {
+    await renderAt('/');
+    const router = TestBed.inject(Router);
+    for (const path of ['/about', '/experience', '/skills', '/education']) {
+      await router.navigateByUrl(path);
+      expect(router.url, path).toBe('/profile');
+    }
   });
 
   it('should redirect unknown routes to home', async () => {
@@ -145,5 +210,74 @@ describe('Portfolio App', () => {
       message: 'We would love to discuss a .NET and Angular role.',
     });
     expect(component.contactForm.valid).toBe(true);
+  });
+
+  it('should open the project dialog, move focus into it, trap Tab, and restore focus on Escape', async () => {
+    const { fixture, el } = await renderAt('/projects');
+    const trigger = el.querySelector<HTMLButtonElement>('button[aria-haspopup="dialog"]')!;
+    trigger.focus();
+    trigger.click();
+    fixture.detectChanges();
+    await fixture.whenStable();
+
+    const dialog = el.querySelector<HTMLElement>('[role="dialog"]')!;
+    expect(dialog).not.toBeNull();
+    expect(dialog.getAttribute('aria-labelledby')).toBeTruthy();
+    expect(dialog.contains(document.activeElement)).toBe(true);
+    expect(document.body.classList.contains('overflow-hidden')).toBe(true);
+
+    // Tab from the last control wraps to the first instead of leaving the dialog.
+    const controls = dialog.querySelectorAll<HTMLElement>('a[href], button:not([disabled])');
+    const last = controls[controls.length - 1];
+    last.focus();
+    dialog.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true }));
+    expect(dialog.contains(document.activeElement)).toBe(true);
+    expect(document.activeElement).toBe(controls[0]);
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    fixture.detectChanges();
+    expect(el.querySelector('[role="dialog"]')).toBeNull();
+    expect(document.body.classList.contains('overflow-hidden')).toBe(false);
+    expect(document.activeElement).toBe(trigger);
+  });
+
+  it('should expose pressed state on the project filters', async () => {
+    const { fixture, el } = await renderAt('/projects');
+    const group = el.querySelector('[aria-label="Filter projects by category"]')!;
+    const buttons = Array.from(group.querySelectorAll('button'));
+
+    expect(buttons[0].getAttribute('aria-pressed')).toBe('true');
+    buttons[1].click();
+    fixture.detectChanges();
+    expect(buttons[0].getAttribute('aria-pressed')).toBe('false');
+    expect(buttons[1].getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('should collapse long responsibility lists without removing them from the page', async () => {
+    const { fixture, el } = await renderAt('/profile');
+    const items = Array.from(el.querySelectorAll('#experience article ul li'));
+    const toggle = el.querySelector<HTMLButtonElement>('#experience button[aria-expanded]')!;
+
+    expect(items.length).toBeGreaterThan(4);
+    expect(items.filter((li) => li.classList.contains('hidden')).length).toBe(items.length - 4);
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+
+    toggle.click();
+    fixture.detectChanges();
+    expect(items.some((li) => li.classList.contains('hidden'))).toBe(false);
+    expect(toggle.getAttribute('aria-expanded')).toBe('true');
+  });
+
+  it('should only reference error messages from inputs that are invalid', async () => {
+    const { fixture, el } = await renderAt('/contact');
+    const name = el.querySelector<HTMLInputElement>('#contact-name')!;
+
+    expect(name.hasAttribute('aria-describedby')).toBe(false);
+    expect(name.getAttribute('autocomplete')).toBe('name');
+
+    name.dispatchEvent(new Event('blur'));
+    fixture.detectChanges();
+    expect(name.getAttribute('aria-describedby')).toBe('contact-name-error');
+    expect(el.querySelector('#contact-name-error')).not.toBeNull();
   });
 });

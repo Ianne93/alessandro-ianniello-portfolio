@@ -15,27 +15,27 @@ import { PROFILE_DATA } from '../../data/cv.data';
             [href]="profile.linkedinUrl"
             target="_blank"
             rel="noopener noreferrer"
-            class="transition-colors hover:text-sky-600 dark:hover:text-sky-300"
+            class="tap-y inline-flex items-center transition-colors hover:text-sky-600 dark:hover:text-sky-300"
           >
             LinkedIn
           </a>
           <a
             [href]="'mailto:' + profile.email"
-            class="transition-colors hover:text-sky-600 dark:hover:text-sky-300"
+            class="tap-y inline-flex items-center transition-colors hover:text-sky-600 dark:hover:text-sky-300"
           >
             Email
           </a>
           <a
             [href]="profile.cvDownloadUrl"
             [attr.download]="profile.cvFileName"
-            class="transition-colors hover:text-sky-600 dark:hover:text-sky-300"
+            class="tap-y inline-flex items-center transition-colors hover:text-sky-600 dark:hover:text-sky-300"
           >
             Download CV
           </a>
           <button
             type="button"
             (click)="scrollToTop()"
-            class="cursor-pointer font-semibold text-slate-700 transition-colors hover:text-sky-600 dark:text-slate-300 dark:hover:text-sky-300"
+            class="tap-y cursor-pointer font-semibold text-slate-700 transition-colors hover:text-sky-600 dark:text-slate-300 dark:hover:text-sky-300"
           >
             Back to top &uarr;
           </button>

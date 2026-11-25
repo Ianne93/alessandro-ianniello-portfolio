@@ -36,6 +36,17 @@ ng build
 
 This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
 
+The four pages (Home, Profile, Projects and Contact) are prerendered to static HTML (`outputMode: "static"`), so each page ships its own title, description, canonical URL and `<h1>`. Profile combines the background, experience, skills and education sections. The former `/about`, `/experience`, `/skills` and `/education` routes redirect to `/profile`. Cloudflare Pages serves each route as a folder (`/profile` redirects to `/profile/`), which is why canonical URLs and `public/sitemap.xml` end with a slash.
+
+## Deploying to Cloudflare Pages
+
+```bash
+ng build
+wrangler pages deploy dist/alessandro-ianniello-portfolio/browser --project-name=alessandro-portfolio --branch=main
+```
+
+`public/_headers` sets long-lived caching for hashed JS/CSS, and `functions/api/contact.js` is deployed together with the static files.
+
 ## Running unit tests
 
 To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:

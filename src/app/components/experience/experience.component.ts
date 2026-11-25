@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, signal } from '@angular/core';
 import { EXPERIENCE_LIST } from '../../data/cv.data';
 
 @Component({
@@ -69,10 +69,13 @@ import { EXPERIENCE_LIST } from '../../data/cv.data';
                   }
                 </div>
 
-                <!-- Responsibilities -->
+                <!-- Responsibilities: all stay in the DOM; the rest are visually collapsed -->
                 <ul class="mt-6 grid gap-2.5 sm:grid-cols-2">
-                  @for (resp of exp.responsibilities; track resp) {
-                    <li class="flex items-start gap-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+                  @for (resp of exp.responsibilities; track resp; let i = $index) {
+                    <li
+                      class="flex items-start gap-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-300"
+                      [class.hidden]="i >= previewCount && !isExpanded(exp.company)"
+                    >
                       <svg
                         class="mt-1 h-4 w-4 shrink-0 text-sky-600 dark:text-sky-400"
                         viewBox="0 0 24 24"
@@ -88,6 +91,21 @@ import { EXPERIENCE_LIST } from '../../data/cv.data';
                     </li>
                   }
                 </ul>
+
+                @if (exp.responsibilities.length > previewCount) {
+                  <button
+                    type="button"
+                    (click)="toggle(exp.company)"
+                    [attr.aria-expanded]="isExpanded(exp.company)"
+                    class="tap-y mt-4 inline-flex items-center text-sm font-semibold text-sky-600 transition-colors hover:text-sky-800 dark:text-sky-400 dark:hover:text-sky-300 cursor-pointer"
+                  >
+                    {{
+                      isExpanded(exp.company)
+                        ? 'Show fewer responsibilities'
+                        : 'Show all ' + exp.responsibilities.length + ' responsibilities'
+                    }}
+                  </button>
+                }
 
                 <!-- Technologies Used -->
                 <div class="mt-6 border-t border-slate-200/80 pt-5 dark:border-slate-800/80">
@@ -114,4 +132,16 @@ import { EXPERIENCE_LIST } from '../../data/cv.data';
 })
 export class ExperienceComponent {
   readonly experiences = EXPERIENCE_LIST;
+  readonly previewCount = 4;
+  private readonly expanded = signal<readonly string[]>([]);
+
+  isExpanded(company: string): boolean {
+    return this.expanded().includes(company);
+  }
+
+  toggle(company: string): void {
+    this.expanded.update((list) =>
+      list.includes(company) ? list.filter((c) => c !== company) : [...list, company]
+    );
+  }
 }

@@ -19,7 +19,9 @@ export class SeoTitleStrategy extends TitleStrategy {
     const pageTitle = this.buildTitle(snapshot);
     const title = pageTitle ? `${pageTitle} | ${SITE_NAME}` : DEFAULT_TITLE;
     const description = (this.deepest(snapshot.root).data['description'] as string) ?? DEFAULT_DESCRIPTION;
-    const url = `${SITE_URL}${snapshot.url.split(/[?#]/)[0]}`.replace(/\/$/, '') || SITE_URL;
+    // Pages serves each prerendered route as a folder, so the final URL ends with a slash.
+    const path = snapshot.url.split(/[?#]/)[0].replace(/\/+$/, '');
+    const url = path ? `${SITE_URL}${path}/` : SITE_URL;
 
     this.title.setTitle(title);
     this.meta.updateTag({ name: 'description', content: description });
