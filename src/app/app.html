@@ -1,0 +1,17 @@
+<a
+  href="#main-content"
+  (click)="skipToContent($event)"
+  class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:rounded-lg focus:bg-sky-600 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white"
+>
+  Skip to main content
+</a>
+
+<div class="flex min-h-screen flex-col">
+  <app-navbar />
+
+  <main #main id="main-content" tabindex="-1" class="flex flex-1 flex-col">
+    <router-outlet />
+  </main>
+
+  <app-footer />
+</div>
