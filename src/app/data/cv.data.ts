@@ -10,19 +10,21 @@ export const PROFILE_DATA: ProfileData = {
   name: 'Alessandro Ianniello',
   initials: 'AI',
   roleTitle: 'Full Stack Developer | .NET & Angular',
+  role: 'Full Stack Developer',
   tagline:
     'Full Stack Developer with 3 years of experience building and maintaining enterprise web applications in Microsoft and Angular ecosystems — from REST APIs and SQL Server optimization to responsive UI delivery.',
   location: 'Turin, Italy',
   email: 'alessandro.ianniello@hotmail.it',
   linkedinUrl: 'https://www.linkedin.com/in/a-ianniello',
   linkedinLabel: 'linkedin.com/in/a-ianniello',
+  telephone: '+39 347 83 69 205',
   // Add GitHub URL here when available:
   // githubUrl: 'https://github.com/your-username',
   // githubLabel: 'github.com/your-username',
   cvDownloadUrl: 'assets/Alessandro_Ianniello_CV.pdf',
   cvFileName: 'Alessandro_Ianniello_CV.pdf',
   aboutParagraphs: [
-    'I am a Full Stack Developer with 3 years of hands-on experience developing and maintaining enterprise web applications in a Microsoft environment. My core work centers on C#, .NET, ASP.NET Web API, SQL Server, and Angular — spanning REST API design, debugging, corrective and evolutive maintenance, data integration, and application support.',
+    'I am a Full Stack Developer with 3 years of hands-on experience developing and maintaining enterprise web applications in a Microsoft environment. My core work centers on C#, .NET, ASP.NET Web API, SQL Server, and Angular, spanning REST API design, debugging, corrective and evolutive maintenance, data integration, and application support.',
     'Experienced working within Agile teams, I contribute across every phase of the software lifecycle: technical analysis, development, testing, and maintenance. Alongside my enterprise work, I am consolidating my end-to-end architecture and cloud-native skills through independent projects with Angular, .NET, Docker, and React.',
   ],
   highlights: [
@@ -141,7 +143,7 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
       'Developed and maintained full stack enterprise web applications using Angular and .NET.',
       'Designed, implemented, and integrated REST APIs with ASP.NET Web API and C#.',
       'Performed backend debugging, refactoring, and corrective/evolutive maintenance across web and .NET Windows Forms desktop applications.',
-      'Managed SQL Server databases, writing and optimizing T-SQL queries for enterprise modules.',
+      'Managed SQL Server databases, writing and optimizing SQL queries for enterprise modules.',
       'Built responsive frontend interfaces with Angular, TypeScript, HTML5, CSS3, and Bootstrap, translating Figma prototypes into production UI.',
       'Delivered new features on existing enterprise modules and supported data integration workflows via Microsoft PowerApps.',
       'Created web scraping and automated testing solutions with Node.js.',
@@ -154,7 +156,7 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
       'Angular',
       'TypeScript',
       'SQL Server',
-      'T-SQL',
+      'SQL',
       'Bootstrap',
       'HTML5 / CSS3',
       'Windows Forms',
@@ -162,6 +164,7 @@ export const EXPERIENCE_LIST: ExperienceItem[] = [
       'PowerApps',
       'ServiceNow',
       'Figma',
+      'REST API'
     ],
   },
 ];
@@ -252,6 +255,29 @@ export const PROJECTS_LIST: ProjectItem[] = [
       'Backward-compatible integration with existing internal systems',
     ],
   },
+  {
+    id: 'global-claims',
+    title: 'Global Claims',
+    category: 'enterprise',
+    categoryLabel: 'Enterprise Key Project',
+    shortDescription:
+      'Development of automated web scraping solutions to extract and process data from web platforms, leveraging browser automation and AI-assisted development.',
+    technologies: [
+      'JavaScript',
+      'TypeScript',
+      'Node.js',
+      'Playwright',
+      'Chromium',
+      'AI-Assisted Development',
+    ],
+    features: [
+      'Automated browser interactions and web data extraction using Playwright and Chromium',
+      'Development of scraping scripts and automation workflows with Node.js',
+      'Data extraction and processing using JavaScript and TypeScript',
+      'AI-assisted development to improve automation workflows and accelerate implementation',
+    ],
+  },
+
   {
     id: 'fullstack-angular-dotnet-docker',
     title: 'Full Stack Web Application',

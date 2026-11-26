@@ -42,7 +42,7 @@ export class ThemeService {
 
     this.document
       .querySelector('meta[name="theme-color"]')
-      ?.setAttribute('content', mode === 'dark' ? '#090d16' : '#f8fafc');
+      ?.setAttribute('content', mode === 'dark' ? '#0a0a0c' : '#fafafa');
   }
 
   private persist(mode: ThemeMode): void {

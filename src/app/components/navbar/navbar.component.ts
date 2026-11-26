@@ -13,12 +13,8 @@ interface NavLink {
   imports: [RouterLink, RouterLinkActive],
   template: `
     <header
-      class="sticky top-0 z-50 border-b transition-colors md:backdrop-blur-md"
-      [class]="
-        isScrolled()
-          ? 'border-slate-200/80 bg-white/95 shadow-sm md:bg-white/85 dark:border-slate-800/80 dark:bg-[#090d16]/95 dark:md:bg-[#090d16]/85'
-          : 'border-transparent bg-slate-50/95 md:bg-slate-50/70 dark:bg-[#090d16]/95 dark:md:bg-[#090d16]/70'
-      "
+      class="sticky top-0 z-50 border-b bg-[var(--bg-canvas)]/90 backdrop-blur-sm transition-colors duration-[140ms]"
+      [class]="isScrolled() ? 'border-[var(--border-subtle)]' : 'border-transparent'"
     >
       <nav
         class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8"
@@ -27,10 +23,10 @@ interface NavLink {
         <a
           routerLink="/"
           aria-label="Home"
-          class="tap-y group flex items-center gap-2.5 rounded-lg text-sm font-semibold tracking-tight text-slate-900 dark:text-slate-100"
+          class="tap-y ui-control group inline-flex items-center gap-2.5 rounded-sm text-sm font-semibold tracking-tight text-[var(--text-primary)]"
         >
           <span
-            class="flex h-9 w-9 items-center justify-center rounded-lg border border-sky-500/30 bg-sky-500/10 font-mono text-xs font-bold text-sky-600 transition-transform duration-200 group-hover:scale-105 dark:border-sky-400/30 dark:bg-sky-400/10 dark:text-sky-300"
+            class="flex h-9 w-9 items-center justify-center rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-surface)] font-mono text-xs font-bold text-[var(--text-primary)] transition-colors duration-[140ms] group-hover:border-[var(--accent)] group-hover:text-[var(--accent)]"
           >
             {{ profile.initials }}
           </span>
@@ -46,11 +42,11 @@ interface NavLink {
               #rla="routerLinkActive"
               [routerLinkActiveOptions]="{ exact: true }"
               ariaCurrentWhenActive="page"
-              class="rounded-lg px-3 py-2 text-sm font-medium transition-colors"
+              class="ui-control rounded-sm px-3 py-2 text-sm font-medium"
               [class]="
                 rla.isActive
-                  ? 'bg-sky-500/10 text-sky-600 dark:bg-sky-400/10 dark:text-sky-300'
-                  : 'text-slate-600 hover:bg-slate-200/60 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/70 dark:hover:text-white'
+                  ? 'bg-[var(--accent-subtle)] text-[var(--accent)]'
+                  : 'text-[var(--text-secondary)] hover:bg-[var(--bg-surface-2)] hover:text-[var(--text-primary)]'
               "
             >
               {{ link.label }}
@@ -67,7 +63,7 @@ interface NavLink {
               themeService.theme() === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'
             "
             [attr.aria-pressed]="themeService.theme() === 'dark'"
-            class="tap-xy inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors hover:border-sky-400/60 hover:text-sky-600 dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300 dark:hover:border-sky-400/50 dark:hover:text-sky-300 cursor-pointer"
+            class="tap-xy ui-control inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
           >
             @if (themeService.theme() === 'dark') {
               <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -84,7 +80,7 @@ interface NavLink {
           <!-- Always-visible Contact entry on phones (CV lives in the menu) -->
           <a
             routerLink="/contact"
-            class="tap-y inline-flex items-center rounded-lg bg-sky-600 px-3 text-xs font-semibold text-white transition-colors hover:bg-sky-800 sm:hidden dark:bg-sky-500 dark:text-slate-950 dark:hover:bg-sky-400"
+            class="tap-y ui-control inline-flex items-center rounded-sm bg-[var(--accent)] px-3 text-xs font-semibold text-[var(--accent-fg)] hover:bg-[var(--accent-hover)] sm:hidden"
           >
             Contact
           </a>
@@ -92,9 +88,9 @@ interface NavLink {
           <a
             [href]="profile.cvDownloadUrl"
             [attr.download]="profile.cvFileName"
-            class="hidden sm:inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-800 transition-colors hover:border-sky-500/60 hover:text-sky-600 dark:border-slate-700/80 dark:bg-slate-900 dark:text-slate-200 dark:hover:border-sky-400/60 dark:hover:text-sky-300"
+            class="ui-control group hidden sm:inline-flex items-center gap-1.5 rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
           >
-            <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <svg class="ui-icon h-3.5 w-3.5 group-hover:translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
               <polyline points="7 10 12 15 17 10" />
               <line x1="12" y1="15" x2="12" y2="3" />
@@ -109,7 +105,7 @@ interface NavLink {
             [attr.aria-expanded]="mobileOpen()"
             aria-controls="mobile-nav-menu"
             aria-label="Toggle navigation menu"
-            class="tap-xy inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 lg:hidden dark:border-slate-800 dark:bg-slate-900/80 dark:text-slate-300 cursor-pointer"
+            class="tap-xy ui-control inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--accent)] hover:text-[var(--accent)] lg:hidden"
           >
             @if (mobileOpen()) {
               <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
@@ -128,7 +124,7 @@ interface NavLink {
       @if (mobileOpen()) {
         <div
           id="mobile-nav-menu"
-          class="border-t border-slate-200/80 bg-white px-4 py-3 lg:hidden dark:border-slate-800/80 dark:bg-[#090d16]"
+          class="border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] px-4 py-3 lg:hidden"
         >
           <div class="flex flex-col gap-1">
             @for (link of navLinks; track link.path) {
@@ -139,11 +135,11 @@ interface NavLink {
                 [routerLinkActiveOptions]="{ exact: true }"
                 ariaCurrentWhenActive="page"
                 (click)="mobileOpen.set(false)"
-                class="tap-y flex items-center rounded-lg px-3 py-2.5 text-sm font-medium transition-colors"
+                class="tap-y ui-control flex items-center rounded-sm px-3 py-2.5 text-sm font-medium"
                 [class]="
                   mrla.isActive
-                    ? 'bg-sky-500/10 text-sky-600 dark:bg-sky-400/10 dark:text-sky-300'
-                    : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800/70'
+                    ? 'bg-[var(--accent-subtle)] text-[var(--accent)]'
+                    : 'text-[var(--text-secondary)] hover:bg-[var(--bg-surface-2)] hover:text-[var(--text-primary)]'
                 "
               >
                 {{ link.label }}
@@ -153,7 +149,7 @@ interface NavLink {
               [href]="profile.cvDownloadUrl"
               [attr.download]="profile.cvFileName"
               (click)="mobileOpen.set(false)"
-              class="tap-y mt-2 inline-flex items-center justify-center gap-2 rounded-lg border border-sky-500/30 bg-sky-500/10 px-3 py-2.5 text-sm font-semibold text-sky-700 dark:border-sky-400/30 dark:bg-sky-400/10 dark:text-sky-300"
+              class="tap-y ui-control mt-2 inline-flex items-center justify-center gap-2 rounded-sm border border-[var(--accent-border)] bg-[var(--accent-subtle)] px-3 py-2.5 text-sm font-semibold text-[var(--accent)]"
             >
               Download CV (PDF)
             </a>

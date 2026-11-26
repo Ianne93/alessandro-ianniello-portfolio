@@ -2,9 +2,11 @@ export interface ProfileData {
   name: string;
   initials: string;
   roleTitle: string;
+  role: string;
   tagline: string;
   location: string;
   email: string;
+  telephone: string;
   linkedinUrl: string;
   linkedinLabel: string;
   githubUrl?: string;

@@ -4,40 +4,20 @@ import { PROFILE_DATA } from '../../data/cv.data';
 @Component({
   selector: 'app-footer',
   template: `
-    <footer class="border-t border-slate-200/80 bg-white py-8 dark:border-slate-800/80 dark:bg-[#090d16]">
-      <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-slate-500 sm:flex-row sm:px-6 lg:px-8 dark:text-slate-400">
+    <footer class="border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)]/85 py-8 backdrop-blur-xs">
+      <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-[var(--text-muted)] sm:flex-row sm:px-6 lg:px-8">
         <p>
-          &copy; {{ currentYear }} {{ profile.name }}. Built with Angular, TypeScript &amp; Tailwind CSS.
+          &copy; {{ currentYear }} {{ profile.name }}.
         </p>
 
-        <div class="flex items-center gap-5">
-          <a
-            [href]="profile.linkedinUrl"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="tap-y inline-flex items-center transition-colors hover:text-sky-600 dark:hover:text-sky-300"
-          >
-            LinkedIn
-          </a>
-          <a
-            [href]="'mailto:' + profile.email"
-            class="tap-y inline-flex items-center transition-colors hover:text-sky-600 dark:hover:text-sky-300"
-          >
-            Email
-          </a>
-          <a
-            [href]="profile.cvDownloadUrl"
-            [attr.download]="profile.cvFileName"
-            class="tap-y inline-flex items-center transition-colors hover:text-sky-600 dark:hover:text-sky-300"
-          >
-            Download CV
-          </a>
+        <div class="flex items-center gap-5">          
           <button
             type="button"
             (click)="scrollToTop()"
-            class="tap-y cursor-pointer font-semibold text-slate-700 transition-colors hover:text-sky-600 dark:text-slate-300 dark:hover:text-sky-300"
+            class="tap-y ui-control group inline-flex cursor-pointer items-center gap-1 font-semibold text-[var(--text-secondary)] hover:text-[var(--accent)]"
           >
-            Back to top &uarr;
+            <span>Back to top</span>
+            <span class="ui-icon inline-block group-hover:-translate-y-0.5" aria-hidden="true">&uarr;</span>
           </button>
         </div>
       </div>

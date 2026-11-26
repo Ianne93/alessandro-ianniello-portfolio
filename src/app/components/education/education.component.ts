@@ -4,48 +4,37 @@ import { EDUCATION_LIST } from '../../data/cv.data';
 @Component({
   selector: 'app-education',
   template: `
-    <section id="education" class="py-12 sm:py-16">
+    <section id="education" class="border-t border-[var(--border-subtle)] bg-transparent py-16 sm:py-20 lg:py-24">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="max-w-2xl">
-          <p class="font-mono text-xs font-semibold uppercase tracking-widest text-sky-600 dark:text-sky-400">
-            04 / Education &amp; Training
+        <div class="mb-12 max-w-2xl border-l-2 border-[var(--border-strong)] pl-5 sm:mb-14 sm:pl-6">
+          <p class="mt-4 font-mono text-[clamp(0.8125rem,1.05vw,1rem)] font-semibold uppercase tracking-widest text-[var(--accent)]">
+            Education &amp; Training
           </p>
-          <h2 class="mt-2 text-3xl font-bold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
+          <h2 class="mt-2.5 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-5xl">
             Academies, courses &amp; qualifications
           </h2>
-          <p class="mt-3 text-sm leading-relaxed text-slate-600 sm:text-base dark:text-slate-400">
+          <p class="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
             Continuous technical training across .NET, Angular, Java, and cloud-native fundamentals.
           </p>
         </div>
 
-        <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div class="card-row">
           @for (item of educationItems; track item.institution + item.title) {
             <article
-              class="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 transition-colors hover:border-sky-500/40 dark:border-slate-800/90 dark:bg-[#0f1624] dark:hover:border-sky-400/40"
+              class="flex w-[82vw] max-w-[21rem] shrink-0 snap-start flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 p-6 transition-colors duration-[140ms] hover:border-[var(--border-strong)] sm:w-[22rem]"
             >
               <div>
-                <div class="flex items-center justify-between gap-2">
-                  <span
-                    class="inline-flex rounded-md px-2.5 py-0.5 font-mono text-xs font-medium"
-                    [class]="
-                      item.type === 'certification'
-                        ? 'bg-emerald-500/10 text-emerald-700 dark:bg-emerald-400/10 dark:text-emerald-300'
-                        : item.type === 'diploma'
-                          ? 'bg-indigo-500/10 text-indigo-700 dark:bg-indigo-400/10 dark:text-indigo-300'
-                          : 'bg-sky-500/10 text-sky-700 dark:bg-sky-400/10 dark:text-sky-300'
-                    "
-                  >
-                    {{ item.typeLabel }}
-                  </span>
-                </div>
+                <p class="mt-4 font-mono text-[clamp(0.8125rem,1.05vw,1rem)] font-semibold uppercase tracking-widest text-[var(--accent)]">
+                  {{ item.typeLabel }}
+                </p>
 
-                <h3 class="mt-3.5 text-base font-bold text-slate-900 dark:text-white">
+                <h3 class="mt-3 text-base font-bold text-[var(--text-primary)]">
                   {{ item.title }}
                 </h3>
               </div>
 
-              <p class="mt-3 flex items-center gap-2 text-sm font-medium text-slate-500 dark:text-slate-400">
-                <svg class="h-4 w-4 shrink-0 text-slate-400 dark:text-slate-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <p class="mt-3 flex items-center gap-2 text-sm font-medium text-[var(--text-muted)]">
+                <svg class="h-4 w-4 shrink-0 text-[var(--text-muted)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
                   <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
                   <path d="M6 12v5c3 3 9 3 12 0v-5" />
                 </svg>

@@ -4,19 +4,116 @@
 @theme {
   --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
 
-  /* Tailwind's default sky-600 (#0284c7) is 3.8-4.1:1 on light surfaces; this keeps the hue and reaches 5.9:1 on white. */
-  --color-sky-600: #0369a1;
+:root {
+  --bg-canvas: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-surface-2: #f4f4f5;
+  --bg-surface-hover: #e4e4e7;
+
+  --border-subtle: #e4e4e7;
+  --border-strong: #d4d4d8;
+
+  --text-primary: #111114;
+  --text-secondary: #52525b;
+  --text-muted: #686870;
+
+  --accent: #1d4ed8;
+  --accent-hover: #1e40af;
+  --accent-fg: #ffffff;
+  --accent-subtle: rgba(29, 78, 216, 0.08);
+  --accent-border: rgba(29, 78, 216, 0.35);
+
+  --ease-crisp: cubic-bezier(0.2, 0, 0, 1);
+  --duration-fast: 140ms;
+}
+
+.dark {
+  --bg-canvas: #0a0a0c;
+  --bg-surface: #111114;
+  --bg-surface-2: #17171b;
+  --bg-surface-hover: #1d1d22;
+
+  --border-subtle: #232329;
+  --border-strong: #32323a;
+
+  --text-primary: #ededef;
+  --text-secondary: #a1a1aa;
+  --text-muted: #84848e;
+
+  --accent: #60a5fa;
+  --accent-hover: #93c5fd;
+  --accent-fg: #0a0a0c;
+  --accent-subtle: rgba(96, 165, 250, 0.12);
+  --accent-border: rgba(96, 165, 250, 0.45);
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
     -webkit-text-size-adjust: 100%;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    accent-color: var(--accent);
+    caret-color: var(--accent);
+  }
+
+  body {
+    position: relative;
+    background-color: transparent;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background-image: url('/assets/bg-architecture.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.24;
+    filter: invert(1) hue-rotate(180deg) saturate(0.75);
+    transition: opacity 180ms var(--ease-crisp), filter 180ms var(--ease-crisp);
+  }
+
+  .dark body::before {
+    opacity: 0.42;
+    filter: none;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background: linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--bg-canvas) 62%, transparent) 0%,
+      color-mix(in srgb, var(--bg-canvas) 78%, transparent) 100%
+    );
+  }
+
+  @media (max-width: 639px) {
+    body::before {
+      opacity: 0.16;
+    }
+
+    .dark body::before {
+      opacity: 0.3;
+    }
+  }
+
+  ::selection {
+    background-color: var(--accent-subtle);
+    color: var(--accent);
   }
 
   :focus-visible {
-    outline: 2px solid rgb(56 189 248);
+    outline: 2px solid var(--accent);
     outline-offset: 2px;
   }
 
@@ -34,6 +131,23 @@
   li {
     text-wrap: pretty;
   }
+}
+
+/* Fast, GPU-friendly micro-interactions with crisp deceleration */
+.ui-control {
+  transition-property: color, background-color, border-color, opacity, transform;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-crisp);
+}
+
+.ui-control:active {
+  transform: scale(0.985);
+}
+
+.ui-icon {
+  transition-property: transform;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-crisp);
 }
 
 /* Theme switch: suppress every transition for the frames in which colors flip. */
@@ -55,58 +169,6 @@
   flex: 1 1 auto;
 }
 
-/* Opacity only and no fill-forwards: a lingering transform would make the page the containing block of position:fixed overlays. */
-#main-content > :not(router-outlet):not(app-hero) {
-  animation: pageEnter 0.22s ease-out backwards;
-}
-
-/* Gradient replacement for a large blurred element (blur filters are costly on low-end GPUs). */
-.hero-glow {
-  background: radial-gradient(closest-side, rgb(14 165 233 / 0.14), transparent);
-}
-
-.dark .hero-glow {
-  background: radial-gradient(closest-side, rgb(56 189 248 / 0.14), transparent);
-}
-
-.bg-tech-grid {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.08) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-.dark .bg-tech-grid {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.05) 1px, transparent 1px);
-  background-size: 48px 48px;
-}
-
-@keyframes fadeSlideUp {
-  from {
-    opacity: 0;
-    transform: translateY(12px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-@keyframes pageEnter {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
-.animate-fade-up {
-  animation: fadeSlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-}
-
 /* Touch-friendly hit areas: 44 px minimum on phones and coarse pointers, unchanged on desktop. */
 @media (pointer: coarse), (max-width: 639px) {
   .tap-y {
@@ -119,20 +181,34 @@
   }
 }
 
-/* Reduced motion: drop movement, keep colour and state feedback. */
+/* Horizontal scrollable card row */
+.card-row {
+  display: flex;
+  align-items: stretch;
+  gap: 1rem;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding-bottom: 0.75rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+/* Reduced motion: drop spatial movement while preserving color and state feedback. */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
 
-  .animate-fade-up,
-  #main-content > :not(router-outlet):not(app-hero) {
-    animation: none;
+  .ui-control:active {
+    transform: none;
   }
 
-  .hover\:-translate-y-0\.5:hover,
-  .group:hover .group-hover\:scale-105 {
-    translate: none;
-    scale: none;
+  .ui-icon {
+    transition: none;
+  }
+
+  .group:hover .ui-icon {
+    transform: none;
   }
 }
