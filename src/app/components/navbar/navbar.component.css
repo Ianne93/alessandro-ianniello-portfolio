@@ -1,0 +1,196 @@
+/* --- PILLOLA SUPERIORE (NAVIGAZIONE) --- */
+.nav-container {
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.navbar {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: fixed;
+  top: 3vh;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  padding: 0 12px;
+}
+
+.nav-background,
+.floating-controls {
+  background-color: color-mix(in srgb, var(--bg-surface) 40%, transparent);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 40px;
+  transition:
+    background-color 0.3s ease-in-out,
+    box-shadow 0.3s ease-in-out;
+}
+
+.nav-background.scrolled,
+.floating-controls.scrolled {
+  background-color: color-mix(in srgb, var(--bg-surface) 5%, transparent);
+  box-shadow: 0px 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.nav-background.dark,
+.floating-controls.dark {
+  border: 1px solid color-mix(in srgb, var(--accent) 15%, rgba(255, 255, 255, 0.15));
+  box-shadow:
+    0px 2px 10px rgba(0, 0, 0, 0.2),
+    0px 0px 14px color-mix(in srgb, var(--accent) 5%, transparent);
+}
+
+.nav-background {
+  width: fit-content;
+  max-width: 100%;
+  height: 44px;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  list-style: none;
+  height: 100%;
+  margin: 0;
+  padding: 0 24px;
+}
+
+.nav-item {
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.nav-item.active a {
+  color: var(--accent) !important;
+}
+
+.nav-item a {
+  text-decoration: none;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.nav-item a:hover {
+  color: var(--accent);
+  transition: color 0.3s ease-in-out;
+}
+
+/* --- PILLOLA IN BASSO A DESTRA (TEMA + LINGUA) --- */
+.floating-controls {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  padding: 0 14px;
+}
+
+.control-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: color 0.3s ease-in-out;
+}
+
+.control-btn:hover {
+  color: var(--accent);
+}
+
+.control-icon {
+  width: 16px;
+  height: 16px;
+}
+
+.control-divider {
+  width: 1px;
+  height: 16px;
+  background-color: color-mix(in srgb, var(--text-secondary) 25%, transparent);
+}
+
+.lang-btn {
+  gap: 5px;
+  font-size: 0.8rem;
+  font-weight: bold;
+}
+
+.lang-code {
+  line-height: 1;
+}
+
+/* --- PILLOLA IN BASSO A SINISTRA (BACK TO TOP) --- */
+.floating-top-btn {
+  right: auto;
+  left: 24px;
+  width: 38px;
+  padding: 0;
+  justify-content: center;
+  border: 0;
+  color: var(--text-secondary);
+  cursor: pointer;
+  animation: pillFadeIn 0.2s ease-out;
+}
+
+.floating-top-btn:hover {
+  color: var(--accent);
+}
+
+@keyframes pillFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- RESPONSIVE MOBILE --- */
+@media (max-width: 600px) {
+  .navbar {
+    top: 2vh;
+    padding: 0 8px;
+  }
+
+  .nav-background {
+    height: 40px;
+  }
+
+  .nav-list {
+    gap: 14px;
+    padding: 0 16px;
+  }
+
+  .nav-item a {
+    font-size: 0.85rem;
+  }
+
+  .floating-controls {
+    bottom: 16px;
+    right: 16px;
+    height: 36px;
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .floating-top-btn {
+    right: auto;
+    left: 16px;
+    width: 36px;
+    padding: 0;
+  }
+}

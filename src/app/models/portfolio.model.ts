@@ -14,6 +14,8 @@ export interface ProfileData {
   cvDownloadUrl: string;
   cvFileName: string;
   aboutParagraphs: string[];
+  homeParagraphs: string[];
+  allRightsReserved: string;
   highlights: {
     title: string;
     description: string;

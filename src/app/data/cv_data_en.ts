@@ -23,9 +23,13 @@ export const PROFILE_DATA: ProfileData = {
   // githubLabel: 'github.com/your-username',
   cvDownloadUrl: 'assets/Alessandro_Ianniello_CV.pdf',
   cvFileName: 'Alessandro_Ianniello_CV.pdf',
+  allRightsReserved: 'All Rights Reserved',
   aboutParagraphs: [
-    'I am a Full Stack Developer with 3 years of hands-on experience developing and maintaining enterprise web applications in a Microsoft environment. My core work centers on C#, .NET, ASP.NET Web API, SQL Server, and Angular, spanning REST API design, debugging, corrective and evolutive maintenance, data integration, and application support.',
+    'Beyond my professional experience, I am passionate about exploring the broader IT landscape. I am currently expanding my knowledge of containerization, Kubernetes and cloud-native technologies, working towards the CKAD certification. I enjoy learning how applications are built, deployed, scaled and managed in modern environments, with the goal of developing a well-rounded understanding of software engineering and IT infrastructure.',
     'Experienced working within Agile teams, I contribute across every phase of the software lifecycle: technical analysis, development, testing, and maintenance. Alongside my enterprise work, I am consolidating my end-to-end architecture and cloud-native skills through independent projects with Angular, .NET, Docker, and React.',
+  ],
+  homeParagraphs: [
+    'I am a Full Stack Developer passionate about technology and software engineering. I enjoy building reliable solutions, solving complex problems and exploring different areas of IT, from application development to infrastructure and emerging technologies. With a background in C#, .NET, Angular and SQL Server, I\'m constantly expanding my knowledge, embracing new challenges and looking for ways to grow both technically and professionally.'
   ],
   highlights: [
     {
@@ -56,7 +60,7 @@ export const PROFILE_DATA: ProfileData = {
   languages: [
     { name: 'Italian', level: 'Native' },
     { name: 'English', level: 'B1' },
-  ],
+  ],  
 };
 
 export const SKILL_CATEGORIES: SkillCategory[] = [

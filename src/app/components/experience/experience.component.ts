@@ -1,24 +1,26 @@
-import { Component, signal } from '@angular/core';
-import { EXPERIENCE_LIST } from '../../data/cv.data';
+import { Component, inject, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
+import { LanguageService } from '../../services/language.service';
 
 @Component({
   selector: 'app-experience',
+  imports: [TranslatePipe],
   template: `
     <section id="experience" class="border-t border-[var(--border-subtle)] bg-transparent py-16 sm:py-20 lg:py-24">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <!-- Header: left-aligned with border -->
         <div class="mb-12 max-w-2xl border-l-2 border-[var(--border-strong)] pl-5 sm:mb-14 sm:pl-6">
           <p class="mt-4 font-mono text-[clamp(0.8125rem,1.05vw,1rem)] font-semibold uppercase tracking-widest text-[var(--accent)]">
-            Career
+            {{ 'EXPERIENCE.EYEBROW' | translate }}
           </p>
           <h2 class="mt-2.5 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-5xl">
-            Professional timeline
+            {{ 'EXPERIENCE.TITLE' | translate }}
           </h2>
         </div>
 
         <!-- Vertical timeline -->
         <div class="space-y-8">
-          @for (exp of experiences; track exp.company) {
+          @for (exp of experiences(); track exp.company) {
             <article class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 p-6 sm:p-8">
               <!-- Header: role, company, period -->
               <div class="mb-4">
@@ -45,7 +47,9 @@ import { EXPERIENCE_LIST } from '../../data/cv.data';
               <!-- Enterprise clients: inline metadata -->
               @if (exp.clients.length > 0) {
                 <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-[var(--text-muted)]">
-                  <span class="font-mono font-medium uppercase tracking-wider">Clients:</span>
+                  <span class="font-mono font-medium uppercase tracking-wider">
+                    {{ 'EXPERIENCE.CLIENTS' | translate }}
+                  </span>
                   @for (client of exp.clients; track client) {
                     <span class="font-medium text-[var(--text-secondary)]">{{ client }}</span>
                   }
@@ -84,8 +88,8 @@ import { EXPERIENCE_LIST } from '../../data/cv.data';
                 >
                   {{
                     isExpanded(exp.company)
-                      ? '– Hide'
-                      : '+ Show all ' + exp.responsibilities.length
+                      ? ('EXPERIENCE.HIDE' | translate)
+                      : ('EXPERIENCE.SHOW_ALL' | translate:{ count: exp.responsibilities.length })
                   }}
                 </button>
               }
@@ -93,7 +97,7 @@ import { EXPERIENCE_LIST } from '../../data/cv.data';
               <!-- Tech stack: quiet inline monospace list without pill borders -->
               <div class="mt-6 border-t border-[var(--border-subtle)] pt-4">
                 <p class="mt-3 font-mono text-[clamp(0.8125rem,1.05vw,1rem)] font-semibold uppercase tracking-widest text-[var(--accent)]">
-                  Stack
+                  {{ 'EXPERIENCE.STACK' | translate }}
                 </p>
                 <div class="flex flex-wrap gap-x-3 gap-y-1.5">
                   @for (tech of exp.technologies; track tech) {
@@ -111,7 +115,8 @@ import { EXPERIENCE_LIST } from '../../data/cv.data';
   `,
 })
 export class ExperienceComponent {
-  readonly experiences = EXPERIENCE_LIST;
+  private readonly languageService = inject(LanguageService);
+  readonly experiences = this.languageService.experiences;
   readonly previewCount = 4;
   private readonly expanded = signal<readonly string[]>([]);
 

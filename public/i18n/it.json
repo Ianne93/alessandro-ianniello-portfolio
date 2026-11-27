@@ -1,0 +1,69 @@
+{
+  "NAV": {
+    "HOME": "Home",
+    "RESUME": "Curriculum",
+    "PROJECTS": "Progetti",
+    "CONTACT": "Contatti"
+  },
+  "HERO": {
+    "DOWNLOAD_CV": "Scarica CV"
+  },
+  "ABOUT": {
+    "EYEBROW": "Profilo",
+    "TITLE": "Affidabilità enterprise e sviluppo full stack"
+  },
+  "EDUCATION": {
+    "EYEBROW": "Formazione",
+    "TITLE": "Academy, corsi e qualifiche",
+    "SUBTITLE": "Formazione tecnica continua su .NET, Angular, Java e tecnologie cloud-native."
+  },
+  "EXPERIENCE": {
+    "EYEBROW": "Carriera",
+    "TITLE": "Percorso professionale",
+    "CLIENTS": "Clienti:",
+    "HIDE": "– Nascondi",
+    "SHOW_ALL": "+ Mostra tutte ({{ count }})",
+    "STACK": "Stack"
+  },
+  "CONTACT": {
+    "EYEBROW": "Contatti",
+    "TITLE": "Mettiamoci in contatto",
+    "SUBTITLE": "Disponibile per valutare opportunità come Full Stack Developer su .NET, C#, Angular e sviluppo web enterprise.",
+    "TELEPHONE": "Telefono",
+    "COPY_EMAIL": "Copia email",
+    "COPIED": "Copiata negli appunti",
+    "COPY_FAILED": "Copia non riuscita: seleziona l'indirizzo qui sopra",
+    "NAME_LABEL": "Nome",
+    "NAME_PLACEHOLDER": "Il tuo nome",
+    "NAME_ERROR": "Inserisci il tuo nome (almeno 2 caratteri).",
+    "EMAIL_LABEL": "Email",
+    "EMAIL_PLACEHOLDER": "tu@azienda.it",
+    "EMAIL_ERROR": "Inserisci un indirizzo email valido.",
+    "MESSAGE_LABEL": "Messaggio",
+    "MESSAGE_PLACEHOLDER": "Parlami del ruolo, del team o del progetto...",
+    "MESSAGE_ERROR": "Inserisci un messaggio (almeno 10 caratteri).",
+    "SEND_BUTTON": "Invia messaggio",
+    "SUBMITTED_TITLE": "Apertura dell'app email in corso…",
+    "SUBMITTED_TEXT_1": "Non è successo nulla? Invia l'email a",
+    "SUBMITTED_TEXT_2": "oppure",
+    "SUBMITTED_LINK": "clicca qui per aprire il tuo client email"
+  },
+  "PROJECTS": {
+    "EYEBROW": "Lavori",
+    "TITLE": "Progetti enterprise e indipendenti",
+    "FILTER_ALL": "Tutti",
+    "FILTER_ENTERPRISE": "Enterprise",
+    "FILTER_INDEPENDENT": "Indipendenti",
+    "DETAILS": "Dettagli",
+    "KEY_FEATURES": "Funzionalità principali",
+    "STACK": "Stack",
+    "REPOSITORY": "Repository",
+    "LIVE_DEMO": "Demo Live",
+    "CLOSE": "Chiudi"
+  },
+  "SKILLS": {
+    "EYEBROW": "Stack Tecnologico",
+    "TITLE": "Competenze principali",
+    "FILTER_ALL": "Tutte"
+  } 
+}

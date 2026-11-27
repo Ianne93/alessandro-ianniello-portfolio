@@ -1,25 +1,27 @@
-import { Component } from '@angular/core';
-import { EDUCATION_LIST } from '../../data/cv.data';
+import { Component, inject } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
+import { LanguageService } from '../../services/language.service';
 
 @Component({
   selector: 'app-education',
+  imports: [TranslatePipe],
   template: `
     <section id="education" class="border-t border-[var(--border-subtle)] bg-transparent py-16 sm:py-20 lg:py-24">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <div class="mb-12 max-w-2xl border-l-2 border-[var(--border-strong)] pl-5 sm:mb-14 sm:pl-6">
           <p class="mt-4 font-mono text-[clamp(0.8125rem,1.05vw,1rem)] font-semibold uppercase tracking-widest text-[var(--accent)]">
-            Education &amp; Training
+            {{ 'EDUCATION.EYEBROW' | translate }}
           </p>
           <h2 class="mt-2.5 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-5xl">
-            Academies, courses &amp; qualifications
+            {{ 'EDUCATION.TITLE' | translate }}
           </h2>
           <p class="mt-3 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-            Continuous technical training across .NET, Angular, Java, and cloud-native fundamentals.
+            {{ 'EDUCATION.SUBTITLE' | translate }}
           </p>
         </div>
 
         <div class="card-row">
-          @for (item of educationItems; track item.institution + item.title) {
+          @for (item of educationItems(); track item.institution + item.title) {
             <article
               class="flex w-[82vw] max-w-[21rem] shrink-0 snap-start flex-col justify-between rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 p-6 transition-colors duration-[140ms] hover:border-[var(--border-strong)] sm:w-[22rem]"
             >
@@ -48,5 +50,6 @@ import { EDUCATION_LIST } from '../../data/cv.data';
   `,
 })
 export class EducationComponent {
-  readonly educationItems = EDUCATION_LIST;
+  private readonly languageService = inject(LanguageService);
+  readonly educationItems = this.languageService.education;
 }

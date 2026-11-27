@@ -11,23 +11,25 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
-import { PROJECTS_LIST } from '../../data/cv.data';
+import { TranslatePipe } from '@ngx-translate/core';
+import { LanguageService } from '../../services/language.service';
 import { ProjectCategory, ProjectItem } from '../../models/portfolio.model';
 
 type FilterOption = 'all' | ProjectCategory;
 
 @Component({
   selector: 'app-projects',
+  imports: [TranslatePipe],
   template: `
     <section id="projects" class="bg-transparent py-16 sm:py-20 lg:py-24">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <!-- Header: left-aligned with border -->
         <div class="mb-12 max-w-2xl border-l-2 border-[var(--border-strong)] pl-5 sm:mb-14 sm:pl-6">
           <p class="mt-4 font-mono text-[clamp(0.8125rem,1.05vw,1rem)] font-semibold uppercase tracking-widest text-[var(--accent)]">
-            Work
+            {{ 'PROJECTS.EYEBROW' | translate }}
           </p>
           <h1 class="mt-2.5 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-5xl">
-            Enterprise &amp; independent projects
+            {{ 'PROJECTS.TITLE' | translate }}
           </h1>
         </div>
 
@@ -44,7 +46,7 @@ type FilterOption = 'all' | ProjectCategory;
                 : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]'
             "
           >
-            All
+            {{ 'PROJECTS.FILTER_ALL' | translate }}
           </button>
           <button
             type="button"
@@ -57,7 +59,7 @@ type FilterOption = 'all' | ProjectCategory;
                 : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]'
             "
           >
-            Enterprise
+            {{ 'PROJECTS.FILTER_ENTERPRISE' | translate }}
           </button>
           <button
             type="button"
@@ -70,7 +72,7 @@ type FilterOption = 'all' | ProjectCategory;
                 : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]'
             "
           >
-            Independent
+            {{ 'PROJECTS.FILTER_INDEPENDENT' | translate }}
           </button>
         </div>
 
@@ -111,7 +113,7 @@ type FilterOption = 'all' | ProjectCategory;
                   aria-haspopup="dialog"
                   class="tap-y ui-control inline-flex cursor-pointer items-center text-xs font-semibold text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
                 >
-                  Details
+                  {{ 'PROJECTS.DETAILS' | translate }}
                 </button>
 
                 @if (project.githubUrl) {
@@ -187,7 +189,7 @@ type FilterOption = 'all' | ProjectCategory;
 
             <div class="mt-6">
               <h3 class="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">
-                Key Features
+                {{ 'PROJECTS.KEY_FEATURES' | translate }}
               </h3>
               <ul class="mt-3 space-y-2">
                 @for (feat of project.features; track feat) {
@@ -203,7 +205,7 @@ type FilterOption = 'all' | ProjectCategory;
 
             <div class="mt-6">
               <h3 class="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">
-                Stack
+                {{ 'PROJECTS.STACK' | translate }}
               </h3>
               <div class="mt-2.5 flex flex-wrap gap-2">
                 @for (tech of project.technologies; track tech) {
@@ -222,7 +224,7 @@ type FilterOption = 'all' | ProjectCategory;
                   rel="noopener noreferrer"
                   class="tap-y ui-control inline-flex items-center rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-surface-2)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
                 >
-                  Repository
+                  {{ 'PROJECTS.REPOSITORY' | translate }}
                 </a>
               }
               @if (project.liveDemoUrl) {
@@ -232,7 +234,7 @@ type FilterOption = 'all' | ProjectCategory;
                   rel="noopener noreferrer"
                   class="tap-y ui-control inline-flex items-center rounded-sm bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-[var(--accent-fg)] hover:bg-[var(--accent-hover)]"
                 >
-                  Live Demo
+                  {{ 'PROJECTS.LIVE_DEMO' | translate }}
                 </a>
               }
               <button
@@ -240,7 +242,7 @@ type FilterOption = 'all' | ProjectCategory;
                 (click)="closeProject()"
                 class="tap-y ui-control cursor-pointer rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-surface-2)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--border-strong)] hover:bg-[var(--bg-surface-hover)]"
               >
-                Close
+                {{ 'PROJECTS.CLOSE' | translate }}
               </button>
             </div>
           </div>
@@ -252,38 +254,44 @@ type FilterOption = 'all' | ProjectCategory;
 export class ProjectsComponent implements OnDestroy {
   private readonly document = inject(DOCUMENT);
   private readonly injector = inject(Injector);
+  private readonly languageService = inject(LanguageService);
   private readonly dialogPanel = viewChild<ElementRef<HTMLElement>>('dialogPanel');
   private trigger: HTMLElement | null = null;
 
-  readonly projects = PROJECTS_LIST;
+  readonly projects = this.languageService.projects;
   readonly activeFilter = signal<FilterOption>('all');
-  readonly selectedProject = signal<ProjectItem | null>(null);
+  private readonly selectedProjectId = signal<string | null>(null);
+
+  readonly selectedProject = computed(() => {
+    const id = this.selectedProjectId();
+    return id ? (this.projects().find((p) => p.id === id) ?? null) : null;
+  });
 
   readonly enterpriseCount = computed(
-    () => this.projects.filter((p) => p.category === 'enterprise').length
+    () => this.projects().filter((p) => p.category === 'enterprise').length
   );
   readonly independentCount = computed(
-    () => this.projects.filter((p) => p.category === 'independent').length
+    () => this.projects().filter((p) => p.category === 'independent').length
   );
   readonly filteredProjects = computed(() => {
     const filter = this.activeFilter();
     return filter === 'all'
-      ? this.projects
-      : this.projects.filter((project) => project.category === filter);
+      ? this.projects()
+      : this.projects().filter((project) => project.category === filter);
   });
 
   openProject(project: ProjectItem, event: Event): void {
     this.trigger = event.currentTarget as HTMLElement;
-    this.selectedProject.set(project);
+    this.selectedProjectId.set(project.id);
     this.document.body.classList.add('overflow-hidden');
     afterNextRender(() => this.dialogPanel()?.nativeElement.focus(), { injector: this.injector });
   }
 
   closeProject(): void {
-    if (!this.selectedProject()) {
+    if (!this.selectedProjectId()) {
       return;
     }
-    this.selectedProject.set(null);
+    this.selectedProjectId.set(null);
     this.document.body.classList.remove('overflow-hidden');
     this.trigger?.focus();
     this.trigger = null;

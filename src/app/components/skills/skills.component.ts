@@ -1,18 +1,20 @@
-import { Component, signal } from '@angular/core';
-import { SKILL_CATEGORIES } from '../../data/cv.data';
+import { Component, computed, inject, signal } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
+import { LanguageService } from '../../services/language.service';
 
 @Component({
   selector: 'app-skills',
+  imports: [TranslatePipe],
   template: `
     <section id="skills" class="border-t border-[var(--border-subtle)] bg-transparent py-16 sm:py-20 lg:py-24">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <!-- Header: left-aligned with border -->
         <div class="mb-12 max-w-2xl border-l-2 border-[var(--border-strong)] pl-5 sm:mb-14 sm:pl-6">
           <p class="mt-4 font-mono text-[clamp(0.8125rem,1.05vw,1rem)] font-semibold uppercase tracking-widest text-[var(--accent)]">
-            Technical Stack
+            {{ 'SKILLS.EYEBROW' | translate }}
           </p>
           <h2 class="mt-2.5 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-5xl">
-            Core competencies
+            {{ 'SKILLS.TITLE' | translate }}
           </h2>
         </div>
 
@@ -29,9 +31,9 @@ import { SKILL_CATEGORIES } from '../../data/cv.data';
                 : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
             "
           >
-            All
+            {{ 'SKILLS.FILTER_ALL' | translate }}
           </button>
-          @for (cat of categories; track cat.id) {
+          @for (cat of categories(); track cat.id) {
             <button
               type="button"
               (click)="selectedCategory.set(cat.id)"
@@ -81,14 +83,15 @@ import { SKILL_CATEGORIES } from '../../data/cv.data';
   `,
 })
 export class SkillsComponent {
-  readonly categories = SKILL_CATEGORIES;
+  private readonly languageService = inject(LanguageService);
+  readonly categories = this.languageService.skills;
   readonly selectedCategory = signal<string>('all');
 
-  filteredCategories() {
+  readonly filteredCategories = computed(() => {
     const selected = this.selectedCategory();
     if (selected === 'all') {
-      return this.categories;
+      return this.categories();
     }
-    return this.categories.filter((c) => c.id === selected);
-  }
+    return this.categories().filter((c) => c.id === selected);
+  });
 }
