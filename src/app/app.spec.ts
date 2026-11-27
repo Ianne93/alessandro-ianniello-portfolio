@@ -23,6 +23,7 @@ async function renderAt(url: string) {
   await TestBed.inject(Router).navigateByUrl(url);
   fixture.detectChanges();
   await fixture.whenStable();
+  fixture.detectChanges(); // ricalcola routerLinkActive dopo la navigazione
   return { fixture, el: fixture.nativeElement as HTMLElement };
 }
 
