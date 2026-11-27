@@ -4,7 +4,7 @@ import { LanguageService } from '../../services/language.service';
 
 @Component({
   selector: 'app-footer',
-  imports: [TranslatePipe],
+  imports: [],
   template: `
     <footer class="border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)]/85 py-8 backdrop-blur-xs">
       <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-[var(--text-muted)] sm:flex-row sm:px-6 lg:px-8">

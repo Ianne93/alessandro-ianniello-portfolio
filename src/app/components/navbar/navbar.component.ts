@@ -26,10 +26,13 @@ interface NavLink {
               <li
                 class="nav-item"
                 routerLinkActive="active"
+                #rla="routerLinkActive"
                 [routerLinkActiveOptions]="{ exact: link.path === '/' }"
-                ariaCurrentWhenActive="page"
               >
-                <a [routerLink]="link.path">{{ link.labelKey | translate }}</a>
+                <a
+                  [routerLink]="link.path"
+                  [attr.aria-current]="rla.isActive ? 'page' : null"
+                >{{ link.labelKey | translate }}</a>
               </li>
             }
           </ul>

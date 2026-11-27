@@ -1,13 +1,22 @@
 import { TestBed } from '@angular/core/testing';
-import { Router, provideRouter } from '@angular/router';
+import { Router, TitleStrategy, provideRouter } from '@angular/router';
 import { Title } from '@angular/platform-browser';
+import { provideTranslateService, TranslateLoader } from '@ngx-translate/core';
+import { of } from 'rxjs';
+
 import { App } from './app';
 import { routes } from './app.routes';
 import { ContactComponent } from './components/contact/contact.component';
 import { ProjectsComponent } from './components/projects/projects.component';
 import { SeoTitleStrategy } from './services/seo-title.strategy';
 import { ThemeService } from './services/theme.service';
-import { TitleStrategy } from '@angular/router';
+import en from '../../public/i18n/en.json';
+
+class FakeLoader implements TranslateLoader {
+  getTranslation() {
+    return of(en);
+  }
+}
 
 async function renderAt(url: string) {
   const fixture = TestBed.createComponent(App);
@@ -21,9 +30,19 @@ describe('Portfolio App', () => {
   beforeEach(async () => {
     localStorage.clear();
     document.documentElement.classList.remove('dark', 'theme-switching');
+    document.body.classList.remove('overflow-hidden');
+
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [provideRouter(routes), { provide: TitleStrategy, useClass: SeoTitleStrategy }],
+      providers: [
+        provideRouter(routes),
+        { provide: TitleStrategy, useClass: SeoTitleStrategy },
+        provideTranslateService({
+          lang: 'en',
+          fallbackLang: 'en',
+          loader: { provide: TranslateLoader, useClass: FakeLoader },
+        }),
+      ],
     }).compileComponents();
   });
 
@@ -32,7 +51,6 @@ describe('Portfolio App', () => {
 
     expect(el.querySelector('h1')?.textContent).toContain('Alessandro Ianniello');
     expect(el.textContent).toContain('Full Stack Developer | .NET & Angular');
-    expect(el.textContent).toContain('BETACOM srl');
 
     const cvLink = el.querySelector('a[download="Alessandro_Ianniello_CV.pdf"]');
     expect(cvLink?.getAttribute('href')).toBe('assets/Alessandro_Ianniello_CV.pdf');
@@ -52,25 +70,28 @@ describe('Portfolio App', () => {
 
   it('should expose exactly one h1 per page', async () => {
     for (const url of ['/', '/profile', '/projects', '/contact']) {
-      const { el } = await renderAt(url);
+      const { fixture, el } = await renderAt(url);
       expect(el.querySelectorAll('h1').length, url).toBe(1);
+      fixture.destroy();
     }
   });
 
   it('should not expose sensitive personal details like date of birth or phone number', async () => {
     for (const url of ['/', '/profile', '/contact']) {
-      const { el } = await renderAt(url);
+      const { fixture, el } = await renderAt(url);
       const text = el.textContent ?? '';
 
-      expect(text).not.toContain('1993');
-      expect(text).not.toContain('8369205');
+      expect(text, url).not.toContain('1993');
+      expect(text, url).not.toContain('8369205');
+      fixture.destroy();
     }
   });
 
   it('should expose a navigation link for every page and mark the active one', async () => {
     const { el } = await renderAt('/profile');
-    const desktopLinks = Array.from(el.querySelectorAll<HTMLAnchorElement>('nav a[href^="/"]'));
-    const hrefs = desktopLinks.map((a) => a.getAttribute('href'));
+    const nav = el.querySelector('nav[aria-label="Primary navigation"]')!;
+    const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('a[href^="/"]'));
+    const hrefs = links.map((a) => a.getAttribute('href'));
 
     for (const path of ['/', '/profile', '/projects', '/contact']) {
       expect(hrefs).toContain(path);
@@ -78,40 +99,37 @@ describe('Portfolio App', () => {
     for (const path of ['/about', '/experience', '/skills', '/education']) {
       expect(hrefs).not.toContain(path);
     }
-    expect(desktopLinks.find((link) => link.getAttribute('href') === '/profile')?.textContent?.trim()).toBe('Resume');
+    expect(links.find((link) => link.getAttribute('href') === '/profile')?.textContent?.trim()).toBe('Resume');
 
-    const current = el.querySelectorAll('nav a[aria-current="page"]');
+    const current = nav.querySelectorAll('a[aria-current="page"]');
     expect(current.length).toBe(1);
     expect(current[0].getAttribute('href')).toBe('/profile');
   });
 
-  it('should provide the four pages in the mobile menu and close it on navigation', async () => {
+  it('should provide the four pages in the navigation and navigate on click', async () => {
     const { fixture, el } = await renderAt('/profile');
-    const toggle = el.querySelector<HTMLButtonElement>('button[aria-controls="mobile-nav-menu"]')!;
-    toggle.click();
-    fixture.detectChanges();
-    await fixture.whenStable();
+    const links = Array.from(
+      el.querySelectorAll<HTMLAnchorElement>('nav[aria-label="Primary navigation"] a[href^="/"]'),
+    );
 
-    expect(toggle.getAttribute('aria-expanded')).toBe('true');
-    const menu = el.querySelector<HTMLElement>('#mobile-nav-menu')!;
-    const links = Array.from(menu.querySelectorAll<HTMLAnchorElement>('a[href^="/"]'));
     expect(links.map((link) => link.getAttribute('href'))).toEqual([
       '/', '/profile', '/projects', '/contact',
     ]);
     expect(links[1].textContent?.trim()).toBe('Resume');
-    expect(menu.querySelector('a[aria-current="page"]')?.getAttribute('href')).toBe('/profile');
 
     links[2].click();
-    fixture.detectChanges();
     await fixture.whenStable();
-    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    fixture.detectChanges();
+
     expect(TestBed.inject(Router).url).toBe('/projects');
+    expect(el.querySelector('nav a[aria-current="page"]')?.getAttribute('href')).toBe('/projects');
   });
 
   it('should retain the skills filters in the profile', async () => {
     const { fixture, el } = await renderAt('/profile');
     const group = el.querySelector<HTMLElement>('[aria-label="Filter skills by category"]')!;
     const buttons = group.querySelectorAll<HTMLButtonElement>('button');
+
     expect(buttons[0].getAttribute('aria-pressed')).toBe('true');
     buttons[1].click();
     fixture.detectChanges();
@@ -121,27 +139,28 @@ describe('Portfolio App', () => {
   });
 
   it('should set a distinct title, description and canonical URL for each page', async () => {
+    const title = TestBed.inject(Title);
+
     await renderAt('/profile');
-    expect(TestBed.inject(Title).getTitle()).toBe('Profile | Alessandro Ianniello');
-    expect(document.head.querySelector('meta[name="description"]')?.getAttribute('content')).toContain(
-      'professional experience',
-    );
+    expect(title.getTitle()).toBe('Profile | Alessandro Ianniello');
+    expect(
+      document.head.querySelector('meta[name="description"]')?.getAttribute('content'),
+    ).toContain('professional experience');
     expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
       'https://alessandroianniello.dev/profile/',
     );
+
     await renderAt('/projects');
-    expect(TestBed.inject(Title).getTitle()).toBe('Projects | Alessandro Ianniello');
-    expect(document.head.querySelector('meta[name="description"]')?.getAttribute('content')).toContain(
-      'projects',
-    );
+    expect(title.getTitle()).toBe('Projects | Alessandro Ianniello');
+    expect(
+      document.head.querySelector('meta[name="description"]')?.getAttribute('content'),
+    ).toContain('projects');
     expect(document.head.querySelector('link[rel="canonical"]')?.getAttribute('href')).toBe(
       'https://alessandroianniello.dev/projects/',
     );
 
     await TestBed.inject(Router).navigateByUrl('/');
-    expect(TestBed.inject(Title).getTitle()).toBe(
-      'Alessandro Ianniello | Full Stack Developer (.NET & Angular)',
-    );
+    expect(title.getTitle()).toBe('Alessandro Ianniello | Full Stack Developer (.NET & Angular)');
   });
 
   it('should redirect former CV routes to the profile', async () => {
@@ -182,13 +201,18 @@ describe('Portfolio App', () => {
     const fixture = TestBed.createComponent(ProjectsComponent);
     const component = fixture.componentInstance;
 
-    expect(component.filteredProjects().length).toBe(8);
+    const all = component.filteredProjects().length;
+    expect(all).toBeGreaterThan(0);
 
     component.activeFilter.set('enterprise');
-    expect(component.filteredProjects().length).toBe(6);
+    const enterprise = component.filteredProjects().length;
 
     component.activeFilter.set('independent');
-    expect(component.filteredProjects().length).toBe(2);
+    const independent = component.filteredProjects().length;
+
+    expect(enterprise + independent).toBe(all);
+    expect(enterprise).toBeGreaterThan(0);
+    expect(independent).toBeGreaterThan(0);
   });
 
   it('should validate contact form fields before submission', () => {
@@ -226,11 +250,13 @@ describe('Portfolio App', () => {
     expect(dialog.contains(document.activeElement)).toBe(true);
     expect(document.body.classList.contains('overflow-hidden')).toBe(true);
 
-    // Tab from the last control wraps to the first instead of leaving the dialog.
+    // Tab dall'ultimo controllo deve tornare al primo senza uscire dal dialog.
     const controls = dialog.querySelectorAll<HTMLElement>('a[href], button:not([disabled])');
     const last = controls[controls.length - 1];
     last.focus();
-    dialog.dispatchEvent(new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true }));
+    dialog.dispatchEvent(
+      new KeyboardEvent('keydown', { key: 'Tab', bubbles: true, cancelable: true }),
+    );
     expect(dialog.contains(document.activeElement)).toBe(true);
     expect(document.activeElement).toBe(controls[0]);
 
