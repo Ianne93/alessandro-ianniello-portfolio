@@ -1,12 +1,15 @@
 {
   "NAV": {
     "HOME": "Home",
-    "RESUME": "Curriculum",
+    "ABOUT": "Profilo",
     "PROJECTS": "Progetti",
     "CONTACT": "Contatti"
   },
   "HERO": {
-    "DOWNLOAD_CV": "Scarica CV"
+    "DOWNLOAD_CV": "Scarica CV",
+    "GET_IN_TOUCH": "Contattami",
+    "TYPEWRITER_CODE": "Hello World!;",
+    "INTRO": "Ciao, sono Alessandro Ianniello, uno sviluppatore full stack."
   },
   "ABOUT": {
     "EYEBROW": "Profilo",

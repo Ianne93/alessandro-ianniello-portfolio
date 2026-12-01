@@ -29,7 +29,7 @@ export const PROFILE_DATA_IT: ProfileData = {
     'Abituato a lavorare in team Agile, contribuisco a ogni fase del ciclo di vita del software: analisi tecnica, sviluppo, testing e manutenzione. Parallelamente all\'attività enterprise, sto consolidando le mie competenze di architettura end-to-end e cloud-native attraverso progetti indipendenti con Angular, .NET, Docker e React.',
   ],
   homeParagraphs: [
-    'Sono un Full Stack Developer appassionato di tecnologia e ingegneria del software. Mi piace costruire soluzioni affidabili, risolvere problemi complessi ed esplorare diversi ambiti dell\'IT, dallo sviluppo applicativo alle infrastrutture fino alle tecnologie emergenti. Con un background in C#, .NET, Angular e SQL Server, aggiorno costantemente le mie competenze, affrontando nuove sfide per crescere sia dal punto di vista tecnico che professionale.',
+    'Sviluppo applicazioni web, anche in ambito enterprise, dal database all\'interfaccia utente. Esploro continuamente nuove tecnologie e stack per migliorarmi costantemente e costruire software migliori.',
   ],
   highlights: [
     {

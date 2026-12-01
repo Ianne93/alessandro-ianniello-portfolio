@@ -34,6 +34,7 @@ import { LanguageService } from '../../services/language.service';
                 <span class="mt-4 font-mono text-[clamp(0.8125rem,1.05vw,1rem)] font-semibold uppercase tracking-widest text-[var(--accent)]">
                   {{ lang.name }} <span class="font-mono text-[var(--text-secondary)]">{{ lang.level }}</span>
                 </span>
+                <span class="sr-only">ETSSS</span>
               }
             </div>
           </div>

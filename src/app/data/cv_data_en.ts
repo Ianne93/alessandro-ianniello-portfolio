@@ -29,7 +29,7 @@ export const PROFILE_DATA: ProfileData = {
     'Experienced working within Agile teams, I contribute across every phase of the software lifecycle: technical analysis, development, testing, and maintenance. Alongside my enterprise work, I am consolidating my end-to-end architecture and cloud-native skills through independent projects with Angular, .NET, Docker, and React.',
   ],
   homeParagraphs: [
-    'I am a Full Stack Developer passionate about technology and software engineering. I enjoy building reliable solutions, solving complex problems and exploring different areas of IT, from application development to infrastructure and emerging technologies. With a background in C#, .NET, Angular and SQL Server, I\'m constantly expanding my knowledge, embracing new challenges and looking for ways to grow both technically and professionally.'
+    'I build web applications, including enterprise ones, from the database to the UI. I keep exploring new tech stacks and emerging technologies to improve my skills and build better software.',
   ],
   highlights: [
     {
