@@ -411,7 +411,11 @@ export class NavbarComponent implements OnInit {
     }
 
     const drawerEl = this.navDrawer()?.nativeElement;
-    if (drawerEl) this.drawerTone.set(detectBackgroundContrast(drawerEl));
+    if (this.isDark()) {
+      if (drawerEl) this.drawerTone.set(detectBackgroundContrast(drawerEl));
+    } else {
+      this.drawerTone.set('light');
+    }
 
     const btnEl = this.topBtn()?.nativeElement;
     if (btnEl) this.btnTone.set(detectBackgroundContrast(btnEl));

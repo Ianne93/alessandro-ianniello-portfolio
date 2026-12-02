@@ -1,10 +1,11 @@
 import { Component, inject } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageService } from '../../services/language.service';
+import { DownloadCvComponent } from '../downloadCV/download-cv.component';
 
 @Component({
   selector: 'app-about',
-  imports: [TranslatePipe],
+  imports: [TranslatePipe, DownloadCvComponent],
   template: `
     <section id="about" class="bg-transparent py-16 sm:py-20 lg:py-24">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -18,10 +19,9 @@ import { LanguageService } from '../../services/language.service';
           </h1>
         </div>
 
-        <!-- Asymmetric 2-column: narrative left (wider), highlights right (narrower) -->
-        <div class="grid gap-12 lg:grid-cols-12 lg:gap-20">
-          <!-- Left: Narrative anchor -->
-          <div class="space-y-5 lg:col-span-7">
+        <!-- Full-width narrative, aligned with the other profile sections -->
+        <div class="w-full">
+          <div class="space-y-5">
             @for (paragraph of profile().aboutParagraphs; track paragraph) {
               <p class="text-base leading-7 text-[var(--text-secondary)]">
                 {{ paragraph }}
@@ -34,23 +34,9 @@ import { LanguageService } from '../../services/language.service';
                 <span class="mt-4 font-mono text-[clamp(0.8125rem,1.05vw,1rem)] font-semibold uppercase tracking-widest text-[var(--accent)]">
                   {{ lang.name }} <span class="font-mono text-[var(--text-secondary)]">{{ lang.level }}</span>
                 </span>
-                <span class="sr-only">ETSSS</span>
               }
+              <app-download-cv class="about-cv-action" />
             </div>
-          </div>
-
-          <!-- Right: 2 highlights only, matching rounded-xl panel style -->
-          <div class="space-y-4 lg:col-span-5">
-            @for (item of profile().highlights.slice(0, 2); track item.title) {
-              <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 p-5">
-                <h2 class="mt-4 font-mono text-[clamp(0.8125rem,1.05vw,1rem)] font-semibold uppercase tracking-widest text-[var(--accent)]">
-                  {{ item.title }}
-                </h2>
-                <p class="mt-2 text-sm leading-6 text-[var(--text-secondary)]">
-                  {{ item.description }}
-                </p>
-              </div>
-            }
           </div>
         </div>
       </div>

@@ -17,8 +17,8 @@
   },
   "EDUCATION": {
     "EYEBROW": "Formazione",
-    "TITLE": "Academy, corsi e qualifiche",
-    "SUBTITLE": "Formazione tecnica continua su .NET, Angular, Java e tecnologie cloud-native."
+    "TITLE": "Academy e certificazioni",
+    "SUBTITLE": "Formazione tecnica continua su .NET, Angular e tecnologie DevOps."
   },
   "EXPERIENCE": {
     "EYEBROW": "Carriera",
@@ -31,7 +31,7 @@
   "CONTACT": {
     "EYEBROW": "Contatti",
     "TITLE": "Mettiamoci in contatto",
-    "SUBTITLE": "Disponibile per valutare opportunità come Full Stack Developer su .NET, C#, Angular e sviluppo web enterprise.",
+    "SUBTITLE": "Disponibile per valutare opportunità come Full Stack Developer.",
     "TELEPHONE": "Telefono",
     "COPY_EMAIL": "Copia email",
     "COPIED": "Copiata negli appunti",
@@ -61,7 +61,7 @@
     "KEY_FEATURES": "Funzionalità principali",
     "STACK": "Stack",
     "REPOSITORY": "Repository",
-    "LIVE_DEMO": "Demo Live",
+    "LIVE_DEMO": "Demo live",
     "CLOSE": "Chiudi"
   },
   "SKILLS": {

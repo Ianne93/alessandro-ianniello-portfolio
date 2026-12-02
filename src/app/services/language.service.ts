@@ -1,75 +1,67 @@
 import { Injectable, PLATFORM_ID, computed, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { TranslateService } from '@ngx-translate/core';
+import { AppLang, CV_DATA, DEFAULT_LANG, SUPPORTED_LANGS } from '../data/cv_data';
 
-import {
-  PROFILE_DATA,
-  SKILL_CATEGORIES,
-  EXPERIENCE_LIST,
-  PROJECTS_LIST,
-  EDUCATION_LIST,
-} from '../data/cv_data_en';
-
-import {
-  PROFILE_DATA_IT,
-  SKILL_CATEGORIES_IT,
-  EXPERIENCE_LIST_IT,
-  PROJECTS_LIST_IT,
-  EDUCATION_LIST_IT,
-} from '../data/cv_data_it'; 
-
-export type AppLang = 'en' | 'it';
-
-@Injectable({
-  providedIn: 'root',
-})
+@Injectable({ providedIn: 'root' })
 export class LanguageService {
-  private translate = inject(TranslateService);
-  private platformId = inject(PLATFORM_ID);
+  private readonly translate = inject(TranslateService);
+  private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly storageKey = 'lang';
 
-  // Stato reattivo della lingua corrente
-  currentLang = signal<AppLang>('en');
+  readonly currentLang = signal<AppLang>(DEFAULT_LANG);
 
-  // Dati del CV che cambiano automaticamente al variare di currentLang
-  profile = computed(() =>
-    this.currentLang() === 'it' ? PROFILE_DATA_IT : PROFILE_DATA
-  );
-
-  skills = computed(() =>
-    this.currentLang() === 'it' ? SKILL_CATEGORIES_IT : SKILL_CATEGORIES
-  );
-
-  experiences = computed(() =>
-    this.currentLang() === 'it' ? EXPERIENCE_LIST_IT : EXPERIENCE_LIST
-  );
-
-  projects = computed(() =>
-    this.currentLang() === 'it' ? PROJECTS_LIST_IT : PROJECTS_LIST
-  );
-
-  education = computed(() =>
-    this.currentLang() === 'it' ? EDUCATION_LIST_IT : EDUCATION_LIST
-  );
+  private readonly data = computed(() => CV_DATA[this.currentLang()]);
+  readonly profile = computed(() => this.data().profile);
+  readonly skills = computed(() => this.data().skills);
+  readonly experiences = computed(() => this.data().experiences);
+  readonly projects = computed(() => this.data().projects);
+  readonly education = computed(() => this.data().education);
 
   constructor() {
-    // Leggiamo localStorage solo se siamo nel browser (evita errori con SSR/Hydration)
-    if (isPlatformBrowser(this.platformId)) {
-      const savedLang = localStorage.getItem('lang') as AppLang | null;
-      if (savedLang === 'it' || savedLang === 'en') {
-        this.setLanguage(savedLang);
-        return;
-      }
-    }
-    this.setLanguage('en');
+    this.translate.setFallbackLang(DEFAULT_LANG); // v17+; nelle versioni precedenti: setDefaultLang
+    this.apply(this.detectLanguage());
   }
 
+  /** Scelta esplicita dell'utente: viene ricordata. */
   setLanguage(lang: AppLang): void {
+    this.apply(lang);
+    this.store(lang);
+  }
+
+  /** Applica la lingua senza salvarla. */
+  private apply(lang: AppLang): void {
     this.currentLang.set(lang);
     this.translate.use(lang);
-
-    if (isPlatformBrowser(this.platformId)) {
-      localStorage.setItem('lang', lang);
+    if (this.isBrowser) {
       document.documentElement.lang = lang;
     }
+  }
+
+  private detectLanguage(): AppLang {
+    if (!this.isBrowser) return DEFAULT_LANG;
+
+    const saved = this.read();
+    if (this.isSupported(saved)) return saved;
+
+    const preferred = navigator.languages?.length ? navigator.languages : [navigator.language];
+    for (const l of preferred) {
+      const code = l?.slice(0, 2).toLowerCase();
+      if (this.isSupported(code)) return code;
+    }
+    return DEFAULT_LANG;
+  }
+
+  private isSupported(lang: string | null | undefined): lang is AppLang {
+    return !!lang && (SUPPORTED_LANGS as string[]).includes(lang);
+  }
+
+  private read(): string | null {
+    try { return localStorage.getItem(this.storageKey); } catch { return null; }
+  }
+
+  private store(lang: AppLang): void {
+    if (!this.isBrowser) return;
+    try { localStorage.setItem(this.storageKey, lang); } catch { /* storage non disponibile */ }
   }
 }

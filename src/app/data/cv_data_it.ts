@@ -25,11 +25,11 @@ export const PROFILE_DATA_IT: ProfileData = {
   cvFileName: 'Alessandro_Ianniello_CV.pdf',
   allRightsReserved: 'Tutti i diritti riservati',
   aboutParagraphs: [
-    'Oltre alla mia esperienza professionale, sono appassionato nell\'esplorare il panorama IT a 360 gradi. Attualmente sto ampliando le mie competenze su containerizzazione, Kubernetes e tecnologie cloud-native, preparandomi per la certificazione CKAD. Mi piace approfondire come le applicazioni vengono progettate, distribuite, scalate e gestite negli ambienti moderni, con l\'obiettivo di sviluppare una visione completa dell\'ingegneria del software e delle infrastrutture IT.',
-    'Abituato a lavorare in team Agile, contribuisco a ogni fase del ciclo di vita del software: analisi tecnica, sviluppo, testing e manutenzione. Parallelamente all\'attività enterprise, sto consolidando le mie competenze di architettura end-to-end e cloud-native attraverso progetti indipendenti con Angular, .NET, Docker e React.',
+    "Oltre all'esperienza professionale, coltivo un forte interesse per l'evoluzione delle tecnologie IT e per l'intero ciclo di vita delle applicazioni. Attualmente sto approfondendo containerizzazione, Kubernetes e tecnologie cloud-native, in preparazione alla certificazione CKAD, con particolare attenzione ai processi di deployment, scalabilità e orchestrazione dei servizi.",
+    "Abituato a lavorare in team Agile, contribuisco alle diverse fasi del ciclo di vita del software, dall'analisi tecnica allo sviluppo, testing e manutenzione. Parallelamente, porto avanti progetti personali per sperimentare nuove tecnologie e consolidare le mie competenze nello sviluppo full stack, utilizzando Angular, .NET, React e Docker.",
   ],
   homeParagraphs: [
-    'Sviluppo applicazioni web, anche in ambito enterprise, dal database all\'interfaccia utente. Esploro continuamente nuove tecnologie e stack per migliorarmi costantemente e costruire software migliori.',
+    "Sviluppo applicazioni web, anche in ambito enterprise, dal database all'interfaccia utente. Esploro continuamente nuove tecnologie e stack per migliorarmi costantemente e costruire software migliori.",
   ],
   highlights: [
     {
@@ -77,8 +77,10 @@ export const SKILL_CATEGORIES_IT: SkillCategory[] = [
       { name: 'HTML5' },
       { name: 'CSS3' },
       { name: 'Bootstrap' },
+      { name: 'Tailwind CSS' },
+      { name: 'Material UI' },
       { name: 'Responsive Design' },
-      { name: 'React', tag: 'Base' },
+      { name: 'React', tag: 'Basics' },
     ],
   },
   {
@@ -176,142 +178,138 @@ export const EXPERIENCE_LIST_IT: ExperienceItem[] = [
 // Aggiungi qui nuovi progetti; i campi opzionali githubUrl e liveDemoUrl vengono renderizzati automaticamente se presenti.
 export const PROJECTS_LIST_IT: ProjectItem[] = [
   {
-    id: 'intelligent-sales-assistant',
-    title: 'Intelligent Sales Assistant',
-    category: 'enterprise',
-    categoryLabel: 'Progetto Enterprise',
-    shortDescription:
-      'Applicazione web full stack realizzata per un assistente virtuale alle vendite con integrazione di dati vocali tramite REST API.',
-    technologies: ['Angular', '.NET', 'REST API'],
-    features: [
-      'Interfaccia web full stack per assistente virtuale alle vendite',
-      'Integrazione di dati vocali tramite endpoint REST API backend',
-      'Comunicazione end-to-end tra frontend Angular e backend .NET',
-    ],
-  },
-  {
-    id: 'dappump-loyalty-portal',
+    id: 'dappump',
     title: 'DapPump Loyalty Portal',
     category: 'enterprise',
-    categoryLabel: 'Progetto Enterprise',
-    shortDescription:
-      'Portale loyalty enterprise per la gestione CRUD di installazioni e carte fedeltà supportato da servizi REST.',
+    shortDescription: 'Portale web e mobile per la gestione di installazioni e card fedeltà.',
+    shortDescriptionAdditional:
+      'Sviluppo del frontend Angular e TypeScript sopra servizi REST backend.',
     technologies: ['Angular', 'TypeScript', 'RxJS'],
     features: [
-      'Flussi CRUD completi per installazioni e carte fedeltà',
-      'Integrazione con servizi backend REST',
-      'Componenti frontend modulari Angular e gestione reattiva dello stato con RxJS',
+      'Implementazione di workflow CRUD per installazioni e card fedeltà',
+      'Integrazione di scansione di codici a barre e QR code',
+      'Strutturazione di componenti Angular modulari',
+      'Gestione dello stato reattivo con RxJS',
     ],
   },
   {
-    id: 'skf-maintenance-module',
-    title: 'Modulo Manutenzione SKF',
+    id: 'stellantis',
+    title: 'Stellantis',
     category: 'enterprise',
-    categoryLabel: 'Progetto Enterprise',
+    shortDescription: 'Gestione database e supporto backend per sistemi dei processi di vendita.',
+    shortDescriptionAdditional:
+      'Attività di gestione dati SQL Server e supporto tecnico agli utenti.',
+    technologies: ['.NET', 'SQL Server', 'ServiceNow'],
+    features: [
+      'Sviluppo e manutenzione di query SQL',
+      'Ottimizzazione dei database SQL utilizzati dai processi di vendita',
+      'Manutenzione dei sistemi backend che gestiscono dati clienti e transazioni',
+      'Gestione dei ticket di supporto tramite ServiceNow',
+    ],
+  },
+  {
+    id: 'skf',
+    title: 'SKF Maintenance Module',
+    category: 'enterprise',
     shortDescription:
-      'Modulo di gestione della manutenzione progettato per tracciare interventi, stati di avanzamento e notifiche operative.',
+      'Modulo di gestione della manutenzione per il tracciamento di interventi, stati e notifiche operative.',
     technologies: ['Angular', 'TypeScript'],
     features: [
-      'Filtraggio per data e gestione dello stato degli interventi',
-      'Flusso di notifiche interattivo',
-      'Componenti modali riutilizzabili per le operazioni di manutenzione',
+      'Filtraggio degli interventi per data',
+      'Gestione degli stati degli interventi',
+      'Implementazione di un workflow di notifiche interattivo',
+      'Sviluppo di componenti modal riutilizzabili per le operazioni di manutenzione',
     ],
   },
   {
-    id: 'rai-sanremo-portal',
-    title: 'Portale RAI Sanremo',
+    id: 'rai',
+    title: 'RAI Sanremo Portal',
     category: 'enterprise',
-    categoryLabel: 'Progetto Enterprise',
     shortDescription:
-      'Interfacce web responsive sviluppate a partire da prototipi Figma con forte attenzione alla coerenza UX/UI tra dispositivi.',
+      'Interfacce web responsive per il portale RAI Sanremo, implementate da prototipi Figma.',
     technologies: ['HTML5', 'CSS3', 'JavaScript'],
     features: [
-      'Layout responsive fedeli al pixel realizzati da prototipi Figma',
+      'Realizzazione di layout responsive da prototipi Figma con HTML5 e CSS3',
       'Validazione della compatibilità cross-browser',
-      'Rendering coerente su viewport desktop, tablet e mobile',
+      'Garanzia di resa coerente su desktop, tablet e mobile',
     ],
   },
   {
-    id: 'axium-compat-ella',
+    id: 'axium',
     title: 'Axium Compat Ella',
     category: 'enterprise',
-    categoryLabel: 'Progetto Enterprise',
-    shortDescription:
-      'Debugging correttivo e manutenzione backend per un\'applicazione desktop dedicata al controllo di pompe medicali.',
+    shortDescription: 'Applicazione desktop per il controllo di pompe mediche.',
+    shortDescriptionAdditional: 'Contributo al debugging correttivo e alla manutenzione backend.',
     technologies: ['.NET', 'Windows Forms'],
     features: [
-      'Analisi e debugging delle cause radice in ambiente .NET Windows Forms',
-      'Manutenzione per la stabilità e l\'affidabilità del backend',
-      'Risoluzione mirata di anomalie su flussi desktop critici',
+      'Analisi delle cause radice in un ambiente .NET Windows Forms',
+      "Manutenzione del backend dell'applicazione",
+      "Applicazione di correzioni all'applicazione desktop",
     ],
   },
   {
-    id: 'mediobanca-internal-library',
+    id: 'mediobanca',
     title: 'Mediobanca',
     category: 'enterprise',
-    categoryLabel: 'Progetto Enterprise',
-    shortDescription:
-      'Manutenzione evolutiva e implementazione di REST API all\'interno di una libreria software enterprise interna.',
+    shortDescription: 'Libreria software interna estesa con REST API ASP.NET.',
     technologies: ['.NET', 'ASP.NET', 'REST API'],
     features: [
-      'Manutenzione evolutiva su componenti condivisi di libreria enterprise',
-      'Progettazione e implementazione di REST API in ASP.NET',
-      'Integrazione retrocompatibile con i sistemi interni esistenti',
+      'Evoluzione dei componenti della libreria condivisa',
+      'Progettazione e implementazione di REST API ASP.NET',
+      'Preservazione della compatibilità con i sistemi interni esistenti',
     ],
   },
   {
     id: 'global-claims',
     title: 'Global Claims',
     category: 'enterprise',
-    categoryLabel: 'Progetto Enterprise',
     shortDescription:
-      'Sviluppo di soluzioni automatizzate di web scraping per estrarre ed elaborare dati da piattaforme web, sfruttando l\'automazione del browser e lo sviluppo assistito da AI.',
+      "Automazione di web scraping per l'estrazione e l'elaborazione di dati da piattaforme web.",
     technologies: [
       'JavaScript',
       'TypeScript',
       'Node.js',
       'Playwright',
       'Chromium',
-      'Sviluppo AI-Assisted',
+      'Sviluppo assistito da AI',
     ],
     features: [
-      'Interazioni browser automatizzate ed estrazione dati web con Playwright e Chromium',
-      'Sviluppo di script di scraping e flussi di automazione con Node.js',
-      'Estrazione ed elaborazione dati con JavaScript e TypeScript',
-      'Sviluppo assistito da AI per ottimizzare i flussi di automazione e accelerare l\'implementazione',
+      "Automazione delle interazioni browser e dell'estrazione dati con Playwright e Chromium",
+      'Sviluppo di script di scraping e workflow di automazione in Node.js',
+      'Elaborazione dei dati estratti con JavaScript e TypeScript',
+      'Utilizzo di sviluppo assistito da AI',
     ],
   },
   {
-    id: 'fullstack-angular-dotnet-docker',
-    title: 'Applicazione Web Full Stack',
+    id: 'datingApp',
+    title: 'DatingApp',
     category: 'independent',
-    categoryLabel: 'Progetto Indipendente',
-    shortDescription:
-      'Applicazione full stack indipendente realizzata per consolidare l\'architettura end-to-end, l\'integrazione Angular + .NET e il deployment containerizzato.',
+    shortDescription: 'Applicazione dating full stack con frontend Angular e backend .NET.',
+    shortDescriptionAdditional: "Progetto personale focalizzato sull'architettura end-to-end.",
     technologies: ['Angular', '.NET', 'Docker'],
     features: [
-      'Frontend Angular abbinato a un backend .NET strutturato',
-      'Containerizzazione con Docker per un deployment riproducibile',
-      'Focus su un\'architettura applicativa end-to-end pulita',
+      'Sviluppo del frontend Angular',
+      'Sviluppo del backend .NET',
+      "Containerizzazione dell'applicazione con Docker",
     ],
   },
   {
-    id: 'personal-react-dotnet',
-    title: 'Progetto Personale React + .NET',
+    id: 'eCommerce',
+    title: 'E-commerce App',
     category: 'independent',
-    categoryLabel: 'Progetto Indipendente (In Corso)',
-    shortDescription:
-      'Progetto indipendente in fase iniziale volto ad ampliare le competenze su React consolidando al contempo l\'integrazione full stack con un backend REST .NET.',
+    shortDescription: 'Applicazione e-commerce con frontend React e backend REST .NET.',
+    shortDescriptionAdditional:
+      'Progetto personale focalizzato su React e integrazione full stack.',
     technologies: ['React', '.NET', 'REST API'],
     features: [
-      'Componentizzazione frontend e gestione dello stato lato client in React',
-      'Integrazione REST API con un servizio backend .NET',
-      'Esplorazione pratica di pattern full stack cross-framework',
+      'Componentizzazione del frontend React',
+      'Gestione dello stato client-side in React',
+      'Integrazione con la REST API .NET',
     ],
   },
 ];
 
-    export const EDUCATION_LIST_IT: EducationItem[] = [
+export const EDUCATION_LIST_IT: EducationItem[] = [
   {
     institution: 'Udemy',
     title: 'CKAD (Certified Kubernetes Application Developer)',
@@ -324,34 +322,34 @@ export const PROJECTS_LIST_IT: ProjectItem[] = [
     type: 'academy',
     typeLabel: 'Academy Aziendale',
   },
-  {
-    institution: 'Generation Italy',
-    title: 'Junior .NET Developer',
-    type: 'academy',
-    typeLabel: 'Bootcamp',
-  },
-  {
-    institution: 'AcademyQue',
-    title: 'Full Stack Developer, Sviluppo Web App .NET',
-    type: 'academy',
-    typeLabel: 'Academy',
-  },
-  {
-    institution: 'Istituto Volta',
-    title: 'Programmatore Java',
-    type: 'academy',
-    typeLabel: 'Corso Tecnico',
-  },
-  {
-    institution: 'TreeSchool',
-    title: 'Java Developer',
-    type: 'academy',
-    typeLabel: 'Bootcamp',
-  },
-  {
-    institution: 'ITIS A. Avogadro',
-    title: 'Diploma di Perito Meccatronico',
-    type: 'diploma',
-    typeLabel: 'Diploma di Scuola Superiore',
-  },
+  // {
+  //   institution: 'Generation Italy',
+  //   title: 'Junior .NET Developer',
+  //   type: 'academy',
+  //   typeLabel: 'Bootcamp',
+  // },
+  // {
+  //   institution: 'AcademyQue',
+  //   title: 'Full Stack Developer, Sviluppo Web App .NET',
+  //   type: 'academy',
+  //   typeLabel: 'Academy',
+  // },
+  // {
+  //   institution: 'Istituto Volta',
+  //   title: 'Programmatore Java',
+  //   type: 'academy',
+  //   typeLabel: 'Corso Tecnico',
+  // },
+  // {
+  //   institution: 'TreeSchool',
+  //   title: 'Java Developer',
+  //   type: 'academy',
+  //   typeLabel: 'Bootcamp',
+  // },
+  // {
+  //   institution: 'ITIS A. Avogadro',
+  //   title: 'Diploma di Perito Meccatronico',
+  //   type: 'diploma',
+  //   typeLabel: 'Diploma di Scuola Superiore',
+  // },
 ];

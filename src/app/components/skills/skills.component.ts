@@ -19,16 +19,16 @@ import { LanguageService } from '../../services/language.service';
         </div>
 
         <!-- Minimal category filter: metadata tier, hidden on small screens -->
-        <div class="mb-10 hidden gap-2 sm:flex" role="group" aria-label="Filter skills by category">
+        <div class="mb-10 inline-flex gap-5 border-b border-[var(--border-subtle)]" role="group" aria-label="Filter skills by category">
           <button
             type="button"
             (click)="selectedCategory.set('all')"
             [attr.aria-pressed]="selectedCategory() === 'all'"
-            class="tap-y ui-control cursor-pointer rounded-sm border px-2.5 py-1 text-xs font-medium"
+            class="tap-y ui-control -mb-px inline-flex cursor-pointer items-center border-b-2 pb-2.5 text-xs font-medium"
             [class]="
               selectedCategory() === 'all'
-                ? 'border-[var(--accent)] bg-[var(--accent-subtle)] text-[var(--accent)]'
-                : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
+                ? 'border-[var(--accent)] text-[var(--text-primary)]'
+                : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]'
             "
           >
             {{ 'SKILLS.FILTER_ALL' | translate }}
@@ -38,14 +38,20 @@ import { LanguageService } from '../../services/language.service';
               type="button"
               (click)="selectedCategory.set(cat.id)"
               [attr.aria-pressed]="selectedCategory() === cat.id"
-              class="tap-y ui-control cursor-pointer rounded-sm border px-2.5 py-1 text-xs font-medium"
+              class="tap-y ui-control -mb-px inline-flex cursor-pointer items-center border-b-2 pb-2.5 text-xs font-medium"
               [class]="
                 selectedCategory() === cat.id
-                  ? 'border-[var(--accent)] bg-[var(--accent-subtle)] text-[var(--accent)]'
-                  : 'border-[var(--border-subtle)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]'
+                  ? 'border-[var(--accent)] text-[var(--text-primary)]'
+                  : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]'
               "
             >
-              {{ cat.title.split(' ')[0] }}
+              {{
+                cat.id === 'frontend'
+                  ? 'Frontend'
+                  : cat.id === 'backend'
+                    ? 'Backend'
+                    : cat.title.split(' ')[0]
+              }}
             </button>
           }
         </div>

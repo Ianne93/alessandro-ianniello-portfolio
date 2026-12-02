@@ -1,0 +1,10 @@
+:host(.about-cv-action) a {
+  border: 1px solid var(--border-strong);
+  background: color-mix(in srgb, var(--bg-surface) 90%, transparent);
+  color: var(--text-primary);
+}
+
+:host(.about-cv-action) a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}

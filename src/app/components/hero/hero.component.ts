@@ -6,11 +6,12 @@ import { LanguageService } from '../../services/language.service';
 import { TypewriterComponent } from '../typewriter/typewriter.component';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
+import { DownloadCvComponent } from '../downloadCV/download-cv.component';
 
 @Component({
   selector: 'app-hero',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TranslatePipe, RouterLink, NgOptimizedImage, TypewriterComponent],
+  imports: [TranslatePipe, RouterLink, NgOptimizedImage, TypewriterComponent, DownloadCvComponent],
   template: `
     <section
       id="top"
@@ -51,27 +52,7 @@ import { map } from 'rxjs';
 
             <!-- Actions -->
             <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start">
-              <a
-                [href]="profile().cvDownloadUrl"
-                [attr.download]="profile().cvFileName"
-                [class]="primaryBtn"
-              >
-                <svg
-                  [class]="iconClass"
-                  [attr.stroke-width]="1.8"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M3 16.5v2.25A2.25 2.25 0 0 0 5.25 21h13.5A2.25 2.25 0 0 0 21 18.75V16.5M16.5 12 12 16.5m0 0L7.5 12m4.5 4.5V3"
-                  />
-                </svg>
-                <span>{{ 'HERO.DOWNLOAD_CV' | translate }}</span>
-              </a>
+              <app-download-cv />
 
               <a routerLink="/contact" [class]="secondaryBtn">
                 <svg
@@ -103,12 +84,12 @@ import { map } from 'rxjs';
             ></div>
 
             <img
-              ngSrc="assets/profile-photo.jpg"
+              ngSrc="assets/profile-photo2.png"
               [alt]="profile().name"
               width="800"
               height="1000"
               priority
-              class="relative z-10 max-h-[43svh] w-auto max-w-full object-contain object-bottom sm:max-h-[50svh] lg:max-h-[min(78svh,58rem)] lg:w-full lg:max-w-[42rem] lg:object-center"
+              class="relative z-10 max-h-[43svh] w-auto max-w-full object-contain object-bottom [mask-image:linear-gradient(to_bottom,transparent_0%,black_0.5%)] sm:max-h-[50svh] lg:max-h-[min(78svh,58rem)] lg:w-full lg:max-w-[42rem] lg:object-center"
             />
           </figure>
         </div>

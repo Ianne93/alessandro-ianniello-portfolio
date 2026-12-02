@@ -17,8 +17,8 @@
   },
   "EDUCATION": {
     "EYEBROW": "Education & Training",
-    "TITLE": "Academies, courses & qualifications",
-    "SUBTITLE": "Continuous technical training across .NET, Angular, Java, and cloud-native fundamentals."
+    "TITLE": "Academies & certifications",
+    "SUBTITLE": "Continuous technical training across .NET, Angular and DevOps stack."
   },
   "EXPERIENCE": {
     "EYEBROW": "Career",
@@ -31,7 +31,7 @@
   "CONTACT": {
     "EYEBROW": "Contact",
     "TITLE": "Let's connect",
-    "SUBTITLE": "Open to discussing Full Stack Developer opportunities in .NET, C#, Angular, and enterprise web development.",
+    "SUBTITLE": "Open to discussing opportunities as a Full Stack Developer.",
     "TELEPHONE": "Telephone",
     "COPY_EMAIL": "Copy email",
     "COPIED": "Copied to clipboard",
