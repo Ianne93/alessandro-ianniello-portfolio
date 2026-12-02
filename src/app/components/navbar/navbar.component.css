@@ -38,13 +38,54 @@
   text-shadow: var(--tone-text-shadow);
   transition:
     color 200ms ease,
-    text-shadow 200ms ease,
-    background-color 150ms ease;
+    text-shadow 200ms ease;
 }
 
-:is(.nav-pill, .nav-drawer) a[aria-current='page'] {
-  color: var(--tone-active-fg);
-  background-color: var(--tone-active-bg);
+.nav-link {
+  position: relative;
+  border-radius: 0;
+  background: transparent !important;
+  text-decoration: none;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  right: 0.75rem;
+  bottom: 0.15rem;
+  left: 0.75rem;
+  height: 1px;
+  background: var(--accent);
+  box-shadow: 0 0 5px color-mix(in srgb, var(--accent) 55%, transparent);
+  opacity: 0;
+  transform: scaleX(0.35);
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--text-primary);
+}
+
+.nav-link:hover::after,
+.nav-link:focus-visible::after {
+  opacity: 0.75;
+  transform: scaleX(1);
+  box-shadow: 0 0 7px color-mix(in srgb, var(--accent) 65%, transparent);
+}
+
+.nav-link[aria-current='page'] {
+  color: var(--text-primary);
+  font-weight: 600;
+  background: transparent;
+}
+
+.nav-link[aria-current='page']::after {
+  opacity: 1;
+  transform: scaleX(1);
 }
 
 .nav-drawer {
@@ -73,5 +114,11 @@
     box-shadow: none !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
+  }
+
+  .nav-drawer .nav-link::after {
+    right: 1rem;
+    bottom: 0.35rem;
+    left: 1rem;
   }
 }

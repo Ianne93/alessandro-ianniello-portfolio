@@ -18,14 +18,19 @@ import { ProjectLinksComponent } from './project-links.component';
   selector: 'app-project-modal',
   imports: [TranslatePipe, ProjectLinksComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '(document:keydown.escape)': 'requestClose()',
+  },
   template: `
     <dialog
       #dialog
+      role="dialog"
       class="m-auto max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-0 text-left backdrop:bg-black/60"
       [attr.aria-labelledby]="project() ? 'modal-title-' + project()!.id : null"
       [attr.aria-describedby]="project() ? 'modal-desc-' + project()!.id : null"
       (close)="closed.emit()"
       (click)="onBackdropClick($event)"
+      (keydown)="onDialogKeydown($event)"
     >
       @if (project(); as p) {
         <div class="p-6 sm:p-8">
@@ -101,6 +106,7 @@ import { ProjectLinksComponent } from './project-links.component';
 export class ProjectModalComponent implements OnDestroy {
   private readonly document = inject(DOCUMENT);
   private readonly dialogRef = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
+  private previouslyFocused: HTMLElement | null = null;
 
   readonly project = input<ProjectItem | null>(null);
   readonly closed = output<void>();
@@ -114,20 +120,57 @@ export class ProjectModalComponent implements OnDestroy {
       const dialog = this.dialogRef().nativeElement;
       const isOpen = this.project() !== null;
 
-      if (isOpen && !dialog.open) {
+      if (isOpen && !dialog.open && typeof dialog.showModal === 'function') {
+        this.previouslyFocused =
+          this.document.activeElement instanceof HTMLElement
+            ? this.document.activeElement
+            : null;
         dialog.showModal();
         this.document.body.classList.add('overflow-hidden');
+        queueMicrotask(() => {
+          dialog.querySelector<HTMLElement>('button, a[href]')?.focus();
+        });
       } else if (!isOpen && dialog.open) {
         dialog.close();
       }
       if (!isOpen) {
         this.document.body.classList.remove('overflow-hidden');
+        if (this.previouslyFocused?.isConnected) {
+          this.previouslyFocused.focus();
+          this.previouslyFocused = null;
+        }
       }
     });
   }
 
   protected requestClose(): void {
     this.dialogRef().nativeElement.close();
+  }
+
+  protected onDialogKeydown(event: KeyboardEvent): void {
+    if (event.key === 'Escape') {
+      event.preventDefault();
+      this.requestClose();
+      return;
+    }
+
+    if (event.key !== 'Tab') return;
+
+    const dialog = this.dialogRef().nativeElement;
+    const controls = Array.from(
+      dialog.querySelectorAll<HTMLElement>('a[href], button:not([disabled])'),
+    );
+    if (!controls.length) return;
+
+    const first = controls[0];
+    const last = controls[controls.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
+    }
   }
 
   protected onBackdropClick(event: MouseEvent): void {

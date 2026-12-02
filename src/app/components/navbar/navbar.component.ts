@@ -75,11 +75,11 @@ const MENU_PANEL_GAP_PX = 8;
               <li>
                 <a
                   [routerLink]="link.path"
-                  routerLinkActive="bg-blue-600/10 text-blue-700 dark:bg-blue-400/15 dark:text-blue-300 font-medium"
+                  routerLinkActive
                   #rla="routerLinkActive"
                   [routerLinkActiveOptions]="{ exact: link.path === '/' }"
                   [attr.aria-current]="rla.isActive ? 'page' : null"
-                  class="nav-adaptive-text rounded-full px-3 py-1.5 text-xs lg:text-sm font-semibold transition-[background-color,color] duration-150 hover:bg-slate-900/5 dark:hover:bg-white/10"
+                  class="nav-link nav-adaptive-text px-3 py-1.5 text-xs lg:text-sm font-semibold"
                 >
                   {{ link.labelKey | translate }}
                 </a>
@@ -191,11 +191,11 @@ const MENU_PANEL_GAP_PX = 8;
             <li>
               <a
                 [routerLink]="link.path"
-                routerLinkActive="bg-blue-600/10 text-blue-700 dark:bg-blue-400/15 dark:text-blue-300 font-medium"
+                routerLinkActive
                 #rlaMobile="routerLinkActive"
                 [routerLinkActiveOptions]="{ exact: link.path === '/' }"
                 [attr.aria-current]="rlaMobile.isActive ? 'page' : null"
-                class="nav-adaptive-text flex min-h-[44px] items-center rounded-full px-4 text-sm font-semibold transition-[background-color,color] duration-150 hover:bg-slate-900/5 dark:hover:bg-white/10"
+                class="nav-link nav-adaptive-text flex min-h-[44px] items-center px-4 text-sm font-semibold"
               >
                 {{ link.labelKey | translate }}
               </a>

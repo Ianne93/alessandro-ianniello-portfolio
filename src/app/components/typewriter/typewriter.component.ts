@@ -67,7 +67,12 @@ export class TypewriterComponent {
       this.displayed.set('');
       return;
     }
-    if (!this.isBrowser || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const prefersReducedMotion =
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (!this.isBrowser || prefersReducedMotion) {
       this.displayed.set(lines.at(-1)!);
       return;
     }

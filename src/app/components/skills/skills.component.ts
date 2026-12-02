@@ -18,8 +18,12 @@ import { LanguageService } from '../../services/language.service';
           </h2>
         </div>
 
-        <!-- Minimal category filter: metadata tier, hidden on small screens -->
-        <div class="mb-10 inline-flex gap-5 border-b border-[var(--border-subtle)]" role="group" aria-label="Filter skills by category">
+        <!-- Minimal category filter -->
+        <div
+          class="mb-10 flex max-w-full flex-wrap gap-x-5 gap-y-2 border-b border-[var(--border-subtle)]"
+          role="group"
+          aria-label="Filter skills by category"
+        >
           <button
             type="button"
             (click)="selectedCategory.set('all')"
@@ -56,27 +60,57 @@ import { LanguageService } from '../../services/language.service';
           }
         </div>
 
-        <!-- Horizontal scrollable row of uniform cards -->
-        <div class="card-row">
+        <!-- Compact, uniform category grid -->
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           @for (cat of filteredCategories(); track cat.id) {
             <article
-              class="flex w-[82vw] max-w-[21rem] shrink-0 snap-start flex-col rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 p-6 sm:w-[22rem]"
+              class="flex h-full min-h-[17.5rem] flex-col rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 p-5"
             >
-              <h3 class="mt-4 font-mono text-[clamp(0.8125rem,1.05vw,1rem)] font-semibold uppercase tracking-widest text-[var(--accent)]">
+              <div class="mb-5 flex h-10 w-10 items-center justify-center rounded-lg border border-[var(--border-subtle)] bg-[var(--bg-surface-2)] text-[var(--text-primary)]">
+                @switch (cat.icon) {
+                  @case ('frontend') {
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="m6.75 7.5-4.5 4.5 4.5 4.5m10.5-9 4.5 4.5-4.5 4.5m-3.75-11.25-3 14.5" />
+                    </svg>
+                  }
+                  @case ('backend') {
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="m6.75 7.5-4.5 4.5 4.5 4.5m10.5-9 4.5 4.5-4.5 4.5m-3.75-11.25-3 14.5" />
+                    </svg>
+                  }
+                  @case ('database') {
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                      <ellipse cx="12" cy="5" rx="7.5" ry="3" />
+                      <path stroke-linecap="round" d="M4.5 5v6c0 1.65 3.36 3 7.5 3s7.5-1.35 7.5-3V5m-15 6v6c0 1.65 3.36 3 7.5 3s7.5-1.35 7.5-3v-6" />
+                    </svg>
+                  }
+                  @case ('cloud') {
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 14.25A4.5 4.5 0 0 1 8 7.28 6 6 0 0 1 19.5 9.5a3.75 3.75 0 0 1-3.75 4.75H3.75Zm11.5-5.75L12 11.75m3.25-3.25-3.25-3.25m3.25 3.25H9.5" />
+                    </svg>
+                  }
+                  @case ('tools') {
+                    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17 17.25 21l3.75-3.75-5.83-5.83m-3.75 3.75L7.5 20.25 3.75 16.5l5.83-5.83M15.75 3.75l3 3-4.5 4.5-3-3 4.5-4.5ZM9 9.75l-1.5-1.5-3.75 3.75 1.5 1.5" />
+                    </svg>
+                  }
+                }
+              </div>
+
+              <h3 class="text-lg font-bold leading-snug text-[var(--text-primary)]">
                 {{ cat.title }}
               </h3>
-              <p class="mt-1.5 text-s text-[var(--text-muted)]">
+              <p class="mt-1.5 text-sm leading-5 text-[var(--text-muted)]">
                 {{ cat.subtitle }}
               </p>
 
-              <ul class="mt-5 flex flex-wrap gap-2">
+              <ul class="mt-5 space-y-2">
                 @for (skill of cat.skills; track skill.name) {
-                  <li
-                    class="inline-flex items-center gap-1.5 rounded-sm bg-[var(--bg-surface-2)] px-2.5 py-1 text-xs text-[var(--text-primary)]"
-                  >
-                    <span class="font-medium">{{ skill.name }}</span>
+                  <li class="flex items-start gap-2 text-sm leading-5 text-[var(--text-secondary)]">
+                    <span class="mt-2 h-1 w-1 shrink-0 rounded-full bg-[var(--accent)]"></span>
+                    <span>{{ skill.name }}</span>
                     @if (skill.tag) {
-                      <span class="font-mono text-[var(--text-muted)]">{{ skill.tag }}</span>
+                      <span class="ml-1 font-mono text-xs text-[var(--text-muted)]">{{ skill.tag }}</span>
                     }
                   </li>
                 }

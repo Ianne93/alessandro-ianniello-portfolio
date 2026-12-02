@@ -1,7 +1,7 @@
 {
   "NAV": {
     "HOME": "Home",
-    "ABOUT": "About",
+    "ABOUT": "Resume",
     "PROJECTS": "Projects",
     "CONTACT": "Contact"
   },
@@ -57,6 +57,7 @@
     "FILTER_ALL": "All",
     "FILTER_ENTERPRISE": "Enterprise",
     "FILTER_INDEPENDENT": "Independent",
+    "FILTER_ARIA": "Filter projects by category",
     "DETAILS": "Details",
     "KEY_FEATURES": "Key Features",
     "STACK": "Stack",

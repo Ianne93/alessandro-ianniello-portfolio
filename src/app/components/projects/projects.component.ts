@@ -37,9 +37,9 @@ type FilterOption = 'all' | ProjectCategory;
           <p class="font-mono text-[clamp(0.8125rem,1.05vw,1rem)] font-semibold uppercase tracking-widest text-[var(--accent)]">
             {{ 'PROJECTS.EYEBROW' | translate }}
           </p>
-          <h2 class="mt-2.5 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-5xl">
+          <h1 class="mt-2.5 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-5xl">
             {{ 'PROJECTS.TITLE' | translate }}
-          </h2>
+          </h1>
         </div>
 
         <div

@@ -40,6 +40,7 @@ import { DownloadCvComponent } from '../downloadCV/download-cv.component';
               class="min-h-[3.2em] text-[clamp(2rem,4.8vw,4.25rem)] font-bold leading-[1.08] tracking-tight text-[var(--text-primary)] lg:text-[clamp(2.5rem,3.6vw,4rem)]"
             >
               <app-typewriter [lines]="typewriterLines()" />
+              <span class="sr-only">{{ profile().roleTitle }}</span>
             </h1>
 
             @for (paragraph of profile().homeParagraphs; track paragraph) {
