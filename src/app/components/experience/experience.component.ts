@@ -80,18 +80,25 @@ import { LanguageService } from '../../services/language.service';
 
               <!-- Expand/collapse -->
               @if (exp.responsibilities.length > previewCount) {
-                <button
-                  type="button"
-                  (click)="toggle(exp.company)"
-                  [attr.aria-expanded]="isExpanded(exp.company)"
-                  class="tap-y ui-control mt-3 inline-flex cursor-pointer items-center text-xs font-semibold text-[var(--text-primary)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--accent)] hover:decoration-[var(--accent)]"
-                >
-                  {{
-                    isExpanded(exp.company)
-                      ? ('EXPERIENCE.HIDE' | translate)
-                      : ('EXPERIENCE.SHOW_ALL' | translate:{ count: exp.responsibilities.length })
-                  }}
-                </button>
+                <div class="mt-5 inline-flex gap-5 border-b border-[var(--border-subtle)]">
+                  <button
+                    type="button"
+                    (click)="toggle(exp.company)"
+                    [attr.aria-expanded]="isExpanded(exp.company)"
+                    class="tap-y ui-control -mb-px inline-flex cursor-pointer items-center border-b-2 pb-2.5 text-xs font-medium"
+                    [class]="
+                      isExpanded(exp.company)
+                        ? 'border-[var(--accent)] text-[var(--text-primary)]'
+                        : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                    "
+                  >
+                    {{
+                      isExpanded(exp.company)
+                        ? ('EXPERIENCE.HIDE' | translate)
+                        : ('EXPERIENCE.SHOW_ALL' | translate:{ count: exp.responsibilities.length })
+                    }}
+                  </button>
+                </div>
               }
 
               <!-- Tech stack: quiet inline monospace list without pill borders -->
@@ -118,15 +125,15 @@ export class ExperienceComponent {
   private readonly languageService = inject(LanguageService);
   readonly experiences = this.languageService.experiences;
   readonly previewCount = 4;
-  private readonly expanded = signal<readonly string[]>([]);
+  private readonly expandedCompany = signal<string | null>(null);
 
   isExpanded(company: string): boolean {
-    return this.expanded().includes(company);
+    return this.expandedCompany() === company;
   }
 
   toggle(company: string): void {
-    this.expanded.update((list) =>
-      list.includes(company) ? list.filter((c) => c !== company) : [...list, company]
+    this.expandedCompany.update((activeCompany) =>
+      activeCompany === company ? null : company
     );
   }
 }

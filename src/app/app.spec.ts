@@ -33,6 +33,30 @@ describe('Portfolio App', () => {
     document.documentElement.classList.remove('dark', 'theme-switching');
     document.body.classList.remove('overflow-hidden');
 
+    Object.defineProperty(window, 'matchMedia', {
+      configurable: true,
+      value: (query: string) => ({
+        matches: false,
+        media: query,
+        onchange: null,
+        addListener: () => {},
+        removeListener: () => {},
+        addEventListener: () => {},
+        removeEventListener: () => {},
+        dispatchEvent: () => true,
+      }),
+    });
+
+    if ('HTMLDialogElement' in globalThis) {
+      HTMLDialogElement.prototype.showModal = function () {
+        this.setAttribute('open', '');
+      };
+      HTMLDialogElement.prototype.close = function () {
+        this.removeAttribute('open');
+        this.dispatchEvent(new Event('close'));
+      };
+    }
+
     await TestBed.configureTestingModule({
       imports: [App],
       providers: [
@@ -91,7 +115,7 @@ describe('Portfolio App', () => {
   it('should expose a navigation link for every page and mark the active one', async () => {
     const { el } = await renderAt('/profile');
     const nav = el.querySelector('nav[aria-label="Primary navigation"]')!;
-    const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('a[href^="/"]'));
+    const links = Array.from(nav.querySelectorAll<HTMLAnchorElement>('ul a[href^="/"]'));
     const hrefs = links.map((a) => a.getAttribute('href'));
 
     for (const path of ['/', '/profile', '/projects', '/contact']) {
@@ -110,7 +134,9 @@ describe('Portfolio App', () => {
   it('should provide the four pages in the navigation and navigate on click', async () => {
     const { fixture, el } = await renderAt('/profile');
     const links = Array.from(
-      el.querySelectorAll<HTMLAnchorElement>('nav[aria-label="Primary navigation"] a[href^="/"]'),
+      el.querySelectorAll<HTMLAnchorElement>(
+        'nav[aria-label="Primary navigation"] ul a[href^="/"]',
+      ),
     );
 
     expect(links.map((link) => link.getAttribute('href'))).toEqual([
@@ -263,7 +289,7 @@ describe('Portfolio App', () => {
 
     document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
     fixture.detectChanges();
-    expect(el.querySelector('[role="dialog"]')).toBeNull();
+    expect(el.querySelector('[role="dialog"]')?.hasAttribute('open')).toBe(false);
     expect(document.body.classList.contains('overflow-hidden')).toBe(false);
     expect(document.activeElement).toBe(trigger);
   });

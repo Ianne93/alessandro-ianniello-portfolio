@@ -55,9 +55,9 @@ export type ProjectCategory = 'enterprise' | 'independent';
 export interface ProjectItem {
   id: string;
   title: string;
-  category: ProjectCategory;
-  categoryLabel: string;
+  category: ProjectCategory; 
   shortDescription: string;
+  shortDescriptionAdditional?: string;
   technologies: string[];
   features: string[];
   githubUrl?: string;

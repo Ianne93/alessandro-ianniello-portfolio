@@ -135,8 +135,9 @@ import { LanguageService } from '../../services/language.service';
               [formGroup]="contactForm"
               (ngSubmit)="onSubmit()"
               novalidate
-              class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 p-6 sm:p-8"
+              class="relative overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 p-0"
             >
+              <fieldset disabled aria-label="Contact form unavailable" class="block p-6 opacity-60 sm:p-8">
               <div class="grid gap-5 sm:grid-cols-2">
                 <div>
                   <label
@@ -255,6 +256,19 @@ import { LanguageService } from '../../services/language.service';
                   </p>
                 </div>
               }
+              </fieldset>
+
+              <div
+                role="status"
+                aria-live="polite"
+                class="absolute inset-0 z-10 flex min-h-[25rem] items-center justify-center overflow-hidden"
+              >              
+                <div class="relative mx-6 rounded-sm border border-white/20 bg-[#070b14]/80 px-5 py-3 text-center backdrop-blur-sm">
+                  <p class="font-mono text-sm font-semibold uppercase tracking-[0.24em] text-white">
+                    Work in progress
+                  </p>
+                </div>
+              </div>
             </form>
           </div>
         </div>

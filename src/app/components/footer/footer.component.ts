@@ -1,17 +1,30 @@
 import { Component, inject } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageService } from '../../services/language.service';
 
 @Component({
   selector: 'app-footer',
   imports: [],
   template: `
-    <footer class="border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)]/85 py-8 backdrop-blur-xs">
-      <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-[var(--text-muted)] sm:flex-row sm:px-6 lg:px-8">
-        <p>
-          © {{ currentYear }} {{ profile().name }}. {{ profile().allRightsReserved }}
-        </p>    
-       
+    <footer
+      class="border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)]/85 py-6 backdrop-blur-xs"
+    >
+      <div
+        class="flex w-full flex-col items-center justify-center gap-3 px-4 text-center text-xs text-[var(--text-muted)] sm:flex-row sm:justify-start sm:gap-4 sm:px-6 sm:text-left lg:px-8"
+      >
+        <p class="min-w-0">
+          © {{ currentYear }} {{ profile().name }}.
+          {{ profile().allRightsReserved }}
+        </p>
+
+        <a
+          [href]="linkedinUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          class="transition-colors hover:text-[var(--accent)]"
+        >
+          <img src="assets/linkedin.png" alt="LinkedIn" class="h-7 w-7 object-contain dark:invert transition-all duration-200" />
+        </a>
       </div>
     </footer>
   `,
@@ -20,6 +33,9 @@ export class FooterComponent {
   private readonly languageService = inject(LanguageService);
   readonly profile = this.languageService.profile;
   readonly currentYear = new Date().getFullYear();
+
+  // Sostituisci con lo stesso URL LinkedIn usato nella Hero
+  readonly linkedinUrl = 'https://www.linkedin.com/in/a-ianniello/';
 
   scrollToTop(): void {
     window.scrollTo({ top: 0, behavior: 'smooth' });

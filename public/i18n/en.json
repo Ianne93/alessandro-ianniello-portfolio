@@ -1,12 +1,15 @@
 {
   "NAV": {
     "HOME": "Home",
-    "RESUME": "Resume",
+    "ABOUT": "Resume",
     "PROJECTS": "Projects",
     "CONTACT": "Contact"
   },
   "HERO": {
-    "DOWNLOAD_CV": "Download CV"
+    "DOWNLOAD_CV": "Download CV",
+    "GET_IN_TOUCH": "Get in touch",
+    "TYPEWRITER_CODE": "Hello World!",
+    "INTRO": "Hi, I'm Alessandro Ianniello, a full stack developer."
   },
   "ABOUT": {
     "EYEBROW": "Background",
@@ -14,8 +17,8 @@
   },
   "EDUCATION": {
     "EYEBROW": "Education & Training",
-    "TITLE": "Academies, courses & qualifications",
-    "SUBTITLE": "Continuous technical training across .NET, Angular, Java, and cloud-native fundamentals."
+    "TITLE": "Academies & certifications",
+    "SUBTITLE": "Continuous technical training across .NET, Angular and DevOps stack."
   },
   "EXPERIENCE": {
     "EYEBROW": "Career",
@@ -28,7 +31,7 @@
   "CONTACT": {
     "EYEBROW": "Contact",
     "TITLE": "Let's connect",
-    "SUBTITLE": "Open to discussing Full Stack Developer opportunities in .NET, C#, Angular, and enterprise web development.",
+    "SUBTITLE": "Open to discussing opportunities as a Full Stack Developer.",
     "TELEPHONE": "Telephone",
     "COPY_EMAIL": "Copy email",
     "COPIED": "Copied to clipboard",
@@ -54,6 +57,7 @@
     "FILTER_ALL": "All",
     "FILTER_ENTERPRISE": "Enterprise",
     "FILTER_INDEPENDENT": "Independent",
+    "FILTER_ARIA": "Filter projects by category",
     "DETAILS": "Details",
     "KEY_FEATURES": "Key Features",
     "STACK": "Stack",
