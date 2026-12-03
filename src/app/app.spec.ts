@@ -314,17 +314,30 @@ describe('Portfolio App', () => {
 
   it('should collapse long responsibility lists without removing them from the page', async () => {
     const { fixture, el } = await renderAt('/profile');
-    const items = Array.from(el.querySelectorAll('#experience article ul li'));
-    const toggle = el.querySelector<HTMLButtonElement>('#experience button[aria-expanded]')!;
+    const article = el.querySelector<HTMLElement>('#experience article')!;
+    const items = Array.from(article.querySelectorAll('ul li'));
+    const collapsed = article.querySelector<HTMLElement>('.experience-collapse')!;
+    const extraItems = Array.from(collapsed.querySelectorAll('li'));
+    const toggle = article.querySelector<HTMLButtonElement>('button[aria-expanded]')!;
 
     expect(items.length).toBeGreaterThan(4);
-    expect(items.filter((li) => li.classList.contains('hidden')).length).toBe(items.length - 4);
+    expect(extraItems).toHaveLength(items.length - 4);
+    expect(collapsed.getAttribute('aria-hidden')).toBe('true');
+    expect(collapsed.classList.contains('is-open')).toBe(false);
     expect(toggle.getAttribute('aria-expanded')).toBe('false');
 
     toggle.click();
     fixture.detectChanges();
-    expect(items.some((li) => li.classList.contains('hidden'))).toBe(false);
+    expect(collapsed.hasAttribute('aria-hidden')).toBe(false);
+    expect(collapsed.classList.contains('is-open')).toBe(true);
     expect(toggle.getAttribute('aria-expanded')).toBe('true');
+
+    toggle.click();
+    fixture.detectChanges();
+    expect(collapsed.getAttribute('aria-hidden')).toBe('true');
+    expect(collapsed.classList.contains('is-open')).toBe(false);
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(Array.from(article.querySelectorAll('ul li'))).toEqual(items);
   });
 
   it('should only reference error messages from inputs that are invalid', async () => {
