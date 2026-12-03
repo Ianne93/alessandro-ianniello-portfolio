@@ -1,6 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
-import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { LanguageService } from '../../services/language.service';
 import { TypewriterComponent } from '../typewriter/typewriter.component';
@@ -11,20 +10,13 @@ import { DownloadCvComponent } from '../downloadCV/download-cv.component';
 @Component({
   selector: 'app-hero',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TranslatePipe, RouterLink, NgOptimizedImage, TypewriterComponent, DownloadCvComponent],
+  imports: [TranslatePipe, NgOptimizedImage, TypewriterComponent, DownloadCvComponent],
   template: `
     <section
       id="top"
       aria-labelledby="hero-title"
       class="relative isolate flex min-h-[100svh] items-center overflow-hidden bg-transparent pt-28 pb-12 lg:pt-24 lg:pb-8"
     >
-      <!-- Decorative background -->
-      <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <div
-          class="absolute right-[-8%] top-[12%] h-[min(75vw,45rem)] w-[min(75vw,45rem)] rounded-full bg-[var(--accent)]/10 blur-[100px]"
-        ></div>
-      </div>
-
       <div
         class="mx-auto w-full max-w-[min(80rem,92vw)] px-2 sm:px-4 lg:max-w-[min(100rem,94vw)] lg:px-8"
       >
@@ -55,7 +47,7 @@ import { DownloadCvComponent } from '../downloadCV/download-cv.component';
             <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start">
               <app-download-cv />
 
-              <a routerLink="/contact" [class]="secondaryBtn">
+              <a [href]="'mailto:' + profile().email + '?subject=Get%20in%20touch!'" [class]="secondaryBtn">
                 <svg
                   [class]="iconClass"
                   [attr.stroke-width]="1.8"
@@ -79,18 +71,13 @@ import { DownloadCvComponent } from '../downloadCV/download-cv.component';
           <figure
             class="relative order-1 mx-auto flex w-full max-w-[31rem] items-end justify-center lg:order-2 lg:-translate-y-4 lg:max-w-[42rem] lg:items-center lg:justify-self-end"
           >
-            <div
-              aria-hidden="true"
-              class="absolute inset-x-[8%] bottom-[8%] top-[12%] rounded-[50%] bg-[var(--accent)]/10 blur-3xl"
-            ></div>
-
             <img
               ngSrc="assets/profile-photo2.png"
               [alt]="profile().name"
               width="800"
               height="1000"
               priority
-              class="relative z-10 max-h-[43svh] w-auto max-w-full object-contain object-bottom [mask-image:linear-gradient(to_bottom,transparent_0%,black_0.5%)] sm:max-h-[50svh] lg:max-h-[min(78svh,58rem)] lg:w-full lg:max-w-[42rem] lg:object-center"
+              class="relative z-10 max-h-[43svh] w-auto max-w-full object-contain object-bottom sm:max-h-[50svh] lg:max-h-[min(78svh,58rem)] lg:w-full lg:max-w-[42rem] lg:object-center"
             />
           </figure>
         </div>
@@ -111,7 +98,7 @@ export class HeroComponent {
   private readonly btnBase =
     'tap-y ui-control inline-flex h-12 w-44 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition-colors';
 
-  protected readonly primaryBtn = `${this.btnBase} bg-[var(--accent)] text-[var(--accent-fg)] hover:bg-[var(--accent-hover)]`;
-  protected readonly secondaryBtn = `${this.btnBase} border border-[var(--border-strong)] bg-[var(--bg-surface)]/90 text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]`;
+  protected readonly primaryBtn = `${this.btnBase} bg-[var(--accent-fill)] text-[var(--accent-fg)] hover:bg-[var(--accent-fill-hover)]`;
+  protected readonly secondaryBtn = `${this.btnBase} border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]`;
   protected readonly iconClass = 'h-5 w-5 shrink-0';
 }

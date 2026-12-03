@@ -12,6 +12,10 @@ type FilterOption = 'all' | ProjectCategory;
   imports: [TranslatePipe, ProjectCardComponent, ProjectModalComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styles: `
+    app-project-card {
+      animation: filter-enter 160ms var(--ease-crisp) both;
+    }
+
     .card-row {
       display: flex;
       gap: 1rem;
@@ -28,6 +32,22 @@ type FilterOption = 'all' | ProjectCategory;
     }
     @media (min-width: 1024px) {
       .card-row { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+
+    @keyframes filter-enter {
+      from {
+        opacity: 0.72;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      app-project-card {
+        animation-duration: 100ms;
+        animation-timing-function: linear;
+      }
     }
   `,
   template: `

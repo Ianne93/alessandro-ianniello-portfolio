@@ -47,7 +47,7 @@ const MENU_PANEL_GAP_PX = 8;
   template: `
     <header
       #navRoot
-      class="nav-pill fixed top-[max(0.75rem,env(safe-area-inset-top))] left-1/2 -translate-x-1/2 w-[calc(100%-1.5rem)] max-w-5xl rounded-full md:top-0 md:left-0 md:translate-x-0 md:w-full md:max-w-none md:rounded-none md:border-x-0 md:border-t-0 md:border-b md:pt-[env(safe-area-inset-top)] z-50 border bg-white/10 dark:bg-white/5 backdrop-blur-xl backdrop-saturate-150 border-white/40 dark:border-white/15 shadow-[0_8px_32px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.5)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.15)] md:shadow-[0_8px_32px_rgba(0,0,0,0.12)] md:dark:shadow-[0_8px_32px_rgba(0,0,0,0.4)] transition-[background-color,border-color,box-shadow] duration-200 [@supports_not_(backdrop-filter:blur(1px))]:bg-white/95 dark:[@supports_not_(backdrop-filter:blur(1px))]:bg-slate-900/95"
+      class="nav-pill fixed top-[max(0.75rem,env(safe-area-inset-top))] left-1/2 -translate-x-1/2 z-50 w-[calc(100%-1.5rem)] max-w-5xl md:top-0 md:left-0 md:w-full md:max-w-none md:translate-x-0 md:pt-[env(safe-area-inset-top)] transition-[background-color,border-color] duration-200"
       [class]="headerDynamicClasses()"
       [class.mobile-menu-open]="menuOpen()"
     >
@@ -81,7 +81,7 @@ const MENU_PANEL_GAP_PX = 8;
                   [attr.aria-current]="rla.isActive ? 'page' : null"
                   class="nav-link nav-adaptive-text px-3 py-1.5 text-xs lg:text-sm font-semibold"
                 >
-                  {{ link.labelKey | translate }}
+                  <span class="nav-link-label">{{ link.labelKey | translate }}</span>
                 </a>
               </li>
             }
@@ -172,13 +172,16 @@ const MENU_PANEL_GAP_PX = 8;
     <nav
       #navDrawer
       aria-label="Mobile navigation"
-      class="nav-drawer fixed left-1/2 z-40 grid w-[calc(100%-1.5rem)] max-w-5xl -translate-x-1/2 rounded-3xl border border-white/40 bg-white/10 shadow-[0_8px_32px_rgba(0,0,0,0.12),inset_0_1px_0_rgba(255,255,255,0.5)] backdrop-blur-xl backdrop-saturate-150 transition-[grid-template-rows,opacity,background-color,border-color,box-shadow] duration-200 ease-out dark:border-white/15 dark:bg-white/5 dark:shadow-[0_8px_32px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.15)] md:hidden [@supports_not_(backdrop-filter:blur(1px))]:bg-white/95 dark:[@supports_not_(backdrop-filter:blur(1px))]:bg-slate-900/95"
+      class="nav-drawer fixed left-1/2 z-40 grid w-[calc(100%-1.5rem)] max-w-5xl -translate-x-1/2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 backdrop-blur-xl transition-[grid-template-rows,opacity,background-color,border-color] duration-200 ease-out md:hidden"
       [class]="drawerDynamicClasses()"
       [class.grid-rows-[0fr]]="!menuOpen()"
       [class.grid-rows-[1fr]]="menuOpen()"
       [class.opacity-0]="!menuOpen()"
       [class.opacity-100]="menuOpen()"
+      [class.drawer-open]="menuOpen()"
       [class.pointer-events-none]="!menuOpen()"
+      [attr.inert]="menuOpen() ? null : ''"
+      [attr.aria-hidden]="menuOpen() ? null : 'true'"
       [style.top.px]="menuTop()"
     >
       <div
@@ -197,7 +200,7 @@ const MENU_PANEL_GAP_PX = 8;
                 [attr.aria-current]="rlaMobile.isActive ? 'page' : null"
                 class="nav-link nav-adaptive-text flex min-h-[44px] items-center px-4 text-sm font-semibold"
               >
-                {{ link.labelKey | translate }}
+                <span class="nav-link-label">{{ link.labelKey | translate }}</span>
               </a>
             </li>
           }
@@ -277,7 +280,7 @@ export class NavbarComponent implements OnInit {
 
   readonly navLinks = NAV_LINKS;
   readonly mobileBtnClass =
-    "relative inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/15 dark:bg-white/10 border border-white/40 dark:border-white/15 backdrop-blur-md shadow-[inset_0_1px_0_rgba(255,255,255,0.4)] text-[var(--text-primary)] hover:bg-white/25 dark:hover:bg-white/20 active:scale-95 transition-[background-color,transform,color] duration-150 before:absolute before:-inset-1 before:content-['']";
+    "relative inline-flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border-subtle)] bg-[var(--bg-surface)]/75 text-[var(--text-primary)] backdrop-blur-md hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-95 transition-[background-color,border-color,transform,color] duration-150 before:absolute before:-inset-1 before:content-['']";
 
   readonly scrolled = signal(false);
   readonly menuOpen = signal(false);

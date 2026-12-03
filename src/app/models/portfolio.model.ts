@@ -34,8 +34,7 @@ export interface SkillItem {
 
 export interface SkillCategory {
   id: string;
-  title: string;
-  subtitle: string;
+  title: string;  
   icon: 'frontend' | 'backend' | 'database' | 'cloud' | 'tools';
   skills: SkillItem[];
 }
@@ -43,7 +42,6 @@ export interface SkillCategory {
 export interface ExperienceItem {
   company: string;
   role: string;
-  period: string;
   summary: string;
   clients: string[];
   responsibilities: string[];

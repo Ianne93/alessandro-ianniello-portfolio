@@ -29,7 +29,7 @@ import { LanguageService } from '../../services/language.service';
           <!-- Direct Contact Cards -->
           <div class="space-y-4 lg:col-span-5">
             <div
-              class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 p-6"
+              class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6"
             >
               <p
                 class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]"
@@ -61,7 +61,7 @@ import { LanguageService } from '../../services/language.service';
             </div>
 
             <div
-              class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 p-6"
+              class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6"
             >
               <p
                 class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]"
@@ -79,7 +79,7 @@ import { LanguageService } from '../../services/language.service';
             </div>
 
             <div
-              class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 p-6"
+              class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6"
             >
               <p
                 class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--accent)]"
@@ -110,7 +110,7 @@ import { LanguageService } from '../../services/language.service';
 
             @if (profile().githubUrl) {
               <div
-                class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 p-6"
+                class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-6"
               >
                 <p
                   class="font-mono text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]"
@@ -135,7 +135,7 @@ import { LanguageService } from '../../services/language.service';
               [formGroup]="contactForm"
               (ngSubmit)="onSubmit()"
               novalidate
-              class="relative overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 p-0"
+              class="relative overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] p-0"
             >
               <fieldset disabled aria-label="Contact form unavailable" class="block p-6 opacity-60 sm:p-8">
               <div class="grid gap-5 sm:grid-cols-2">
@@ -223,7 +223,7 @@ import { LanguageService } from '../../services/language.service';
               <div class="mt-6 flex flex-wrap items-center justify-between gap-4">
                 <button
                   type="submit"
-                  class="tap-y ui-control group inline-flex cursor-pointer items-center gap-2 rounded-sm bg-[var(--accent)] px-5 py-3 text-sm font-semibold text-[var(--accent-fg)] hover:bg-[var(--accent-hover)]"
+                  class="tap-y ui-control group inline-flex cursor-pointer items-center gap-2 rounded-sm bg-[var(--accent-fill)] px-5 py-3 text-sm font-semibold text-[var(--accent-fg)] hover:bg-[var(--accent-fill-hover)]"
                 >
                   <span>{{ 'CONTACT.SEND_BUTTON' | translate }}</span>
                   <svg
@@ -243,7 +243,7 @@ import { LanguageService } from '../../services/language.service';
               @if (submitted()) {
                 <div
                   role="status"
-                  class="mt-5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-800 dark:border-emerald-400/30 dark:bg-emerald-400/10 dark:text-emerald-200"
+                  class="mt-5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface-2)] p-4 text-sm text-[var(--text-primary)]"
                 >
                   <p class="font-semibold">{{ 'CONTACT.SUBMITTED_TITLE' | translate }}</p>
                   <p class="mt-1 text-xs opacity-90">
@@ -263,8 +263,8 @@ import { LanguageService } from '../../services/language.service';
                 aria-live="polite"
                 class="absolute inset-0 z-10 flex min-h-[25rem] items-center justify-center overflow-hidden"
               >              
-                <div class="relative mx-6 rounded-sm border border-white/20 bg-[#070b14]/80 px-5 py-3 text-center backdrop-blur-sm">
-                  <p class="font-mono text-sm font-semibold uppercase tracking-[0.24em] text-white">
+                <div class="relative mx-6 rounded-sm border border-[var(--border-strong)] bg-[var(--bg-canvas)] px-5 py-3 text-center">
+                  <p class="font-mono text-sm font-semibold uppercase tracking-[0.24em] text-[var(--text-primary)]">
                     Work in progress
                   </p>
                 </div>

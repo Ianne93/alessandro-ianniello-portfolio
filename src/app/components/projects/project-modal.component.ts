@@ -18,6 +18,45 @@ import { ProjectLinksComponent } from './project-links.component';
   selector: 'app-project-modal',
   imports: [TranslatePipe, ProjectLinksComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    dialog[open] {
+      animation: dialog-enter 220ms var(--ease-crisp) both;
+    }
+
+    dialog[open]::backdrop {
+      animation: backdrop-enter 180ms ease-out both;
+    }
+
+    @keyframes dialog-enter {
+      from {
+        opacity: 0.76;
+        transform: translateY(8px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes backdrop-enter {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      dialog[open] {
+        animation: backdrop-enter 120ms linear both;
+      }
+
+      dialog[open]::backdrop {
+        animation-duration: 120ms;
+      }
+    }
+  `,
   host: {
     '(document:keydown.escape)': 'requestClose()',
   },
@@ -25,7 +64,7 @@ import { ProjectLinksComponent } from './project-links.component';
     <dialog
       #dialog
       role="dialog"
-      class="m-auto max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-0 text-left backdrop:bg-black/60"
+      class="m-auto max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-0 text-left backdrop:bg-[var(--bg-canvas)]/75"
       [attr.aria-labelledby]="project() ? 'modal-title-' + project()!.id : null"
       [attr.aria-describedby]="project() ? 'modal-desc-' + project()!.id : null"
       (close)="closed.emit()"
@@ -79,14 +118,12 @@ import { ProjectLinksComponent } from './project-links.component';
           </div>
 
           <div class="mt-6">
-            <h3 class="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--text-muted)]">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-widest text-[var(--accent-secondary)]">
               {{ 'PROJECTS.STACK' | translate }}
             </h3>
             <div class="mt-2.5 flex flex-wrap gap-2">
               @for (tech of p.technologies; track tech) {
-                <span class="rounded-sm bg-[var(--bg-surface-2)] px-2.5 py-1 font-mono text-xs text-[var(--text-secondary)]">
-                  {{ tech }}
-                </span>
+                <span class="badge">{{ tech }}</span>
               }
             </div>
           </div>
@@ -113,7 +150,7 @@ export class ProjectModalComponent implements OnDestroy {
   protected readonly repositoryLinkClass =
     'tap-y ui-control inline-flex items-center rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-surface-2)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]';
   protected readonly liveDemoLinkClass =
-    'tap-y ui-control inline-flex items-center rounded-sm bg-[var(--accent)] px-4 py-2 text-xs font-semibold text-[var(--accent-fg)] hover:bg-[var(--accent-hover)]';
+    'tap-y ui-control inline-flex items-center rounded-sm bg-[var(--accent-fill)] px-4 py-2 text-xs font-semibold text-[var(--accent-fg)] hover:bg-[var(--accent-fill-hover)]';
 
   constructor() {
     effect(() => {

@@ -6,7 +6,7 @@ import { LanguageService } from '../../services/language.service';
   imports: [],
   template: `
     <footer
-      class="border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)]/85 py-6 backdrop-blur-xs"
+      class="border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-6"
     >
       <div
         class="flex w-full flex-col items-center justify-center gap-3 px-4 text-center text-xs text-[var(--text-muted)] sm:flex-row sm:justify-start sm:gap-4 sm:px-6 sm:text-left lg:px-8"

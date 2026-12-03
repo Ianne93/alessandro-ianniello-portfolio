@@ -1,27 +1,9 @@
 /* Contrast tokens (one block per tone) */
 :is(.nav-pill, .nav-drawer, .floating-top-btn) {
-  --tone-text: #0f172a;
-  --tone-text-shadow: none;
-  --tone-border: rgba(15, 23, 42, 0.35);
-  --tone-icon-shadow: none;
-  --tone-active-fg: #1d4ed8;
-  --tone-active-bg: rgba(37, 99, 235, 0.1);
-}
-
-:is(.nav-pill, .nav-drawer, .floating-top-btn).contrast-dark {
-  --tone-text: #f8fafc;
-  --tone-border: rgba(248, 250, 252, 0.4);
-  --tone-active-fg: #93c5fd;
-  --tone-active-bg: rgba(96, 165, 250, 0.2);
-}
-
-:is(.nav-pill, .nav-drawer, .floating-top-btn).contrast-complex {
-  --tone-text: #ffffff;
-  --tone-text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
-  --tone-border: rgba(255, 255, 255, 0.5);
-  --tone-icon-shadow: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55));
-  --tone-active-fg: #93c5fd;
-  --tone-active-bg: rgba(96, 165, 250, 0.2);
+  --tone-text: var(--text-primary);
+  --tone-border: var(--border-subtle);
+  --tone-active-fg: var(--accent);
+  --tone-active-bg: var(--accent-subtle);
 }
 
 /* Navbar and drawer */
@@ -29,16 +11,20 @@
   transition:
     background-color 200ms ease,
     border-color 200ms ease,
-    box-shadow 200ms ease,
     color 200ms ease;
+}
+
+@media (min-width: 768px) {
+  .nav-pill {
+    background-color: color-mix(in srgb, var(--bg-surface) 10%, transparent);
+    -webkit-backdrop-filter: blur(24px) saturate(1.5);
+    backdrop-filter: blur(24px) saturate(1.5);
+  }
 }
 
 :is(.nav-pill, .nav-drawer) .nav-adaptive-text {
   color: var(--tone-text);
-  text-shadow: var(--tone-text-shadow);
-  transition:
-    color 200ms ease,
-    text-shadow 200ms ease;
+  transition: color 200ms ease;
 }
 
 .nav-link {
@@ -48,21 +34,24 @@
   text-decoration: none;
 }
 
-.nav-link::after {
+.nav-link-label {
+  position: relative;
+  display: inline-block;
+}
+
+.nav-link-label::after {
   content: '';
   position: absolute;
-  right: 0.75rem;
-  bottom: 0.15rem;
-  left: 0.75rem;
+  right: 0;
+  bottom: -0.35rem;
+  left: 0;
   height: 1px;
   background: var(--accent);
-  box-shadow: 0 0 5px color-mix(in srgb, var(--accent) 55%, transparent);
   opacity: 0;
   transform: scaleX(0.35);
   transition:
     opacity 200ms ease,
-    transform 200ms ease,
-    box-shadow 200ms ease;
+    transform 200ms ease;
 }
 
 .nav-link:hover,
@@ -70,11 +59,10 @@
   color: var(--text-primary);
 }
 
-.nav-link:hover::after,
-.nav-link:focus-visible::after {
+.nav-link:hover .nav-link-label::after,
+.nav-link:focus-visible .nav-link-label::after {
   opacity: 0.75;
   transform: scaleX(1);
-  box-shadow: 0 0 7px color-mix(in srgb, var(--accent) 65%, transparent);
 }
 
 .nav-link[aria-current='page'] {
@@ -83,7 +71,7 @@
   background: transparent;
 }
 
-.nav-link[aria-current='page']::after {
+.nav-link[aria-current='page'] .nav-link-label::after {
   opacity: 1;
   transform: scaleX(1);
 }
@@ -91,34 +79,90 @@
 .nav-drawer {
   max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 5rem);
   overflow: hidden;
+  scale: 0.985;
+  transform-origin: top center;
+  transition:
+    grid-template-rows 200ms ease-out,
+    opacity 150ms ease-out,
+    scale 160ms var(--ease-crisp);
+}
+
+.nav-drawer.drawer-open {
+  scale: 1;
 }
 
 /* Floating "back to top" button */
 .floating-top-btn {
+  background: var(--bg-surface);
   color: var(--tone-text);
   border-color: var(--tone-border);
+  animation: control-enter 160ms var(--ease-crisp) both;
   transition:
     color 200ms ease,
     border-color 200ms ease;
 }
 
-.floating-top-btn svg {
-  filter: var(--tone-icon-shadow);
+@keyframes control-enter {
+  from {
+    opacity: 0.72;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
-/* Mobile: the pill is transparent, the drawer carries the glass look */
+@keyframes control-enter-reduced {
+  from {
+    opacity: 0.72;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Keep the mobile navigation surfaces crisp and opaque. */
 @media (max-width: 767px) {
   .nav-pill {
     background: transparent !important;
-    border-color: transparent !important;
-    box-shadow: none !important;
-    backdrop-filter: none !important;
-    -webkit-backdrop-filter: none !important;
+    border: 0 !important;
   }
 
-  .nav-drawer .nav-link::after {
-    right: 1rem;
-    bottom: 0.35rem;
-    left: 1rem;
+  .nav-drawer .nav-link {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .nav-drawer .nav-link-label::after {
+    bottom: -0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-drawer,
+  .nav-drawer.drawer-open {
+    scale: 1;
+    transition: opacity 100ms linear;
+  }
+
+  .nav-drawer > div {
+    transition: opacity 100ms linear;
+  }
+
+  .nav-pill svg {
+    transform: none !important;
+    transition: opacity 100ms linear;
+  }
+
+  .nav-link-label::after {
+    transform: none;
+    transition: opacity 100ms linear;
+  }
+
+  .floating-top-btn {
+    animation: control-enter-reduced 100ms linear both;
   }
 }

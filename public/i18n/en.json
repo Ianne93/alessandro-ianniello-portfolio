@@ -18,7 +18,19 @@
   "EDUCATION": {
     "EYEBROW": "Education & Training",
     "TITLE": "Academies & certifications",
-    "SUBTITLE": "Continuous technical training across .NET, Angular and DevOps stack."
+    "SUBTITLE": "Ongoing technical training.",
+    "NARRATIVE": "Mechanical diploma to full stack: company academy and self-study.",
+    "ACADEMY_TITLE": ".NET Academy",
+    "ACADEMY_ORGANIZATION": "Betacom",
+    "ACADEMY_DETAILS": ".NET DEVELOPER · ANGULAR",
+    "ACADEMY_DESCRIPTION": "Intensive training in C#, .NET, TypeScript, Angular and SQL Server, with Agile/Scrum, later applied to real projects for enterprise clients.",
+    "DIPLOMA_TITLE": "ITIS A. Avogadro — Turin",
+    "DIPLOMA_DETAILS": "MECHANICAL ENGINEERING DIPLOMA",
+    "DIPLOMA_DESCRIPTION": "Technical education in materials, design and systems, forming the foundation of my analytical approach.",
+    "CKAD_TITLE": "CKAD",
+    "CKAD_ORGANIZATION": "KodeKloud",
+    "CKAD_DETAILS": "IN PROGRESS · CERTIFICATION PREPARATION",
+    "CKAD_DESCRIPTION": "Preparation for the Certified Kubernetes Application Developer certification."
   },
   "EXPERIENCE": {
     "EYEBROW": "Career",
@@ -68,6 +80,12 @@
   "SKILLS": {
     "EYEBROW": "Technical Stack",
     "TITLE": "Core competencies",
-    "FILTER_ALL": "All"
+    "FILTER_ALL": "All",
+    "FRONTEND": "Frontend",
+    "BACKEND": "Backend",
+    "DATABASE": "Database",
+    "DEVOPS": "DevOps & Cloud",
+    "TOOLS": "Tools & Technologies",
+    "LEARNING": "Currently Learning"
   }
 }

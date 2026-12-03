@@ -36,6 +36,6 @@ export class DownloadCvComponent {
   private readonly btnBase =
     'tap-y ui-control inline-flex h-12 w-44 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition-colors';
 
-  protected readonly primaryBtn = `${this.btnBase} bg-[var(--accent)] text-[var(--accent-fg)] hover:bg-[var(--accent-hover)]`;
+  protected readonly primaryBtn = `${this.btnBase} bg-[var(--accent-fill)] text-[var(--accent-fg)] hover:bg-[var(--accent-fill-hover)]`;
   protected readonly iconClass = 'h-5 w-5 shrink-0';
 }

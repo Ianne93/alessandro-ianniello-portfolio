@@ -12,7 +12,7 @@ import { ProjectItem } from '../../models/portfolio.model';
   template: `
     @let p = project();
     <article
-      class="flex h-full flex-col overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)]/90 shadow-lg transition-colors duration-[140ms] hover:border-[var(--border-strong)]"
+      class="flex h-full flex-col overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] transition-colors duration-[140ms] hover:border-[var(--border-strong)]"
     >
       @if (!logoFailed()) {
         <img
@@ -35,13 +35,9 @@ import { ProjectItem } from '../../models/portfolio.model';
         <p class="text-base text-[var(--text-secondary)]">{{ p.shortDescription }}</p>
       </div>
 
-      <div class="mt-auto px-6 pb-2 pt-2">
+      <div class="mt-auto flex flex-wrap gap-2 px-6 pb-2 pt-2">
         @for (tech of p.technologies; track tech) {
-          <span
-            class="mb-2 mr-2 inline-block rounded-full bg-[var(--bg-surface-2)] px-3 py-1 text-sm font-semibold text-[var(--text-secondary)]"
-          >
-            {{ tech }}
-          </span>
+          <span class="badge">{{ tech }}</span>
         }
       </div>
 

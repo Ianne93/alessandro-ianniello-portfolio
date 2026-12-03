@@ -82,9 +82,10 @@ function sampleElementLuminance(el: Element, clientX: number, clientY: number): 
   }
 
   // Composite from bottom (page default) up to top
-  let r = document.documentElement.classList.contains('dark') ? 10 : 250;
-  let g = r;
-  let b = r;
+  const pageColor = document.documentElement.classList.contains('dark')
+    ? ([14, 34, 48] as const)
+    : ([236, 234, 228] as const);
+  let [r, g, b] = pageColor;
 
   for (let i = layers.length - 1; i >= 0; i--) {
     const [lr, lg, lb, a] = layers[i];

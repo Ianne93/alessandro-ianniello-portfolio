@@ -45,7 +45,7 @@ ng build
 wrangler pages deploy dist/alessandro-ianniello-portfolio/browser --project-name=alessandro-portfolio --branch=main
 ```
 
-`public/_headers` sets long-lived caching for hashed JS/CSS, and `functions/api/contact.js` is deployed together with the static files.
+`public/_headers` sets caching policies for hashed JS/CSS and static assets. This repository does not include a Cloudflare Pages Function or contact API; the contact form is currently marked as work in progress, with direct contact links available.
 
 ## Running unit tests
 
