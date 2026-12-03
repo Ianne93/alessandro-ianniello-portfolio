@@ -1,29 +1,27 @@
 import { Component, inject } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageService } from '../../services/language.service';
 import { DownloadCvComponent } from '../downloadCV/download-cv.component';
+import { SectionHeaderComponent } from '../section-header/section-header.component';
 
 @Component({
   selector: 'app-about',
-  imports: [TranslatePipe, DownloadCvComponent],
+  imports: [DownloadCvComponent, SectionHeaderComponent],
   template: `
-    <section id="about" class="bg-transparent py-16 sm:py-20 lg:py-24">
+    <section id="about" class="scroll-mt-24 bg-[color-mix(in_srgb,var(--bg-canvas)_82%,transparent)] py-16 sm:py-20 lg:py-24">
       <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         <!-- Section header: minimal, left-anchored -->
-        <div class="mb-12 max-w-2xl border-l-2 border-[var(--border-strong)] pl-5 sm:mb-14 sm:pl-6">
-          <p class="mt-4 font-mono text-[clamp(0.8125rem,1.05vw,1rem)] font-semibold uppercase tracking-widest text-[var(--accent)]">
-            {{ 'ABOUT.EYEBROW' | translate }}
-          </p>
-          <h1 class="mt-2.5 text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl lg:text-5xl">
-            {{ 'ABOUT.TITLE' | translate }}
-          </h1>
-        </div>
+        <app-section-header
+          class="mb-12 sm:mb-14"
+          eyebrowKey="ABOUT.EYEBROW"
+          titleKey="ABOUT.TITLE"
+          [level]="1"
+        />
 
         <!-- Full-width narrative, aligned with the other profile sections -->
         <div class="w-full">
           <div class="space-y-5">
             @for (paragraph of profile().aboutParagraphs; track paragraph) {
-              <p class="text-base leading-7 text-[var(--text-secondary)]">
+              <p class="max-w-[70ch] text-base leading-7 text-[var(--text-secondary)]">
                 {{ paragraph }}
               </p>
             }

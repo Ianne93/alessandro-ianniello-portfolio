@@ -25,8 +25,8 @@ export const PROFILE_DATA_IT: ProfileData = {
   cvFileName: 'Alessandro_Ianniello_CV.pdf',
   allRightsReserved: 'Tutti i diritti riservati',
   aboutParagraphs: [
-    "Oltre all'esperienza professionale, coltivo un forte interesse per l'evoluzione delle tecnologie IT e per l'intero ciclo di vita delle applicazioni. Attualmente sto approfondendo containerizzazione, Kubernetes e tecnologie cloud-native, in preparazione alla certificazione CKAD, con particolare attenzione ai processi di deployment, scalabilità e orchestrazione dei servizi.",
-    "Abituato a lavorare in team Agile, contribuisco alle diverse fasi del ciclo di vita del software, dall'analisi tecnica allo sviluppo, testing e manutenzione. Parallelamente, porto avanti progetti personali per sperimentare nuove tecnologie e consolidare le mie competenze nello sviluppo full stack, utilizzando Angular, .NET, React e Docker.",
+    "Oltre all'esperienza professionale, coltivo un forte interesse per l'evoluzione delle tecnologie IT e per l'intero ciclo di vita delle applicazioni. Attualmente sto approfondendo Kubernetes e le tecnologie cloud-native, in preparazione alla certificazione CKAD.",
+    "Abituato a lavorare in team Agile, contribuisco alle diverse fasi del ciclo di vita del software, dall'analisi tecnica allo sviluppo, testing e manutenzione. Parallelamente, porto avanti progetti personali per sperimentare nuove tecnologie e consolidare le mie competenze nello sviluppo full stack, utilizzando Angular, .NET e Docker.",
   ],
   homeParagraphs: [
     "Sviluppo applicazioni web, anche in ambito enterprise, dal database all'interfaccia utente. Esploro continuamente nuove tecnologie e stack per migliorarmi costantemente e costruire software migliori.",
@@ -66,8 +66,7 @@ export const PROFILE_DATA_IT: ProfileData = {
 export const SKILL_CATEGORIES_IT: SkillCategory[] = [
   {
     id: 'frontend',
-    title: 'Sviluppo Frontend',
-    subtitle: 'Architettura a componenti, stato reattivo e UI responsive',
+    title: 'Frontend',
     icon: 'frontend',
     skills: [
       { name: 'Angular' },
@@ -85,8 +84,7 @@ export const SKILL_CATEGORIES_IT: SkillCategory[] = [
   },
   {
     id: 'backend',
-    title: 'Sviluppo Backend',
-    subtitle: 'Ecosistema Microsoft enterprise e ingegneria API',
+    title: 'Backend',
     icon: 'backend',
     skills: [
       { name: 'C#' },
@@ -102,7 +100,6 @@ export const SKILL_CATEGORIES_IT: SkillCategory[] = [
   {
     id: 'database',
     title: 'Database',
-    subtitle: 'Modellazione relazionale, interrogazione e performance',
     icon: 'database',
     skills: [
       { name: 'SQL Server' },
@@ -114,14 +111,12 @@ export const SKILL_CATEGORIES_IT: SkillCategory[] = [
   {
     id: 'cloud-devops',
     title: 'DevOps & Cloud',
-    subtitle: 'Containerizzazione, piattaforme cloud e controllo di versione',
     icon: 'cloud',
     skills: [{ name: 'Azure Cloud' }, { name: 'Docker' }, { name: 'Git' }],
   },
   {
     id: 'tools',
-    title: 'Strumenti & Metodologie',
-    subtitle: 'Ambienti di sviluppo, flussi di lavoro e strumenti enterprise',
+    title: 'Strumenti & Metodologie',    
     icon: 'tools',
     skills: [
       { name: 'Visual Studio' },
@@ -140,11 +135,10 @@ export const SKILL_CATEGORIES_IT: SkillCategory[] = [
 export const EXPERIENCE_LIST_IT: ExperienceItem[] = [
   {
     company: 'BETACOM srl',
-    role: 'Software Developer',
-    period: 'Giugno 2023 – Giugno 2026',
+    role: 'Full Stack Developer',
     summary:
       'Sviluppo e manutenzione di applicazioni web enterprise per importanti clienti nei settori automotive, aerospazio/difesa, media e manifattura industriale.',
-    clients: ['Stellantis', 'Leonardo', 'RAI', 'SKF'],
+    clients: ['Stellantis', 'Leonardo', 'RAI', 'SKF', 'Mediobanca', 'DapPump', 'Axium'],
     responsibilities: [
       'Sviluppo e manutenzione di applicazioni web enterprise full stack utilizzando Angular e .NET.',
       'Progettazione, implementazione e integrazione di REST API con ASP.NET Web API e C#.',
@@ -158,19 +152,11 @@ export const EXPERIENCE_LIST_IT: ExperienceItem[] = [
     technologies: [
       'C#',
       '.NET',
+      'ASP.NET Core',
       'ASP.NET Web API',
       'Angular',
       'TypeScript',
       'SQL Server',
-      'SQL',
-      'Bootstrap',
-      'HTML5 / CSS3',
-      'Windows Forms',
-      'Node.js',
-      'PowerApps',
-      'ServiceNow',
-      'Figma',
-      'REST API',
     ],
   },
 ];

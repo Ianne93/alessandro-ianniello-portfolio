@@ -7,7 +7,7 @@
   },
   "HERO": {
     "DOWNLOAD_CV": "Scarica CV",
-    "GET_IN_TOUCH": "Contattami",
+    "GET_IN_TOUCH": "Connettiti",
     "TYPEWRITER_CODE": "Hello World!;",
     "INTRO": "Ciao, sono Alessandro Ianniello, uno sviluppatore full stack."
   },
@@ -18,7 +18,19 @@
   "EDUCATION": {
     "EYEBROW": "Formazione",
     "TITLE": "Academy e certificazioni",
-    "SUBTITLE": "Formazione tecnica continua su .NET, Angular e tecnologie DevOps."
+    "SUBTITLE": "Formazione tecnica continua.",
+    "NARRATIVE": "Diploma meccanico, poi full stack: academy aziendale e studio autonomo.",
+    "ACADEMY_TITLE": "Academy .NET",
+    "ACADEMY_ORGANIZATION": "Betacom",
+    "ACADEMY_DETAILS": "SVILUPPATORE .NET · ANGULAR",
+    "ACADEMY_DESCRIPTION": "Percorso intensivo su C#, .NET, TypeScript, Angular e SQL Server, con Agile/Scrum, poi applicato in progetti reali per clienti enterprise.",
+    "DIPLOMA_TITLE": "ITIS A. Avogadro — Torino",
+    "DIPLOMA_DETAILS": "PERITO MECCANICO",
+    "DIPLOMA_DESCRIPTION": "Formazione tecnica su materiali, progettazione e impianti, base del mio approccio analitico.",
+    "CKAD_TITLE": "CKAD",
+    "CKAD_ORGANIZATION": "KodeKloud",
+    "CKAD_DETAILS": "IN CORSO · PREPARAZIONE CERTIFICAZIONE",
+    "CKAD_DESCRIPTION": "Preparazione alla certificazione Certified Kubernetes Application Developer."
   },
   "EXPERIENCE": {
     "EYEBROW": "Carriera",
@@ -68,6 +80,12 @@
   "SKILLS": {
     "EYEBROW": "Stack Tecnologico",
     "TITLE": "Competenze principali",
-    "FILTER_ALL": "Tutte"
+    "FILTER_ALL": "Tutte",
+    "FRONTEND": "Frontend",
+    "BACKEND": "Backend",
+    "DATABASE": "Database",
+    "DEVOPS": "DevOps & Cloud",
+    "TOOLS": "Strumenti",
+    "LEARNING": "In apprendimento"
   } 
 }

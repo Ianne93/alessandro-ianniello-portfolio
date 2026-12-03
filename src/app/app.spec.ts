@@ -152,17 +152,23 @@ describe('Portfolio App', () => {
     expect(el.querySelector('nav a[aria-current="page"]')?.getAttribute('href')).toBe('/projects');
   });
 
-  it('should retain the skills filters in the profile', async () => {
-    const { fixture, el } = await renderAt('/profile');
-    const group = el.querySelector<HTMLElement>('[aria-label="Filter skills by category"]')!;
-    const buttons = group.querySelectorAll<HTMLButtonElement>('button');
+  it('should show all skill categories without filters', async () => {
+    const { el } = await renderAt('/profile');
+    const skills = el.querySelector<HTMLElement>('#skills')!;
+    const headings = Array.from(skills.querySelectorAll('article h3'), (heading) =>
+      heading.textContent?.trim(),
+    );
 
-    expect(buttons[0].getAttribute('aria-pressed')).toBe('true');
-    buttons[1].click();
-    fixture.detectChanges();
-    expect(buttons[0].getAttribute('aria-pressed')).toBe('false');
-    expect(buttons[1].getAttribute('aria-pressed')).toBe('true');
-    expect(el.querySelectorAll('#skills article').length).toBe(1);
+    expect(headings).toEqual([
+      'Frontend',
+      'Backend',
+      'Database',
+      'DevOps & Cloud',
+      'Tools & Technologies',
+      'Currently Learning',
+    ]);
+    expect(skills.querySelector('[aria-label="Filter skills by category"]')).toBeNull();
+    expect(skills.querySelectorAll('button')).toHaveLength(0);
   });
 
   it('should set a distinct title, description and canonical URL for each page', async () => {

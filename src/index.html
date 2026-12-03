@@ -14,7 +14,7 @@
     content="Alessandro Ianniello, Full Stack Developer, .NET Developer, Angular Developer, C#, ASP.NET Web API, SQL Server, Turin, Italy"
   />
   <meta name="author" content="Alessandro Ianniello" />
-  <meta name="theme-color" content="#0a0a0c" />
+  <meta name="theme-color" content="#191e22" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
@@ -51,9 +51,11 @@
         if (saved === 'light') {
           document.documentElement.classList.remove('dark');
           document.documentElement.style.colorScheme = 'light';
+          document.querySelector('meta[name="theme-color"]').content = '#f3f4f3';
         } else {
           document.documentElement.classList.add('dark');
           document.documentElement.style.colorScheme = 'dark';
+          document.querySelector('meta[name="theme-color"]').content = '#191e22';
         }
       } catch (e) {}
     })();

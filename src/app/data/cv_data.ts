@@ -20,4 +20,4 @@ export const CV_DATA = {
 
 export type AppLang = keyof typeof CV_DATA;
 export const SUPPORTED_LANGS = Object.keys(CV_DATA) as AppLang[];
-export const DEFAULT_LANG: AppLang = 'en';
+export const DEFAULT_LANG: AppLang = 'it';
