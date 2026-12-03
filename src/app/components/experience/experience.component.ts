@@ -37,26 +37,53 @@ import { SectionHeaderComponent } from '../section-header/section-header.compone
 
                   <ul class="mt-6 grid gap-3">
                     @for (resp of exp.responsibilities; track resp; let i = $index) {
-                      <li
-                        class="flex items-start gap-2.5 text-sm leading-6 text-[var(--text-secondary)]"
-                        [class.hidden]="i >= previewCount && !isExpanded(exp.company)"
-                      >
-                        <svg
-                          class="mt-1 h-3.5 w-3.5 shrink-0 text-[var(--accent)]"
-                          viewBox="0 0 24 24"
-                          fill="none"
-                          stroke="currentColor"
-                          stroke-width="2"
-                          aria-hidden="true"
-                        >
-                          <polyline points="20 6 9 17 4 12" />
-                        </svg>
-                        <span>{{ resp }}</span>
-                      </li>
+                      @if (i < previewCount) {
+                        <li class="flex items-start gap-2.5 text-sm leading-6 text-[var(--text-secondary)]">
+                          <svg
+                            class="mt-1 h-3.5 w-3.5 shrink-0 text-[var(--accent)]"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            aria-hidden="true"
+                          >
+                            <polyline points="20 6 9 17 4 12" />
+                          </svg>
+                          <span>{{ resp }}</span>
+                        </li>
+                      }
                     }
                   </ul>
 
                   @if (exp.responsibilities.length > previewCount) {
+                    <div
+                      class="experience-collapse"
+                      [class.is-open]="isExpanded(exp.company)"
+                      [attr.aria-hidden]="isExpanded(exp.company) ? null : 'true'"
+                    >
+                      <div>
+                        <ul class="mt-3 grid gap-3">
+                          @for (resp of exp.responsibilities; track resp; let i = $index) {
+                            @if (i >= previewCount) {
+                              <li class="flex items-start gap-2.5 text-sm leading-6 text-[var(--text-secondary)]">
+                                <svg
+                                  class="mt-1 h-3.5 w-3.5 shrink-0 text-[var(--accent)]"
+                                  viewBox="0 0 24 24"
+                                  fill="none"
+                                  stroke="currentColor"
+                                  stroke-width="2"
+                                  aria-hidden="true"
+                                >
+                                  <polyline points="20 6 9 17 4 12" />
+                                </svg>
+                                <span>{{ resp }}</span>
+                              </li>
+                            }
+                          }
+                        </ul>
+                      </div>
+                    </div>
+
                     <button
                       type="button"
                       (click)="toggle(exp.company)"

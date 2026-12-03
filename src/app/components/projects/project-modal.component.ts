@@ -18,6 +18,45 @@ import { ProjectLinksComponent } from './project-links.component';
   selector: 'app-project-modal',
   imports: [TranslatePipe, ProjectLinksComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  styles: `
+    dialog[open] {
+      animation: dialog-enter 220ms var(--ease-crisp) both;
+    }
+
+    dialog[open]::backdrop {
+      animation: backdrop-enter 180ms ease-out both;
+    }
+
+    @keyframes dialog-enter {
+      from {
+        opacity: 0.76;
+        transform: translateY(8px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes backdrop-enter {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      dialog[open] {
+        animation: backdrop-enter 120ms linear both;
+      }
+
+      dialog[open]::backdrop {
+        animation-duration: 120ms;
+      }
+    }
+  `,
   host: {
     '(document:keydown.escape)': 'requestClose()',
   },

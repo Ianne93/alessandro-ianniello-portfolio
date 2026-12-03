@@ -79,6 +79,16 @@
 .nav-drawer {
   max-height: calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 5rem);
   overflow: hidden;
+  scale: 0.985;
+  transform-origin: top center;
+  transition:
+    grid-template-rows 200ms ease-out,
+    opacity 150ms ease-out,
+    scale 160ms var(--ease-crisp);
+}
+
+.nav-drawer.drawer-open {
+  scale: 1;
 }
 
 /* Floating "back to top" button */
@@ -86,9 +96,32 @@
   background: var(--bg-surface);
   color: var(--tone-text);
   border-color: var(--tone-border);
+  animation: control-enter 160ms var(--ease-crisp) both;
   transition:
     color 200ms ease,
     border-color 200ms ease;
+}
+
+@keyframes control-enter {
+  from {
+    opacity: 0.72;
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes control-enter-reduced {
+  from {
+    opacity: 0.72;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 /* Keep the mobile navigation surfaces crisp and opaque. */
@@ -105,5 +138,31 @@
 
   .nav-drawer .nav-link-label::after {
     bottom: -0.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-drawer,
+  .nav-drawer.drawer-open {
+    scale: 1;
+    transition: opacity 100ms linear;
+  }
+
+  .nav-drawer > div {
+    transition: opacity 100ms linear;
+  }
+
+  .nav-pill svg {
+    transform: none !important;
+    transition: opacity 100ms linear;
+  }
+
+  .nav-link-label::after {
+    transform: none;
+    transition: opacity 100ms linear;
+  }
+
+  .floating-top-btn {
+    animation: control-enter-reduced 100ms linear both;
   }
 }

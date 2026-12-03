@@ -43,9 +43,15 @@ __screenshots__/
 # Local AI agent and skill installations
 /.agent/
 /.agents/
+/.claude/
+/.codex/
+/.copilot/
 /.cursor/
 /.gemini/
-/.impeccable/live/
+/.impeccable/
+/.opencode/
+/.roo/
+/.windsurf/
 /skills-lock.json
 
 # System files
@@ -55,3 +61,9 @@ Thumbs.db
 #File md
 *CRITIQUE.md
 *PRODUCT.md
+
+#folder
+.idea/
+.vscode/
+.history/
+.review/

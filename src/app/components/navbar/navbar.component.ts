@@ -178,6 +178,7 @@ const MENU_PANEL_GAP_PX = 8;
       [class.grid-rows-[1fr]]="menuOpen()"
       [class.opacity-0]="!menuOpen()"
       [class.opacity-100]="menuOpen()"
+      [class.drawer-open]="menuOpen()"
       [class.pointer-events-none]="!menuOpen()"
       [attr.inert]="menuOpen() ? null : ''"
       [attr.aria-hidden]="menuOpen() ? null : 'true'"

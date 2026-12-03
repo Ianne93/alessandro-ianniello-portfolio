@@ -202,10 +202,52 @@
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
+  animation: route-enter 260ms var(--ease-crisp) both;
 }
 
 #main-content > :not(router-outlet) > section {
   flex: 1 1 auto;
+}
+
+.experience-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0.35;
+  transition: grid-template-rows 220ms var(--ease-crisp);
+}
+
+.experience-collapse > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.experience-collapse.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+@keyframes route-enter {
+  from {
+    opacity: 0.78;
+    filter: blur(2px);
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes route-enter-reduced {
+  from {
+    opacity: 0.72;
+  }
+
+  to {
+    opacity: 1;
+  }
 }
 
 /* Touch-friendly hit areas: 44 px minimum on phones and coarse pointers, unchanged on desktop. */
@@ -241,6 +283,15 @@
 
   .ui-control:active {
     transform: none;
+  }
+
+  #main-content > :not(router-outlet) {
+    animation: route-enter-reduced 120ms linear both;
+  }
+
+  .experience-collapse,
+  .experience-collapse.is-open {
+    transition: opacity 100ms linear;
   }
 
   .ui-icon {
