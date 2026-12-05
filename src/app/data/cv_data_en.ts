@@ -66,7 +66,7 @@ export const PROFILE_DATA: ProfileData = {
 export const SKILL_CATEGORIES: SkillCategory[] = [
   {
     id: 'frontend',
-    title: 'Frontend',   
+    title: 'Frontend',
     icon: 'frontend',
     skills: [
       { name: 'Angular' },
@@ -84,7 +84,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
   {
     id: 'backend',
-    title: 'Backend',    
+    title: 'Backend',
     icon: 'backend',
     skills: [
       { name: 'C#' },
@@ -99,7 +99,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
   {
     id: 'database',
-    title: 'Databases',    
+    title: 'Databases',
     icon: 'database',
     skills: [
       { name: 'SQL Server' },
@@ -109,13 +109,13 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
   {
     id: 'cloud-devops',
-    title: 'DevOps & Cloud',   
+    title: 'DevOps & Cloud',
     icon: 'cloud',
     skills: [{ name: 'Azure Cloud' }, { name: 'Docker' }, { name: 'Git' }],
   },
   {
     id: 'tools',
-    title: 'Tools & Methodologies',   
+    title: 'Tools & Methodologies',
     icon: 'tools',
     skills: [
       { name: 'Visual Studio' },
@@ -235,15 +235,15 @@ export const PROJECTS_LIST: ProjectItem[] = [
     ],
   },
   {
-    id: 'mediobanca',
-    title: 'Mediobanca',
+    id: 'leonardo',
+    title: 'Leonardo',
     category: 'enterprise',
-    shortDescription: 'Internal software library extended with ASP.NET REST APIs.',
-    technologies: ['.NET', 'ASP.NET', 'REST API'],
+    shortDescription: 'Maintenance of Microsoft Power Apps applications, including application support, data analysis and troubleshooting using SQL.',
+    technologies: ['Microsoft Power Apps', 'SQL', 'SQL Server'],
     features: [
-      'Evolve shared library components',
-      'Design and implement ASP.NET REST APIs',
-      'Preserve backward compatibility with existing internal systems',
+      'Maintenance and updates of Microsoft Power Apps applications',
+      'Data analysis and validation using SQL queries',
+      'Identification and resolution of application issues and data anomalies',
     ],
   },
   {

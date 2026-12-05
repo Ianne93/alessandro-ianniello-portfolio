@@ -116,7 +116,7 @@ export const SKILL_CATEGORIES_IT: SkillCategory[] = [
   },
   {
     id: 'tools',
-    title: 'Strumenti & Metodologie',    
+    title: 'Strumenti & Metodologie',
     icon: 'tools',
     skills: [
       { name: 'Visual Studio' },
@@ -234,15 +234,15 @@ export const PROJECTS_LIST_IT: ProjectItem[] = [
     ],
   },
   {
-    id: 'mediobanca',
-    title: 'Mediobanca',
+    id: 'leonardo',
+    title: 'Leonardo',
     category: 'enterprise',
-    shortDescription: 'Libreria software interna estesa con REST API ASP.NET.',
-    technologies: ['.NET', 'ASP.NET', 'REST API'],
+    shortDescription: 'Manutenzione di applicazioni Microsoft Power Apps, con attività di supporto applicativo, analisi dei dati e risoluzione di problematiche tramite SQL.',
+    technologies: ['Microsoft Power Apps', 'SQL', 'SQL Server'],
     features: [
-      'Evoluzione dei componenti della libreria condivisa',
-      'Progettazione e implementazione di REST API ASP.NET',
-      'Preservazione della compatibilità con i sistemi interni esistenti',
+      'Manutenzione e aggiornamento di applicazioni Microsoft Power Apps',
+      'Analisi e verifica dei dati tramite query SQL',
+      'Individuazione e risoluzione di problematiche applicative e anomalie sui dati',
     ],
   },
   {

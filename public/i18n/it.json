@@ -8,6 +8,9 @@
   "HERO": {
     "DOWNLOAD_CV": "Scarica CV",
     "GET_IN_TOUCH": "Connettiti",
+    "SEND_EMAIL": "Invia email",
+    "EMAIL_COPIED": "Indirizzo email copiato negli appunti!",
+    "CLOSE": "Chiudi",
     "TYPEWRITER_CODE": "Hello World!;",
     "INTRO": "Ciao, sono Alessandro Ianniello, uno sviluppatore full stack."
   },
@@ -50,7 +53,7 @@
     "COPY_FAILED": "Copia non riuscita: seleziona l'indirizzo qui sopra",
     "NAME_LABEL": "Nome",
     "NAME_PLACEHOLDER": "Il tuo nome",
-    "NAME_ERROR": "Inserisci il tuo nome (almeno 2 caratteri).",
+    "NAME_ERROR": "Inserisci il tuo nome.",
     "EMAIL_LABEL": "Email",
     "EMAIL_PLACEHOLDER": "tu@azienda.it",
     "EMAIL_ERROR": "Inserisci un indirizzo email valido.",
@@ -58,6 +61,9 @@
     "MESSAGE_PLACEHOLDER": "Parlami del ruolo, del team o del progetto...",
     "MESSAGE_ERROR": "Inserisci un messaggio (almeno 10 caratteri).",
     "SEND_BUTTON": "Invia messaggio",
+    "SENDING": "Invio in corso...",
+    "SEND_SUCCESS": "Messaggio inviato correttamente.",
+    "SEND_ERROR": "Impossibile inviare il messaggio. Riprova.",
     "SUBMITTED_TITLE": "Apertura dell'app email in corso…",
     "SUBMITTED_TEXT_1": "Non è successo nulla? Invia l'email a",
     "SUBMITTED_TEXT_2": "oppure",

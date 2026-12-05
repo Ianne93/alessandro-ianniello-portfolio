@@ -11,16 +11,17 @@ import { ProjectItem } from '../../models/portfolio.model';
   },
   template: `
     @let p = project();
+    @let containedLogo = p.id === 'axium' || p.id === 'leonardo';
     <article
       class="flex h-full flex-col overflow-hidden rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] transition-colors duration-[140ms] hover:border-[var(--border-strong)]"
     >
       @if (!logoFailed()) {
         <img
           class="aspect-[16/9] w-full"
-          [class.object-cover]="p.id !== 'axium'"
-          [class.object-contain]="p.id === 'axium'"
-          [class.px-4]="p.id === 'axium'"
-          [class.bg-white]="p.id === 'axium'"
+          [class.object-cover]="!containedLogo"
+          [class.object-contain]="containedLogo"
+          [class.px-4]="containedLogo"
+          [class.bg-white]="containedLogo"
           [src]="'assets/loghi/' + p.id + '.jpg'"
           [alt]="p.title"
           width="352"

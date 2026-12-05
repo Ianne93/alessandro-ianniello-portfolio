@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
+import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { LanguageService } from '../../services/language.service';
 import { TypewriterComponent } from '../typewriter/typewriter.component';
@@ -10,7 +11,7 @@ import { DownloadCvComponent } from '../downloadCV/download-cv.component';
 @Component({
   selector: 'app-hero',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TranslatePipe, NgOptimizedImage, TypewriterComponent, DownloadCvComponent],
+  imports: [TranslatePipe, NgOptimizedImage, RouterLink, TypewriterComponent, DownloadCvComponent],
   template: `
     <section
       id="top"
@@ -47,7 +48,7 @@ import { DownloadCvComponent } from '../downloadCV/download-cv.component';
             <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start">
               <app-download-cv />
 
-              <a [href]="'mailto:' + profile().email + '?subject=Get%20in%20touch!'" [class]="secondaryBtn">
+              <a routerLink="/contact" [class]="secondaryBtn">
                 <svg
                   [class]="iconClass"
                   [attr.stroke-width]="1.8"

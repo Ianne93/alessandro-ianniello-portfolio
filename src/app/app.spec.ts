@@ -1,4 +1,6 @@
 import { TestBed } from '@angular/core/testing';
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { Router, TitleStrategy, provideRouter } from '@angular/router';
 import { Title } from '@angular/platform-browser';
 import { provideTranslateService, TranslateLoader } from '@ngx-translate/core';
@@ -61,6 +63,8 @@ describe('Portfolio App', () => {
       imports: [App],
       providers: [
         provideRouter(routes),
+        provideHttpClient(),
+        provideHttpClientTesting(),
         { provide: TitleStrategy, useClass: SeoTitleStrategy },
         provideTranslateService({
           lang: 'en',
@@ -79,6 +83,22 @@ describe('Portfolio App', () => {
 
     const cvLink = el.querySelector('a[download="Alessandro_Ianniello_CV.pdf"]');
     expect(cvLink?.getAttribute('href')).toBe('assets/Alessandro_Ianniello_CV.pdf');
+  });
+
+  it('should navigate from the hero to the contact page', async () => {
+    const { fixture, el } = await renderAt('/');
+    const hero = el.querySelector('#top')!;
+    const contact = hero.querySelector<HTMLAnchorElement>('a[href="/contact"]');
+
+    expect(hero.querySelector('a[href^="mailto:"]')).toBeNull();
+    expect(contact?.textContent?.trim()).toBe('Get in touch');
+
+    contact!.click();
+    await fixture.whenStable();
+    fixture.detectChanges();
+
+    expect(TestBed.inject(Router).url).toBe('/contact');
+    expect(el.querySelector('#contact')).not.toBeNull();
   });
 
   it('should group the CV sections on the profile page without projects or contact', async () => {
@@ -230,6 +250,22 @@ describe('Portfolio App', () => {
     expect(localStorage.getItem('ai-portfolio-theme')).toBe('dark');
   });
 
+  it('should display Leonardo and Axium logos contained on a white background', async () => {
+    const { el } = await renderAt('/projects');
+    for (const id of ['leonardo', 'axium']) {
+      const image = el.querySelector<HTMLImageElement>(`img[src="assets/loghi/${id}.jpg"]`)!;
+      expect(image).not.toBeNull();
+      expect(image.classList.contains('object-contain')).toBe(true);
+      expect(image.classList.contains('px-4')).toBe(true);
+      expect(image.classList.contains('bg-white')).toBe(true);
+      expect(image.classList.contains('object-cover')).toBe(false);
+    }
+
+    const other = el.querySelector<HTMLImageElement>('img[src="assets/loghi/rai.jpg"]')!;
+    expect(other.classList.contains('object-cover')).toBe(true);
+    expect(other.classList.contains('object-contain')).toBe(false);
+  });
+
   it('should filter projects between all, enterprise, and independent', () => {
     const fixture = TestBed.createComponent(ProjectsComponent);
     const component = fixture.componentInstance;
@@ -267,6 +303,106 @@ describe('Portfolio App', () => {
       message: 'We would love to discuss a .NET and Angular role.',
     });
     expect(component.contactForm.valid).toBe(true);
+  });
+
+  it('should submit the contact form and reset it only after success', () => {
+    const fixture = TestBed.createComponent(ContactComponent);
+    const component = fixture.componentInstance;
+    const http = TestBed.inject(HttpTestingController);
+    const values = { name: 'A', email: 'a@example.com', message: 'Hello there!' };
+    fixture.detectChanges();
+
+    const button = fixture.nativeElement.querySelector('button[type="submit"]') as HTMLButtonElement;
+    expect(button.disabled).toBe(true);
+    component.onSubmit();
+    http.expectNone('https://api.web3forms.com/submit');
+
+    component.contactForm.setValue(values);
+    fixture.detectChanges();
+    expect(button.disabled).toBe(false);
+    component.onSubmit();
+    component.onSubmit();
+    fixture.detectChanges();
+    expect(button.disabled).toBe(true);
+    expect(button.textContent).toContain('Sending...');
+
+    const request = http.expectOne('https://api.web3forms.com/submit');
+    expect(request.request.method).toBe('POST');
+    const { access_key, ...payload } = request.request.body;
+    expect(typeof access_key).toBe('string');
+    expect(access_key.trim().length).toBeGreaterThan(0);
+    expect(payload).toEqual({
+      subject: 'Get in touch! - New message from site',
+      ...values,
+    });
+    request.flush({ success: true });
+    fixture.detectChanges();
+    expect(component.isSubmitting()).toBe(false);
+    expect(component.submitStatus()).toBe('success');
+    expect(component.contactForm.getRawValue()).toEqual({ name: '', email: '', message: '' });
+    expect(fixture.nativeElement.textContent).toContain('Message sent successfully.');
+    http.verify();
+  });
+
+  it('should retain form values and allow retry after API and network errors', () => {
+    const fixture = TestBed.createComponent(ContactComponent);
+    const component = fixture.componentInstance;
+    const http = TestBed.inject(HttpTestingController);
+    const values = { name: 'A', email: 'a@example.com', message: 'Hello there!' };
+    component.contactForm.setValue(values);
+
+    component.onSubmit();
+    http.expectOne('https://api.web3forms.com/submit').flush({ success: false });
+    expect(component.submitStatus()).toBe('error');
+    expect(component.isSubmitting()).toBe(false);
+    expect(component.contactForm.getRawValue()).toEqual(values);
+
+    component.onSubmit();
+    expect(component.submitStatus()).toBe('idle');
+    http.expectOne('https://api.web3forms.com/submit').flush(
+      { message: 'Unavailable' }, { status: 500, statusText: 'Server Error' },
+    );
+    fixture.detectChanges();
+    expect(component.submitStatus()).toBe('error');
+    expect(component.isSubmitting()).toBe(false);
+    expect(component.contactForm.getRawValue()).toEqual(values);
+    expect(fixture.nativeElement.querySelector('[role="alert"]')?.textContent)
+      .toContain('Could not send your message.');
+    http.verify();
+  });
+
+  it('should show a success toast for five seconds after each submission', () => {
+    const fixture = TestBed.createComponent(ContactComponent);
+    const component = fixture.componentInstance;
+    const http = TestBed.inject(HttpTestingController);
+    const values = { name: 'A', email: 'a@example.com', message: 'Hello there!' };
+    vi.useFakeTimers();
+    try {
+      component.contactForm.setValue(values);
+      component.onSubmit();
+      http.expectOne('https://api.web3forms.com/submit').flush({ success: true });
+      fixture.detectChanges();
+      const form = fixture.nativeElement.querySelector('form') as HTMLFormElement;
+      const toast = form.querySelector('[role="status"]');
+      expect(toast?.textContent).toContain('Message sent successfully.');
+      expect(form.querySelector('button[type="submit"]')?.compareDocumentPosition(toast!))
+        .toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+
+      vi.advanceTimersByTime(4000);
+      component.contactForm.setValue(values);
+      component.onSubmit();
+      http.expectOne('https://api.web3forms.com/submit').flush({ success: true });
+      vi.advanceTimersByTime(1000);
+      expect(component.submitStatus()).toBe('success');
+      vi.advanceTimersByTime(4000);
+      fixture.detectChanges();
+      expect(component.submitStatus()).toBe('idle');
+      expect(fixture.nativeElement.querySelector('[role="status"]')).toBeNull();
+      http.verify();
+    } finally {
+      fixture.destroy();
+      vi.useRealTimers();
+    }
   });
 
   it('should open the project dialog, move focus into it, trap Tab, and restore focus on Escape', async () => {

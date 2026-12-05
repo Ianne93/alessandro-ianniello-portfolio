@@ -8,6 +8,9 @@
   "HERO": {
     "DOWNLOAD_CV": "Download CV",
     "GET_IN_TOUCH": "Get in touch",
+    "SEND_EMAIL": "Send email",
+    "EMAIL_COPIED": "Email address copied to clipboard!",
+    "CLOSE": "Close",
     "TYPEWRITER_CODE": "Hello World!",
     "INTRO": "Hi, I'm Alessandro Ianniello, a full stack developer."
   },
@@ -50,7 +53,7 @@
     "COPY_FAILED": "Copy failed: select the address above",
     "NAME_LABEL": "Name",
     "NAME_PLACEHOLDER": "Your name",
-    "NAME_ERROR": "Please enter your name (at least 2 characters).",
+    "NAME_ERROR": "Please enter your name.",
     "EMAIL_LABEL": "Email",
     "EMAIL_PLACEHOLDER": "you@company.com",
     "EMAIL_ERROR": "Please enter a valid email address.",
@@ -58,6 +61,9 @@
     "MESSAGE_PLACEHOLDER": "Tell me about the role, team, or project...",
     "MESSAGE_ERROR": "Please enter a message (at least 10 characters).",
     "SEND_BUTTON": "Send Message",
+    "SENDING": "Sending...",
+    "SEND_SUCCESS": "Message sent successfully.",
+    "SEND_ERROR": "Could not send your message. Please try again.",
     "SUBMITTED_TITLE": "Opening your email app…",
     "SUBMITTED_TEXT_1": "Nothing happened? Send it to",
     "SUBMITTED_TEXT_2": "or",
