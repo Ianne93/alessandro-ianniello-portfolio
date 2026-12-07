@@ -47,8 +47,9 @@
     "EYEBROW": "Contatti",
     "TITLE": "Mettiamoci in contatto",
     "SUBTITLE": "Disponibile per valutare opportunità come Full Stack Developer.",
-    "TELEPHONE": "Telefono",
+    "TELEPHONE": "TELEFONO",
     "COPY_EMAIL": "Copia email",
+    "COPY_PHONE": "Copia telefono",
     "COPIED": "Copiata negli appunti",
     "COPY_FAILED": "Copia non riuscita: seleziona l'indirizzo qui sopra",
     "NAME_LABEL": "Nome",
@@ -93,5 +94,5 @@
     "DEVOPS": "DevOps & Cloud",
     "TOOLS": "Strumenti",
     "LEARNING": "In apprendimento"
-  } 
+  }
 }

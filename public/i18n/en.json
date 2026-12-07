@@ -49,6 +49,7 @@
     "SUBTITLE": "Open to discussing opportunities as a Full Stack Developer.",
     "TELEPHONE": "Telephone",
     "COPY_EMAIL": "Copy email",
+    "COPY_PHONE": "Copy phone number",
     "COPIED": "Copied to clipboard",
     "COPY_FAILED": "Copy failed: select the address above",
     "NAME_LABEL": "Name",

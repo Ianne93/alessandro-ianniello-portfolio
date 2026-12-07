@@ -144,7 +144,9 @@ describe('Portfolio App', () => {
     for (const path of ['/about', '/experience', '/skills', '/education']) {
       expect(hrefs).not.toContain(path);
     }
-    expect(links.find((link) => link.getAttribute('href') === '/profile')?.textContent?.trim()).toBe('Resume');
+    expect(
+      links.find((link) => link.getAttribute('href') === '/profile')?.textContent?.trim(),
+    ).toBe('Resume');
 
     const current = nav.querySelectorAll('a[aria-current="page"]');
     expect(current.length).toBe(1);
@@ -160,7 +162,10 @@ describe('Portfolio App', () => {
     );
 
     expect(links.map((link) => link.getAttribute('href'))).toEqual([
-      '/', '/profile', '/projects', '/contact',
+      '/',
+      '/profile',
+      '/projects',
+      '/contact',
     ]);
     expect(links[1].textContent?.trim()).toBe('Resume');
 
@@ -305,6 +310,21 @@ describe('Portfolio App', () => {
     expect(component.contactForm.valid).toBe(true);
   });
 
+  it('should place the three direct contact links after the form', async () => {
+    const { el } = await renderAt('/contact');
+    const contact = el.querySelector<HTMLElement>('#contact')!;
+    const form = contact.querySelector('form')!;
+    const details = contact.querySelector('ul')!;
+    const items = details.querySelectorAll(':scope > li');
+
+    expect(items).toHaveLength(3);
+    expect(form.compareDocumentPosition(details) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(details.querySelector('a[href^="mailto:"]')).not.toBeNull();
+    expect(details.querySelector('a[href^="tel:"]')).not.toBeNull();
+    expect(details.querySelector('a[target="_blank"]')).not.toBeNull();
+    expect(details.querySelector('a[href*="github"]')).toBeNull();
+  });
+
   it('should submit the contact form and reset it only after success', () => {
     const fixture = TestBed.createComponent(ContactComponent);
     const component = fixture.componentInstance;
@@ -312,7 +332,9 @@ describe('Portfolio App', () => {
     const values = { name: 'A', email: 'a@example.com', message: 'Hello there!' };
     fixture.detectChanges();
 
-    const button = fixture.nativeElement.querySelector('button[type="submit"]') as HTMLButtonElement;
+    const button = fixture.nativeElement.querySelector(
+      'button[type="submit"]',
+    ) as HTMLButtonElement;
     expect(button.disabled).toBe(true);
     component.onSubmit();
     http.expectNone('https://api.web3forms.com/submit');
@@ -359,15 +381,16 @@ describe('Portfolio App', () => {
 
     component.onSubmit();
     expect(component.submitStatus()).toBe('idle');
-    http.expectOne('https://api.web3forms.com/submit').flush(
-      { message: 'Unavailable' }, { status: 500, statusText: 'Server Error' },
-    );
+    http
+      .expectOne('https://api.web3forms.com/submit')
+      .flush({ message: 'Unavailable' }, { status: 500, statusText: 'Server Error' });
     fixture.detectChanges();
     expect(component.submitStatus()).toBe('error');
     expect(component.isSubmitting()).toBe(false);
     expect(component.contactForm.getRawValue()).toEqual(values);
-    expect(fixture.nativeElement.querySelector('[role="alert"]')?.textContent)
-      .toContain('Could not send your message.');
+    expect(fixture.nativeElement.querySelector('[role="alert"]')?.textContent).toContain(
+      'Could not send your message.',
+    );
     http.verify();
   });
 
@@ -385,8 +408,9 @@ describe('Portfolio App', () => {
       const form = fixture.nativeElement.querySelector('form') as HTMLFormElement;
       const toast = form.querySelector('[role="status"]');
       expect(toast?.textContent).toContain('Message sent successfully.');
-      expect(form.querySelector('button[type="submit"]')?.compareDocumentPosition(toast!))
-        .toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+      expect(form.querySelector('button[type="submit"]')?.compareDocumentPosition(toast!)).toBe(
+        Node.DOCUMENT_POSITION_FOLLOWING,
+      );
 
       vi.advanceTimersByTime(4000);
       component.contactForm.setValue(values);

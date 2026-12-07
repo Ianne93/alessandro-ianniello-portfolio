@@ -96,10 +96,9 @@ export class HeroComponent {
     ),
     { initialValue: [] as readonly string[] },
   );
-  private readonly btnBase =
-    'tap-y ui-control inline-flex h-12 w-44 items-center justify-center gap-2 rounded-xl px-4 text-sm font-semibold transition-colors';
+  private readonly btnBase = 'tap-y ui-control btn h-12 w-44 px-4 text-sm font-semibold';
 
-  protected readonly primaryBtn = `${this.btnBase} bg-[var(--accent-fill)] text-[var(--accent-fg)] hover:bg-[var(--accent-fill-hover)]`;
-  protected readonly secondaryBtn = `${this.btnBase} border border-[var(--border-strong)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]`;
+  protected readonly primaryBtn = `${this.btnBase} btn--primary`;
+  protected readonly secondaryBtn = `${this.btnBase} border-[var(--border-strong)] bg-[var(--bg-surface)]`;
   protected readonly iconClass = 'h-5 w-5 shrink-0';
 }

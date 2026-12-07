@@ -147,10 +147,8 @@ export class ProjectModalComponent implements OnDestroy {
 
   readonly project = input<ProjectItem | null>(null);
   readonly closed = output<void>();
-  protected readonly repositoryLinkClass =
-    'tap-y ui-control inline-flex items-center rounded-sm border border-[var(--border-subtle)] bg-[var(--bg-surface-2)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--accent)] hover:text-[var(--accent)]';
-  protected readonly liveDemoLinkClass =
-    'tap-y ui-control inline-flex items-center rounded-sm bg-[var(--accent-fill)] px-4 py-2 text-xs font-semibold text-[var(--accent-fg)] hover:bg-[var(--accent-fill-hover)]';
+  protected readonly repositoryLinkClass = 'tap-y ui-control btn text-xs font-semibold';
+  protected readonly liveDemoLinkClass = 'tap-y ui-control btn btn--primary text-xs font-semibold';
 
   constructor() {
     effect(() => {
