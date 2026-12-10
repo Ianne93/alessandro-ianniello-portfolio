@@ -82,7 +82,7 @@ describe('Portfolio App', () => {
     expect(el.textContent).toContain('Full Stack Developer | .NET & Angular');
 
     const cvLink = el.querySelector('a[download="Alessandro_Ianniello_CV.pdf"]');
-    expect(cvLink?.getAttribute('href')).toBe('assets/Alessandro_Ianniello_CV.pdf');
+    expect(cvLink?.getAttribute('href')).toBe('assets/Alessandro_Ianniello_CV.pdf?v=2');
   });
 
   it('should navigate from the hero to the contact page', async () => {
