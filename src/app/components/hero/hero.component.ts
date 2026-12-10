@@ -48,6 +48,24 @@ import { DownloadCvComponent } from '../downloadCV/download-cv.component';
             <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start">
               <app-download-cv />
 
+              <a routerLink="/projects" [class]="secondaryBtn">
+                <svg
+                  [class]="iconClass"
+                  [attr.stroke-width]="1.8"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M5 12h14M13 6l6 6-6 6"
+                  />
+                </svg>
+                <span>{{ 'HERO.VIEW_PROJECTS' | translate }}</span>
+              </a>
+
               <a routerLink="/contact" [class]="secondaryBtn">
                 <svg
                   [class]="iconClass"
