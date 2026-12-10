@@ -1,14 +1,17 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe } from '@ngx-translate/core';
+import { TranslatePipe, TranslateService } from '@ngx-translate/core';
 import { LanguageService } from '../../services/language.service';
+import { TypewriterComponent } from '../typewriter/typewriter.component';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { map } from 'rxjs';
 import { DownloadCvComponent } from '../downloadCV/download-cv.component';
 
 @Component({
   selector: 'app-hero',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TranslatePipe, NgOptimizedImage, RouterLink, DownloadCvComponent],
+  imports: [TranslatePipe, NgOptimizedImage, RouterLink, TypewriterComponent, DownloadCvComponent],
   template: `
     <section
       id="top"
@@ -29,7 +32,7 @@ import { DownloadCvComponent } from '../downloadCV/download-cv.component';
               id="hero-title"
               class="min-h-[3.2em] text-[clamp(2rem,4.8vw,4.25rem)] font-bold leading-[1.08] tracking-tight text-[var(--text-primary)] lg:text-[clamp(2.5rem,3.6vw,4rem)]"
             >
-              {{ 'HERO.INTRO' | translate }}
+              <app-typewriter [lines]="typewriterLines()" />
               <span class="sr-only">{{ profile().roleTitle }}</span>
             </h1>
 
@@ -94,9 +97,18 @@ import { DownloadCvComponent } from '../downloadCV/download-cv.component';
 })
 export class HeroComponent {
   readonly profile = inject(LanguageService).profile;
+  private readonly translate = inject(TranslateService);
+
+  protected readonly typewriterLines = toSignal(
+    this.translate.stream(['HERO.TYPEWRITER_CODE', 'HERO.INTRO']).pipe(
+      map((t): readonly string[] => [t['HERO.TYPEWRITER_CODE'], t['HERO.INTRO']]),
+    ),
+    { initialValue: [] as readonly string[] },
+  );
 
   private readonly btnBase = 'tap-y ui-control btn h-12 w-44 px-4 text-sm font-semibold';
 
   protected readonly primaryBtn = `${this.btnBase} btn--primary`;
   protected readonly iconClass = 'h-5 w-5 shrink-0';
 }
+
