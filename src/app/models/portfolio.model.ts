@@ -7,6 +7,7 @@ export interface ProfileData {
   location: string;
   email: string;
   telephone: string;
+  whatsappUrl: string;
   linkedinUrl: string;
   linkedinLabel: string;
   githubUrl?: string;
