@@ -8,3 +8,14 @@
   border-color: var(--accent);
   color: var(--accent);
 }
+
+:host(.hero-cv-action) a {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+}
+
+:host(.hero-cv-action) a:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}

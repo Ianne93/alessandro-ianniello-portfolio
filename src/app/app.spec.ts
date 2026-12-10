@@ -91,7 +91,7 @@ describe('Portfolio App', () => {
     const contact = hero.querySelector<HTMLAnchorElement>('a[href="/contact"]');
 
     expect(hero.querySelector('a[href^="mailto:"]')).toBeNull();
-    expect(contact?.textContent?.trim()).toBe('Get in touch');
+    expect(contact?.textContent?.trim()).toBe('Or write to me →');
 
     contact!.click();
     await fixture.whenStable();

@@ -1,17 +1,14 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { TranslatePipe, TranslateService } from '@ngx-translate/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageService } from '../../services/language.service';
-import { TypewriterComponent } from '../typewriter/typewriter.component';
-import { toSignal } from '@angular/core/rxjs-interop';
-import { map } from 'rxjs';
 import { DownloadCvComponent } from '../downloadCV/download-cv.component';
 
 @Component({
   selector: 'app-hero',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TranslatePipe, NgOptimizedImage, RouterLink, TypewriterComponent, DownloadCvComponent],
+  imports: [TranslatePipe, NgOptimizedImage, RouterLink, DownloadCvComponent],
   template: `
     <section
       id="top"
@@ -32,7 +29,7 @@ import { DownloadCvComponent } from '../downloadCV/download-cv.component';
               id="hero-title"
               class="min-h-[3.2em] text-[clamp(2rem,4.8vw,4.25rem)] font-bold leading-[1.08] tracking-tight text-[var(--text-primary)] lg:text-[clamp(2.5rem,3.6vw,4rem)]"
             >
-              <app-typewriter [lines]="typewriterLines()" />
+              {{ 'HERO.INTRO' | translate }}
               <span class="sr-only">{{ profile().roleTitle }}</span>
             </h1>
 
@@ -46,9 +43,7 @@ import { DownloadCvComponent } from '../downloadCV/download-cv.component';
 
             <!-- Actions -->
             <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start">
-              <app-download-cv />
-
-              <a routerLink="/projects" [class]="secondaryBtn">
+              <a routerLink="/projects" [class]="primaryBtn">
                 <svg
                   [class]="iconClass"
                   [attr.stroke-width]="1.8"
@@ -66,22 +61,15 @@ import { DownloadCvComponent } from '../downloadCV/download-cv.component';
                 <span>{{ 'HERO.VIEW_PROJECTS' | translate }}</span>
               </a>
 
-              <a routerLink="/contact" [class]="secondaryBtn">
-                <svg
-                  [class]="iconClass"
-                  [attr.stroke-width]="1.8"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                  aria-hidden="true"
-                >
-                  <path
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    d="M20.25 8.511c.884.284 1.5 1.128 1.5 2.097v4.286c0 1.136-.847 2.1-1.98 2.193-.34.027-.68.052-1.02.072v3.091l-3-3c-1.354 0-2.694-.055-4.02-.163a2.115 2.115 0 0 1-.825-.242m9.345-8.334a2.126 2.126 0 0 0-.476-.095 48.64 48.64 0 0 0-8.048 0c-1.131.094-1.976 1.057-1.976 2.192v4.286c0 .837.46 1.58 1.155 1.951m9.345-8.334V6.637c0-1.621-1.152-3.026-2.76-3.235A48.455 48.455 0 0 0 11.25 3c-2.115 0-4.198.137-6.24.402-1.608.209-2.76 1.614-2.76 3.235v6.226c0 1.621 1.152 3.026 2.76 3.235.577.075 1.157.14 1.74.194V21l4.155-4.155"
-                  />
-                </svg>
-                <span>{{ 'HERO.GET_IN_TOUCH' | translate }}</span>
+              <app-download-cv class="hero-cv-action" />
+            </div>
+
+            <div class="mt-5 text-center lg:text-left">
+              <a
+                routerLink="/contact"
+                class="text-sm font-medium text-[var(--text-secondary)] underline hover:text-[var(--accent)]"
+              >
+                {{ 'HERO.OR_WRITE_ME' | translate }} →
               </a>
             </div>
           </div>
@@ -106,17 +94,9 @@ import { DownloadCvComponent } from '../downloadCV/download-cv.component';
 })
 export class HeroComponent {
   readonly profile = inject(LanguageService).profile;
-  private readonly translate = inject(TranslateService);
 
-  protected readonly typewriterLines = toSignal(
-    this.translate.stream(['HERO.TYPEWRITER_CODE', 'HERO.INTRO']).pipe(
-      map((t): readonly string[] => [t['HERO.TYPEWRITER_CODE'], t['HERO.INTRO']]),
-    ),
-    { initialValue: [] as readonly string[] },
-  );
   private readonly btnBase = 'tap-y ui-control btn h-12 w-44 px-4 text-sm font-semibold';
 
   protected readonly primaryBtn = `${this.btnBase} btn--primary`;
-  protected readonly secondaryBtn = `${this.btnBase} border-[var(--border-strong)] bg-[var(--bg-surface)]`;
   protected readonly iconClass = 'h-5 w-5 shrink-0';
 }
