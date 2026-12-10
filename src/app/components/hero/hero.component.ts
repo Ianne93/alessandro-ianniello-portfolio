@@ -72,9 +72,9 @@ import { DownloadCvComponent } from '../downloadCV/download-cv.component';
                 <span>{{ 'HERO.VIEW_PROJECTS' | translate }}</span>
               </a>
 
-              <app-download-cv class="hero-cv-action" />
+              <app-download-cv variant="glass" />
 
-              <a routerLink="/contact" [class]="secondaryBtn">
+              <a routerLink="/contact" [class]="tertiaryBtn">
                 <svg
                   [class]="iconClass"
                   [attr.stroke-width]="1.8"
@@ -123,9 +123,9 @@ export class HeroComponent {
     { initialValue: [] as readonly string[] },
   );
 
-  private readonly btnBase = 'tap-y ui-control btn h-12 w-44 px-4 text-sm font-semibold';
+  private readonly btnBase = 'tap-y ui-control btn h-12 w-fit px-4 text-sm font-semibold active:scale-[0.98]';
 
-  protected readonly primaryBtn = `${this.btnBase} btn--primary`;
-  protected readonly secondaryBtn = `${this.btnBase} border-[var(--border-strong)] bg-[var(--bg-surface)]`;
+  protected readonly primaryBtn = `${this.btnBase} btn--primary shadow-lg shadow-blue-500/25`;
+  protected readonly tertiaryBtn = `${this.btnBase} border-transparent bg-transparent hover:border-transparent`;
   protected readonly iconClass = 'h-5 w-5 shrink-0';
 }
