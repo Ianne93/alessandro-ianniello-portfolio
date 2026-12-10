@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { NgOptimizedImage } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { TranslatePipe, TranslateService } from '@ngx-translate/core';
@@ -12,6 +12,14 @@ import { DownloadCvComponent } from '../downloadCV/download-cv.component';
   selector: 'app-hero',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [TranslatePipe, NgOptimizedImage, RouterLink, TypewriterComponent, DownloadCvComponent],
+  styles: [
+    `
+      .hero-photo {
+        -webkit-mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
+        mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
+      }
+    `,
+  ],
   template: `
     <section
       id="top"
@@ -45,10 +53,28 @@ import { DownloadCvComponent } from '../downloadCV/download-cv.component';
             }
 
             <!-- Actions -->
-            <div class="mt-8 flex flex-wrap items-center justify-center gap-3.5 lg:justify-start">
-              <app-download-cv />
+            <div class="mt-8 flex flex-col flex-wrap items-center justify-center gap-3.5 sm:flex-row lg:justify-start">
+              <a routerLink="/projects" [class]="primaryBtn">
+                <svg
+                  [class]="iconClass"
+                  [attr.stroke-width]="1.8"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  stroke="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M5 12h14M13 6l6 6-6 6"
+                  />
+                </svg>
+                <span>{{ 'HERO.VIEW_PROJECTS' | translate }}</span>
+              </a>
 
-              <a routerLink="/contact" [class]="secondaryBtn">
+              <app-download-cv variant="glass" />
+
+              <a routerLink="/contact" [class]="tertiaryBtn">
                 <svg
                   [class]="iconClass"
                   [attr.stroke-width]="1.8"
@@ -78,7 +104,7 @@ import { DownloadCvComponent } from '../downloadCV/download-cv.component';
               width="800"
               height="1000"
               priority
-              class="relative z-10 max-h-[43svh] w-auto max-w-full object-contain object-bottom sm:max-h-[50svh] lg:max-h-[min(78svh,58rem)] lg:w-full lg:max-w-[42rem] lg:object-center"
+              class="hero-photo relative z-10 max-h-[43svh] w-auto max-w-full object-contain object-bottom sm:max-h-[50svh] lg:max-h-[min(78svh,58rem)] lg:w-full lg:max-w-[42rem] lg:object-center"
             />
           </figure>
         </div>
@@ -96,9 +122,10 @@ export class HeroComponent {
     ),
     { initialValue: [] as readonly string[] },
   );
-  private readonly btnBase = 'tap-y ui-control btn h-12 w-44 px-4 text-sm font-semibold';
 
-  protected readonly primaryBtn = `${this.btnBase} btn--primary`;
-  protected readonly secondaryBtn = `${this.btnBase} border-[var(--border-strong)] bg-[var(--bg-surface)]`;
+  private readonly btnBase = 'tap-y ui-control btn h-12 w-fit px-4 text-sm font-semibold active:scale-[0.98]';
+
+  protected readonly primaryBtn = `${this.btnBase} btn--primary shadow-lg shadow-blue-500/25`;
+  protected readonly tertiaryBtn = `${this.btnBase} border-transparent bg-transparent hover:border-transparent`;
   protected readonly iconClass = 'h-5 w-5 shrink-0';
 }

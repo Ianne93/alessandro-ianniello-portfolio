@@ -33,7 +33,7 @@ import { SectionHeaderComponent } from '../section-header/section-header.compone
                   {{ lang.name }} <span class="font-mono text-[var(--text-secondary)]">{{ lang.level }}</span>
                 </span>
               }
-              <app-download-cv class="about-cv-action" />
+              <app-download-cv variant="glass" />
             </div>
           </div>
         </div>

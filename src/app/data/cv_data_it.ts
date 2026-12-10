@@ -18,6 +18,7 @@ export const PROFILE_DATA_IT: ProfileData = {
   linkedinUrl: 'https://www.linkedin.com/in/a-ianniello',
   linkedinLabel: 'linkedin.com/in/a-ianniello',
   telephone: '+39 347 83 69 205',
+  whatsappUrl: 'https://wa.me/393478369205',
   // Aggiungi qui l'URL GitHub quando disponibile:
   // githubUrl: 'https://github.com/your-username',
   // githubLabel: 'github.com/your-username',

@@ -1,3 +1,7 @@
+:host([variant='glass']) a {
+  width: 9.65625rem;
+}
+
 :host(.about-cv-action) a {
   border: 1px solid var(--border-strong);
   background: var(--bg-surface);

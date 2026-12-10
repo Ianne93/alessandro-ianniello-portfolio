@@ -320,7 +320,7 @@ describe('Portfolio App', () => {
     expect(items).toHaveLength(3);
     expect(form.compareDocumentPosition(details) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(details.querySelector('a[href^="mailto:"]')).not.toBeNull();
-    expect(details.querySelector('a[href^="tel:"]')).not.toBeNull();
+    expect(details.querySelector('a[href="https://wa.me/393478369205"]')).not.toBeNull();
     expect(details.querySelector('a[target="_blank"]')).not.toBeNull();
     expect(details.querySelector('a[href*="github"]')).toBeNull();
   });

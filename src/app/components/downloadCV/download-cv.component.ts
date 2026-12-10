@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageService } from '../../services/language.service';
 
@@ -10,7 +10,7 @@ import { LanguageService } from '../../services/language.service';
     <a
       [href]="profile().cvDownloadUrl"
       [attr.download]="profile().cvFileName"
-      [class]="primaryBtn"
+      [class]="btnClass()"
     >
       <svg
         [class]="iconClass"
@@ -33,8 +33,19 @@ import { LanguageService } from '../../services/language.service';
 export class DownloadCvComponent {
   readonly profile = inject(LanguageService).profile;
 
+  readonly variant = input<'primary' | 'glass'>('primary');
+
   private readonly btnBase = 'tap-y ui-control btn h-12 w-44 px-4 text-sm font-semibold';
 
   protected readonly primaryBtn = `${this.btnBase} btn--primary`;
+
+  // Glassmorphism secondary button, used only in the Hero (variant="glass").
+  protected readonly glassBtn =
+    'tap-y ui-control btn h-12 w-fit px-4 text-sm font-semibold active:scale-[0.98] border border-white/15 bg-white/5 text-[var(--text-primary)] backdrop-blur-md hover:bg-white/10 hover:text-[var(--text-primary)]';
+
+  protected readonly btnClass = computed(() =>
+    this.variant() === 'glass' ? this.glassBtn : this.primaryBtn,
+  );
+
   protected readonly iconClass = 'h-5 w-5 shrink-0';
 }

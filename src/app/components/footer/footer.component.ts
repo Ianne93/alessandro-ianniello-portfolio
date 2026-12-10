@@ -30,7 +30,7 @@ import { LanguageService } from '../../services/language.service';
         </p>
 
         <a
-          [href]="linkedinUrl"
+          [href]="profile().linkedinUrl"
           target="_blank"
           rel="noopener noreferrer"
           aria-label="LinkedIn"
@@ -46,9 +46,6 @@ export class FooterComponent {
   private readonly languageService = inject(LanguageService);
   readonly profile = this.languageService.profile;
   readonly currentYear = new Date().getFullYear();
-
-  // Sostituisci con lo stesso URL LinkedIn usato nella Hero
-  readonly linkedinUrl = 'https://www.linkedin.com/in/a-ianniello/';
 
   scrollToTop(): void {
     window.scrollTo({ top: 0, behavior: 'smooth' });

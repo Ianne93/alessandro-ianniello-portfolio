@@ -8,6 +8,8 @@
   "HERO": {
     "DOWNLOAD_CV": "Scarica CV",
     "GET_IN_TOUCH": "Connettiti",
+    "VIEW_PROJECTS": "Vedi progetti",
+    "OR_WRITE_ME": "Oppure scrivimi",
     "SEND_EMAIL": "Invia email",
     "EMAIL_COPIED": "Indirizzo email copiato negli appunti!",
     "CLOSE": "Chiudi",
@@ -56,7 +58,7 @@
     "NAME_PLACEHOLDER": "Il tuo nome",
     "NAME_ERROR": "Inserisci il tuo nome.",
     "EMAIL_LABEL": "Email",
-    "EMAIL_PLACEHOLDER": "tu@azienda.it",
+    "EMAIL_PLACEHOLDER": "name@example.com",
     "EMAIL_ERROR": "Inserisci un indirizzo email valido.",
     "MESSAGE_LABEL": "Messaggio",
     "MESSAGE_PLACEHOLDER": "Parlami del ruolo, del team o del progetto...",

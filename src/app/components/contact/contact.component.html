@@ -245,7 +245,9 @@
               </p>
               <div class="mt-1 flex items-center gap-1.5">
                 <a
-                  [href]="'tel:' + profile().telephone"
+                  [href]="profile().whatsappUrl"
+                  target="_blank"
+                  rel="noopener noreferrer"
                   class="whitespace-nowrap text-sm font-semibold text-[var(--text-primary)] hover:text-[var(--accent)]"
                 >
                   {{ profile().telephone }}
