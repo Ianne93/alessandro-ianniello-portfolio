@@ -22,7 +22,7 @@ export const PROFILE_DATA_IT: ProfileData = {
   // Aggiungi qui l'URL GitHub quando disponibile:
   // githubUrl: 'https://github.com/your-username',
   // githubLabel: 'github.com/your-username',
-  cvDownloadUrl: 'assets/Alessandro_Ianniello_CV.pdf',
+  cvDownloadUrl: 'assets/Alessandro_Ianniello_CV.pdf?v=2',
   cvFileName: 'Alessandro_Ianniello_CV.pdf',
   allRightsReserved: 'Tutti i diritti riservati',
   aboutParagraphs: [
