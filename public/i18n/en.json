@@ -58,7 +58,7 @@
     "NAME_PLACEHOLDER": "Your name",
     "NAME_ERROR": "Please enter your name.",
     "EMAIL_LABEL": "Email",
-    "EMAIL_PLACEHOLDER": "you@company.com",
+    "EMAIL_PLACEHOLDER": "name@example.com",
     "EMAIL_ERROR": "Please enter a valid email address.",
     "MESSAGE_LABEL": "Message",
     "MESSAGE_PLACEHOLDER": "Tell me about the role, team, or project...",
