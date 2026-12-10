@@ -36,6 +36,16 @@ export const routes: Routes = [
     },
     loadComponent: () => import('./components/contact/contact.component').then((m) => m.ContactComponent),
   },
+  {
+    path: 'privacy',
+    title: 'Privacy Policy',
+    data: {
+      description:
+        'Privacy Policy of alessandroianniello.dev: what data the contact form collects, how it is used, and your rights under the GDPR.',
+    },
+    loadComponent: () =>
+      import('./components/privacy/privacy.component').then((m) => m.PrivacyComponent),
+  },
   { path: 'about', redirectTo: 'profile', pathMatch: 'full' },
   { path: 'experience', redirectTo: 'profile', pathMatch: 'full' },
   { path: 'skills', redirectTo: 'profile', pathMatch: 'full' },

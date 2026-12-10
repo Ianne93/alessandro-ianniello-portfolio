@@ -68,7 +68,9 @@
     "SUBMITTED_TITLE": "Apertura dell'app email in corso…",
     "SUBMITTED_TEXT_1": "Non è successo nulla? Invia l'email a",
     "SUBMITTED_TEXT_2": "oppure",
-    "SUBMITTED_LINK": "clicca qui per aprire il tuo client email"
+    "SUBMITTED_LINK": "clicca qui per aprire il tuo client email",
+    "PRIVACY_NOTICE": "Inviando il modulo accetti che i tuoi dati (nome, email e messaggio) siano usati solo per risponderti.",
+    "PRIVACY_LINK": "Privacy Policy"
   },
   "PROJECTS": {
     "EYEBROW": "Lavori",
@@ -94,5 +96,43 @@
     "DEVOPS": "DevOps & Cloud",
     "TOOLS": "Strumenti",
     "LEARNING": "In apprendimento"
+  },
+  "PRIVACY": {
+    "EYEBROW": "Privacy",
+    "TITLE": "Privacy Policy",
+    "UPDATED": "Ultimo aggiornamento: 10 dicembre 2026",
+    "INTRO": "Questa pagina spiega quali dati personali raccoglie questo sito, come vengono usati e quali diritti hai. Il sito è un portfolio personale: non vende nulla online e non usa strumenti di tracciamento.",
+    "CONTROLLER_TITLE": "1. Titolare del trattamento",
+    "CONTROLLER_TEXT": "Il titolare del trattamento è Alessandro Ianniello, Torino, Italia. Per qualsiasi domanda su questa informativa o sui tuoi dati puoi scrivere a alessandro.ianniello@hotmail.it.",
+    "DATA_TITLE": "2. Dati raccolti",
+    "DATA_TEXT": "Questo sito raccoglie dati personali solo quando usi il modulo di contatto. I dati richiesti sono solo questi:",
+    "DATA_ITEM_NAME": "Nome: per sapere chi scrive.",
+    "DATA_ITEM_EMAIL": "Indirizzo email: per poterti rispondere.",
+    "DATA_ITEM_MESSAGE": "Messaggio: il contenuto della tua richiesta.",
+    "DATA_NOTE": "Non vengono richiesti altri dati (telefono, data di nascita, dati di lavoro o di marketing). Il numero di telefono mostrato nella pagina Contatti è il recapito pubblico del titolare, non un dato che ti viene chiesto.",
+    "PURPOSE_TITLE": "3. Perché e su quale base",
+    "PURPOSE_TEXT": "I dati del modulo servono solo a leggere la tua richiesta e a risponderti. La base giuridica è il tuo consenso, che dai inviando il modulo, e l'esecuzione delle misure precontrattuali da te richieste (art. 6, par. 1, lett. a e b, GDPR).",
+    "RECIPIENTS_TITLE": "4. Chi riceve i dati",
+    "RECIPIENTS_TEXT": "Quando invii il modulo, i dati vengono trasmessi a Web3Forms (https://web3forms.com), il servizio usato per inoltrare il messaggio via email al titolare. Web3Forms agisce come responsabile del trattamento e tratta i dati solo per inoltrare il messaggio. I dati non vengono venduti né condivisi con altri soggetti.",
+    "RETENTION_TITLE": "5. Per quanto tempo",
+    "RETENTION_TEXT": "I messaggi vengono conservati solo per il tempo necessario a rispondere alla tua richiesta e a gestire l'eventuale seguito, poi vengono cancellati. Puoi chiedere in qualsiasi momento la cancellazione del tuo messaggio scrivendo a alessandro.ianniello@hotmail.it.",
+    "STORAGE_TITLE": "6. Cookie e archiviazione locale",
+    "STORAGE_TEXT": "Questo sito non usa cookie di tracciamento, di profilazione o di terze parti. Usa solo l'archiviazione locale del browser (localStorage) per ricordare due tue preferenze: la lingua scelta (chiave 'lang') e il tema chiaro/scuro (chiave 'ai-portfolio-theme'). Queste preferenze restano solo sul tuo dispositivo e puoi cancellarle svuotando i dati del browser.",
+    "TRACKING_TITLE": "7. Analytics e pubblicità",
+    "TRACKING_TEXT": "Questo sito non usa Google Analytics né altri strumenti di analytics o pubblicità, non usa pixel di tracciamento e non fa profilazione. I font sono ospitati sullo stesso dominio del sito e non vengono caricati da Google Fonts o da altri domini esterni.",
+    "RIGHTS_TITLE": "8. I tuoi diritti",
+    "RIGHTS_TEXT": "Ai sensi del GDPR hai diritto a:",
+    "RIGHTS_ITEM_ACCESS": "Accesso: sapere se e quali tuoi dati sono trattati e ottenerne copia.",
+    "RIGHTS_ITEM_RECTIFY": "Rettifica: correggere dati inesatti o incompleti.",
+    "RIGHTS_ITEM_ERASE": "Cancellazione: chiedere che i tuoi dati vengano cancellati.",
+    "RIGHTS_ITEM_RESTRICT": "Limitazione: chiedere che il trattamento venga limitato in alcuni casi.",
+    "RIGHTS_ITEM_PORTABILITY": "Portabilità: ricevere i dati che hai fornito in un formato leggibile.",
+    "RIGHTS_ITEM_OBJECT": "Opposizione: opporti al trattamento quando previsto dalla legge.",
+    "RIGHTS_CONTACT": "Per esercitare questi diritti scrivi a alessandro.ianniello@hotmail.it. Ti risponderemo senza indebito ritardo.",
+    "RIGHTS_COMPLAINT": "Hai anche il diritto di presentare reclamo al Garante per la protezione dei dati personali (https://www.garanteprivacy.it)."
+  },
+  "FOOTER": {
+    "PRIVACY": "Privacy Policy",
+    "NO_VAT": "Sito personale — nessuna Partita IVA"
   }
 }

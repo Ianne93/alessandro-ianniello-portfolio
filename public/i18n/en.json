@@ -68,7 +68,9 @@
     "SUBMITTED_TITLE": "Opening your email app…",
     "SUBMITTED_TEXT_1": "Nothing happened? Send it to",
     "SUBMITTED_TEXT_2": "or",
-    "SUBMITTED_LINK": "click here to launch your email app"
+    "SUBMITTED_LINK": "click here to launch your email app",
+    "PRIVACY_NOTICE": "By submitting the form you agree that your data (name, email and message) will only be used to reply to you.",
+    "PRIVACY_LINK": "Privacy Policy"
   },
   "PROJECTS": {
     "EYEBROW": "Work",
@@ -94,5 +96,43 @@
     "DEVOPS": "DevOps & Cloud",
     "TOOLS": "Tools & Technologies",
     "LEARNING": "Currently Learning"
+  },
+  "PRIVACY": {
+    "EYEBROW": "Privacy",
+    "TITLE": "Privacy Policy",
+    "UPDATED": "Last updated: 10 December 2026",
+    "INTRO": "This page explains what personal data this website collects, how it is used, and what rights you have. This is a personal portfolio website: it does not sell anything online and does not use tracking tools.",
+    "CONTROLLER_TITLE": "1. Data controller",
+    "CONTROLLER_TEXT": "The data controller is Alessandro Ianniello, Turin, Italy. For any question about this policy or your data, write to alessandro.ianniello@hotmail.it.",
+    "DATA_TITLE": "2. Data collected",
+    "DATA_TEXT": "This website collects personal data only when you use the contact form. The only data requested are:",
+    "DATA_ITEM_NAME": "Name: to know who is writing.",
+    "DATA_ITEM_EMAIL": "Email address: to be able to reply to you.",
+    "DATA_ITEM_MESSAGE": "Message: the content of your request.",
+    "DATA_NOTE": "No other data is requested (no phone number, date of birth, employment or marketing data). The phone number shown on the Contact page is the controller's public contact detail, not data you are asked to provide.",
+    "PURPOSE_TITLE": "3. Purpose and legal basis",
+    "PURPOSE_TEXT": "Form data is used only to read your request and reply to you. The legal basis is your consent, given by submitting the form, and taking steps at your request before entering into a contract (Art. 6(1)(a) and (b) GDPR).",
+    "RECIPIENTS_TITLE": "4. Who receives the data",
+    "RECIPIENTS_TEXT": "When you submit the form, the data is sent to Web3Forms (https://web3forms.com), the service used to forward the message by email to the controller. Web3Forms acts as a data processor and processes the data only to forward the message. Data is not sold or shared with anyone else.",
+    "RETENTION_TITLE": "5. How long data is kept",
+    "RETENTION_TEXT": "Messages are kept only as long as needed to reply to your request and handle any follow-up, then deleted. You can ask for your message to be deleted at any time by writing to alessandro.ianniello@hotmail.it.",
+    "STORAGE_TITLE": "6. Cookies and local storage",
+    "STORAGE_TEXT": "This website does not use tracking, profiling or third-party cookies. It only uses the browser's local storage (localStorage) to remember two of your preferences: the language you chose (key 'lang') and the light/dark theme (key 'ai-portfolio-theme'). These preferences stay only on your device and can be removed by clearing your browser data.",
+    "TRACKING_TITLE": "7. Analytics and advertising",
+    "TRACKING_TEXT": "This website does not use Google Analytics or any other analytics or advertising tools, does not use tracking pixels and does not do profiling. Fonts are hosted on the same domain as the website and are not loaded from Google Fonts or any other external domain.",
+    "RIGHTS_TITLE": "8. Your rights",
+    "RIGHTS_TEXT": "Under the GDPR you have the right to:",
+    "RIGHTS_ITEM_ACCESS": "Access: know whether and which of your data is processed, and obtain a copy.",
+    "RIGHTS_ITEM_RECTIFY": "Rectification: correct inaccurate or incomplete data.",
+    "RIGHTS_ITEM_ERASE": "Erasure: ask for your data to be deleted.",
+    "RIGHTS_ITEM_RESTRICT": "Restriction: ask for processing to be restricted in some cases.",
+    "RIGHTS_ITEM_PORTABILITY": "Portability: receive the data you provided in a readable format.",
+    "RIGHTS_ITEM_OBJECT": "Objection: object to processing where the law provides for it.",
+    "RIGHTS_CONTACT": "To exercise these rights, write to alessandro.ianniello@hotmail.it. We will reply without undue delay.",
+    "RIGHTS_COMPLAINT": "You also have the right to lodge a complaint with the Italian Data Protection Authority (Garante per la protezione dei dati personali, https://www.garanteprivacy.it)."
+  },
+  "FOOTER": {
+    "PRIVACY": "Privacy Policy",
+    "NO_VAT": "Personal website — no VAT number"
   }
 }

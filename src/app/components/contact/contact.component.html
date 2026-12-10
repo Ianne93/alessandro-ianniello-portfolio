@@ -123,6 +123,16 @@
             </button>
           </div>
 
+          <p class="mt-4 text-xs leading-relaxed text-[var(--text-secondary)]">
+            {{ 'CONTACT.PRIVACY_NOTICE' | translate }}
+            <a
+              routerLink="/privacy"
+              class="font-semibold text-[var(--text-primary)] underline hover:text-[var(--accent)]"
+            >
+              {{ 'CONTACT.PRIVACY_LINK' | translate }}
+            </a>
+          </p>
+
           @if (submitStatus() === 'success') {
             <div
               role="status"

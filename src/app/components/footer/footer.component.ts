@@ -1,19 +1,32 @@
 import { Component, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageService } from '../../services/language.service';
 
 @Component({
   selector: 'app-footer',
-  imports: [],
+  imports: [RouterLink, TranslatePipe],
   template: `
     <footer
       class="border-t border-[var(--border-subtle)] bg-[var(--bg-canvas)] py-6"
     >
       <div
-        class="flex w-full flex-col items-center justify-center gap-3 px-4 text-center text-xs text-[var(--text-muted)] sm:flex-row sm:justify-start sm:gap-4 sm:px-6 sm:text-left lg:px-8"
+        class="flex w-full flex-col items-center justify-center gap-3 px-4 text-center text-xs text-[var(--text-muted)] sm:flex-row sm:flex-wrap sm:justify-start sm:gap-4 sm:px-6 sm:text-left lg:px-8"
       >
         <p class="min-w-0">
           © {{ currentYear }} {{ profile().name }}.
           {{ profile().allRightsReserved }}
+        </p>
+
+        <a
+          routerLink="/privacy"
+          class="transition-colors hover:text-[var(--accent)]"
+        >
+          {{ 'FOOTER.PRIVACY' | translate }}
+        </a>
+
+        <p class="min-w-0">
+          {{ 'FOOTER.NO_VAT' | translate }}
         </p>
 
         <a
